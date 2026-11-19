@@ -77,6 +77,7 @@ file(REMOVE_RECURSE
   "include/SDL2/SDL_vulkan.h"
   "include/SDL2/begin_code.h"
   "include/SDL2/close_code.h"
+  "wayland-generated-protocols/cursor-shape-v1-client-protocol.h"
   "wayland-generated-protocols/fractional-scale-v1-client-protocol.h"
   "wayland-generated-protocols/idle-inhibit-unstable-v1-client-protocol.h"
   "wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-client-protocol.h"
@@ -91,6 +92,7 @@ file(REMOVE_RECURSE
   "wayland-generated-protocols/xdg-decoration-unstable-v1-client-protocol.h"
   "wayland-generated-protocols/xdg-output-unstable-v1-client-protocol.h"
   "wayland-generated-protocols/xdg-shell-client-protocol.h"
+  "wayland-generated-protocols/xdg-toplevel-icon-v1-client-protocol.h"
 )
 
 # Per-language clean rules from dependency scanning.

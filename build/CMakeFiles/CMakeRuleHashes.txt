@@ -78,6 +78,8 @@ a0a9fa12376b5ae197deafbd6459fdf5 external/SDL/include/SDL2/SDL_types.h
 cf159e7e30c6aa87e76eca90776293f2 external/SDL/include/SDL2/SDL_vulkan.h
 e7336ee22d395acb1c6dd8d18021e201 external/SDL/include/SDL2/begin_code.h
 56d71cf9ef30e123c58ca4f4de7939fe external/SDL/include/SDL2/close_code.h
+d70fc3b38e6ed59712d961a3dab51e35 external/SDL/wayland-generated-protocols/cursor-shape-v1-client-protocol.h
+2ce88480b042b72ac391e15fabeb3d6b external/SDL/wayland-generated-protocols/cursor-shape-v1-protocol.c
 65cadd8437e99fe8a0996650ed3b0d1e external/SDL/wayland-generated-protocols/fractional-scale-v1-client-protocol.h
 56c936fd378c3d1d193d2e3f33dc4872 external/SDL/wayland-generated-protocols/fractional-scale-v1-protocol.c
 41e346f7e7534eb1e92f3684992434bd external/SDL/wayland-generated-protocols/idle-inhibit-unstable-v1-client-protocol.h
@@ -106,3 +108,5 @@ ea6e5e8952ca63cadd2127ced38561dc external/SDL/wayland-generated-protocols/xdg-de
 e4c1a1c4a2643038914414431a4ddcba external/SDL/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c
 768ba9fd18e57e9edf3ff079b40df82c external/SDL/wayland-generated-protocols/xdg-shell-client-protocol.h
 a4caea555b86120373b62556344bb61f external/SDL/wayland-generated-protocols/xdg-shell-protocol.c
+a7b1e5fccc288d232f2950258ef556fa external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-client-protocol.h
+e6cf6cc400503b35b8882fae816e8b9e external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c

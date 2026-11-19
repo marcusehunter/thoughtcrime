@@ -5308,6 +5308,30 @@ src/video/wayland/SDL_waylandopengles.c.s:
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build" && $(MAKE) $(MAKESILENT) -f external/SDL/CMakeFiles/SDL2-static.dir/build.make external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.s
 .PHONY : src/video/wayland/SDL_waylandopengles.c.s
 
+src/video/wayland/SDL_waylandshmbuffer.o: src/video/wayland/SDL_waylandshmbuffer.c.o
+.PHONY : src/video/wayland/SDL_waylandshmbuffer.o
+
+# target to build an object file
+src/video/wayland/SDL_waylandshmbuffer.c.o:
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build" && $(MAKE) $(MAKESILENT) -f external/SDL/CMakeFiles/SDL2-static.dir/build.make external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.o
+.PHONY : src/video/wayland/SDL_waylandshmbuffer.c.o
+
+src/video/wayland/SDL_waylandshmbuffer.i: src/video/wayland/SDL_waylandshmbuffer.c.i
+.PHONY : src/video/wayland/SDL_waylandshmbuffer.i
+
+# target to preprocess a source file
+src/video/wayland/SDL_waylandshmbuffer.c.i:
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build" && $(MAKE) $(MAKESILENT) -f external/SDL/CMakeFiles/SDL2-static.dir/build.make external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.i
+.PHONY : src/video/wayland/SDL_waylandshmbuffer.c.i
+
+src/video/wayland/SDL_waylandshmbuffer.s: src/video/wayland/SDL_waylandshmbuffer.c.s
+.PHONY : src/video/wayland/SDL_waylandshmbuffer.s
+
+# target to generate assembly for a file
+src/video/wayland/SDL_waylandshmbuffer.c.s:
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build" && $(MAKE) $(MAKESILENT) -f external/SDL/CMakeFiles/SDL2-static.dir/build.make external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.s
+.PHONY : src/video/wayland/SDL_waylandshmbuffer.c.s
+
 src/video/wayland/SDL_waylandtouch.o: src/video/wayland/SDL_waylandtouch.c.o
 .PHONY : src/video/wayland/SDL_waylandtouch.o
 
@@ -5908,6 +5932,30 @@ src/video/yuv2rgb/yuv_rgb_std.c.s:
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build" && $(MAKE) $(MAKESILENT) -f external/SDL/CMakeFiles/SDL2-static.dir/build.make external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.s
 .PHONY : src/video/yuv2rgb/yuv_rgb_std.c.s
 
+wayland-generated-protocols/cursor-shape-v1-protocol.o: wayland-generated-protocols/cursor-shape-v1-protocol.c.o
+.PHONY : wayland-generated-protocols/cursor-shape-v1-protocol.o
+
+# target to build an object file
+wayland-generated-protocols/cursor-shape-v1-protocol.c.o:
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build" && $(MAKE) $(MAKESILENT) -f external/SDL/CMakeFiles/SDL2-static.dir/build.make external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.o
+.PHONY : wayland-generated-protocols/cursor-shape-v1-protocol.c.o
+
+wayland-generated-protocols/cursor-shape-v1-protocol.i: wayland-generated-protocols/cursor-shape-v1-protocol.c.i
+.PHONY : wayland-generated-protocols/cursor-shape-v1-protocol.i
+
+# target to preprocess a source file
+wayland-generated-protocols/cursor-shape-v1-protocol.c.i:
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build" && $(MAKE) $(MAKESILENT) -f external/SDL/CMakeFiles/SDL2-static.dir/build.make external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.i
+.PHONY : wayland-generated-protocols/cursor-shape-v1-protocol.c.i
+
+wayland-generated-protocols/cursor-shape-v1-protocol.s: wayland-generated-protocols/cursor-shape-v1-protocol.c.s
+.PHONY : wayland-generated-protocols/cursor-shape-v1-protocol.s
+
+# target to generate assembly for a file
+wayland-generated-protocols/cursor-shape-v1-protocol.c.s:
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build" && $(MAKE) $(MAKESILENT) -f external/SDL/CMakeFiles/SDL2-static.dir/build.make external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.s
+.PHONY : wayland-generated-protocols/cursor-shape-v1-protocol.c.s
+
 wayland-generated-protocols/fractional-scale-v1-protocol.o: wayland-generated-protocols/fractional-scale-v1-protocol.c.o
 .PHONY : wayland-generated-protocols/fractional-scale-v1-protocol.o
 
@@ -6243,6 +6291,30 @@ wayland-generated-protocols/xdg-shell-protocol.s: wayland-generated-protocols/xd
 wayland-generated-protocols/xdg-shell-protocol.c.s:
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build" && $(MAKE) $(MAKESILENT) -f external/SDL/CMakeFiles/SDL2-static.dir/build.make external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-protocol.c.s
 .PHONY : wayland-generated-protocols/xdg-shell-protocol.c.s
+
+wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.o: wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.o
+.PHONY : wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.o
+
+# target to build an object file
+wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.o:
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build" && $(MAKE) $(MAKESILENT) -f external/SDL/CMakeFiles/SDL2-static.dir/build.make external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.o
+.PHONY : wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.o
+
+wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.i: wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.i
+.PHONY : wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.i
+
+# target to preprocess a source file
+wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.i:
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build" && $(MAKE) $(MAKESILENT) -f external/SDL/CMakeFiles/SDL2-static.dir/build.make external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.i
+.PHONY : wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.i
+
+wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.s: wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.s
+.PHONY : wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.s
+
+# target to generate assembly for a file
+wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.s:
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build" && $(MAKE) $(MAKESILENT) -f external/SDL/CMakeFiles/SDL2-static.dir/build.make external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.s
+.PHONY : wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.s
 
 # Help Target
 help:
@@ -6897,6 +6969,9 @@ help:
 	@echo "... src/video/wayland/SDL_waylandopengles.o"
 	@echo "... src/video/wayland/SDL_waylandopengles.i"
 	@echo "... src/video/wayland/SDL_waylandopengles.s"
+	@echo "... src/video/wayland/SDL_waylandshmbuffer.o"
+	@echo "... src/video/wayland/SDL_waylandshmbuffer.i"
+	@echo "... src/video/wayland/SDL_waylandshmbuffer.s"
 	@echo "... src/video/wayland/SDL_waylandtouch.o"
 	@echo "... src/video/wayland/SDL_waylandtouch.i"
 	@echo "... src/video/wayland/SDL_waylandtouch.s"
@@ -6972,6 +7047,9 @@ help:
 	@echo "... src/video/yuv2rgb/yuv_rgb_std.o"
 	@echo "... src/video/yuv2rgb/yuv_rgb_std.i"
 	@echo "... src/video/yuv2rgb/yuv_rgb_std.s"
+	@echo "... wayland-generated-protocols/cursor-shape-v1-protocol.o"
+	@echo "... wayland-generated-protocols/cursor-shape-v1-protocol.i"
+	@echo "... wayland-generated-protocols/cursor-shape-v1-protocol.s"
 	@echo "... wayland-generated-protocols/fractional-scale-v1-protocol.o"
 	@echo "... wayland-generated-protocols/fractional-scale-v1-protocol.i"
 	@echo "... wayland-generated-protocols/fractional-scale-v1-protocol.s"
@@ -7014,6 +7092,9 @@ help:
 	@echo "... wayland-generated-protocols/xdg-shell-protocol.o"
 	@echo "... wayland-generated-protocols/xdg-shell-protocol.i"
 	@echo "... wayland-generated-protocols/xdg-shell-protocol.s"
+	@echo "... wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.o"
+	@echo "... wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.i"
+	@echo "... wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.s"
 .PHONY : help
 
 

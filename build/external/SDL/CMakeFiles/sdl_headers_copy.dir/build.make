@@ -69,6 +69,7 @@ include external/SDL/CMakeFiles/sdl_headers_copy.dir/compiler_depend.make
 # Include the progress variables for this target.
 include external/SDL/CMakeFiles/sdl_headers_copy.dir/progress.make
 
+external/SDL/CMakeFiles/sdl_headers_copy: external/SDL/wayland-generated-protocols/cursor-shape-v1-client-protocol.h
 external/SDL/CMakeFiles/sdl_headers_copy: external/SDL/wayland-generated-protocols/fractional-scale-v1-client-protocol.h
 external/SDL/CMakeFiles/sdl_headers_copy: external/SDL/wayland-generated-protocols/idle-inhibit-unstable-v1-client-protocol.h
 external/SDL/CMakeFiles/sdl_headers_copy: external/SDL/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-client-protocol.h
@@ -83,6 +84,7 @@ external/SDL/CMakeFiles/sdl_headers_copy: external/SDL/wayland-generated-protoco
 external/SDL/CMakeFiles/sdl_headers_copy: external/SDL/wayland-generated-protocols/xdg-decoration-unstable-v1-client-protocol.h
 external/SDL/CMakeFiles/sdl_headers_copy: external/SDL/wayland-generated-protocols/xdg-output-unstable-v1-client-protocol.h
 external/SDL/CMakeFiles/sdl_headers_copy: external/SDL/wayland-generated-protocols/xdg-shell-client-protocol.h
+external/SDL/CMakeFiles/sdl_headers_copy: external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-client-protocol.h
 external/SDL/CMakeFiles/sdl_headers_copy: external/SDL/include/SDL2/SDL.h
 external/SDL/CMakeFiles/sdl_headers_copy: external/SDL/include/SDL2/SDL_assert.h
 external/SDL/CMakeFiles/sdl_headers_copy: external/SDL/include/SDL2/SDL_atomic.h
@@ -469,61 +471,69 @@ external/SDL/include/SDL2/close_code.h: /home/marcus/Documents/GitHub\ Repos/tho
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_77) "Generating include/SDL2/close_code.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cmake -E copy_if_different /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/include/close_code.h /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/include/SDL2/close_code.h
 
+external/SDL/wayland-generated-protocols/cursor-shape-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/cursor-shape-v1.xml
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_78) "Generating wayland-generated-protocols/cursor-shape-v1-client-protocol.h"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/cursor-shape-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/cursor-shape-v1-client-protocol.h
+
 external/SDL/wayland-generated-protocols/fractional-scale-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/fractional-scale-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_78) "Generating wayland-generated-protocols/fractional-scale-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_79) "Generating wayland-generated-protocols/fractional-scale-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/fractional-scale-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/fractional-scale-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/idle-inhibit-unstable-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/idle-inhibit-unstable-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_79) "Generating wayland-generated-protocols/idle-inhibit-unstable-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_80) "Generating wayland-generated-protocols/idle-inhibit-unstable-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/idle-inhibit-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/idle-inhibit-unstable-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/keyboard-shortcuts-inhibit-unstable-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_80) "Generating wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_81) "Generating wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/keyboard-shortcuts-inhibit-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/pointer-constraints-unstable-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/pointer-constraints-unstable-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_81) "Generating wayland-generated-protocols/pointer-constraints-unstable-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_82) "Generating wayland-generated-protocols/pointer-constraints-unstable-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/pointer-constraints-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/pointer-constraints-unstable-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/primary-selection-unstable-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/primary-selection-unstable-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_82) "Generating wayland-generated-protocols/primary-selection-unstable-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_83) "Generating wayland-generated-protocols/primary-selection-unstable-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/primary-selection-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/primary-selection-unstable-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/relative-pointer-unstable-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/relative-pointer-unstable-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_83) "Generating wayland-generated-protocols/relative-pointer-unstable-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_84) "Generating wayland-generated-protocols/relative-pointer-unstable-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/relative-pointer-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/relative-pointer-unstable-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/tablet-unstable-v2-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/tablet-unstable-v2.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_84) "Generating wayland-generated-protocols/tablet-unstable-v2-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_85) "Generating wayland-generated-protocols/tablet-unstable-v2-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/tablet-unstable-v2.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/tablet-unstable-v2-client-protocol.h
 
 external/SDL/wayland-generated-protocols/text-input-unstable-v3-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/text-input-unstable-v3.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_85) "Generating wayland-generated-protocols/text-input-unstable-v3-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_86) "Generating wayland-generated-protocols/text-input-unstable-v3-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/text-input-unstable-v3.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/text-input-unstable-v3-client-protocol.h
 
 external/SDL/wayland-generated-protocols/viewporter-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/viewporter.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_86) "Generating wayland-generated-protocols/viewporter-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_87) "Generating wayland-generated-protocols/viewporter-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/viewporter.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/viewporter-client-protocol.h
 
 external/SDL/wayland-generated-protocols/wayland-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/wayland.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_87) "Generating wayland-generated-protocols/wayland-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_88) "Generating wayland-generated-protocols/wayland-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/wayland.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/wayland-client-protocol.h
 
 external/SDL/wayland-generated-protocols/xdg-activation-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-activation-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_88) "Generating wayland-generated-protocols/xdg-activation-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_89) "Generating wayland-generated-protocols/xdg-activation-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-activation-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-activation-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/xdg-decoration-unstable-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-decoration-unstable-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_89) "Generating wayland-generated-protocols/xdg-decoration-unstable-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_90) "Generating wayland-generated-protocols/xdg-decoration-unstable-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-decoration-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-decoration-unstable-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/xdg-output-unstable-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-output-unstable-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_90) "Generating wayland-generated-protocols/xdg-output-unstable-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_91) "Generating wayland-generated-protocols/xdg-output-unstable-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-output-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-output-unstable-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/xdg-shell-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-shell.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_91) "Generating wayland-generated-protocols/xdg-shell-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_92) "Generating wayland-generated-protocols/xdg-shell-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-shell.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-shell-client-protocol.h
+
+external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-toplevel-icon-v1.xml
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_93) "Generating wayland-generated-protocols/xdg-toplevel-icon-v1-client-protocol.h"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-toplevel-icon-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-client-protocol.h
 
 external/SDL/CMakeFiles/sdl_headers_copy.dir/codegen:
 .PHONY : external/SDL/CMakeFiles/sdl_headers_copy.dir/codegen
@@ -606,6 +616,7 @@ sdl_headers_copy: external/SDL/include/SDL2/SDL_video.h
 sdl_headers_copy: external/SDL/include/SDL2/SDL_vulkan.h
 sdl_headers_copy: external/SDL/include/SDL2/begin_code.h
 sdl_headers_copy: external/SDL/include/SDL2/close_code.h
+sdl_headers_copy: external/SDL/wayland-generated-protocols/cursor-shape-v1-client-protocol.h
 sdl_headers_copy: external/SDL/wayland-generated-protocols/fractional-scale-v1-client-protocol.h
 sdl_headers_copy: external/SDL/wayland-generated-protocols/idle-inhibit-unstable-v1-client-protocol.h
 sdl_headers_copy: external/SDL/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-client-protocol.h
@@ -620,6 +631,7 @@ sdl_headers_copy: external/SDL/wayland-generated-protocols/xdg-activation-v1-cli
 sdl_headers_copy: external/SDL/wayland-generated-protocols/xdg-decoration-unstable-v1-client-protocol.h
 sdl_headers_copy: external/SDL/wayland-generated-protocols/xdg-output-unstable-v1-client-protocol.h
 sdl_headers_copy: external/SDL/wayland-generated-protocols/xdg-shell-client-protocol.h
+sdl_headers_copy: external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-client-protocol.h
 sdl_headers_copy: external/SDL/CMakeFiles/sdl_headers_copy.dir/build.make
 .PHONY : sdl_headers_copy
 

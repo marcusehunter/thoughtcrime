@@ -72,117 +72,133 @@ include external/SDL/CMakeFiles/SDL2-static.dir/progress.make
 # Include the compile flags for this target's objects.
 include external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 
+external/SDL/wayland-generated-protocols/cursor-shape-v1-protocol.c: external/SDL/wayland-generated-protocols/cursor-shape-v1-client-protocol.h
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Generating wayland-generated-protocols/cursor-shape-v1-protocol.c"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/cursor-shape-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/cursor-shape-v1-protocol.c
+
 external/SDL/wayland-generated-protocols/fractional-scale-v1-protocol.c: external/SDL/wayland-generated-protocols/fractional-scale-v1-client-protocol.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Generating wayland-generated-protocols/fractional-scale-v1-protocol.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Generating wayland-generated-protocols/fractional-scale-v1-protocol.c"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/fractional-scale-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/fractional-scale-v1-protocol.c
 
 external/SDL/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c: external/SDL/wayland-generated-protocols/idle-inhibit-unstable-v1-client-protocol.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Generating wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Generating wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/idle-inhibit-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c
 
 external/SDL/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c: external/SDL/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-client-protocol.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Generating wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Generating wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/keyboard-shortcuts-inhibit-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c
 
 external/SDL/wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c: external/SDL/wayland-generated-protocols/pointer-constraints-unstable-v1-client-protocol.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Generating wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Generating wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/pointer-constraints-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c
 
 external/SDL/wayland-generated-protocols/primary-selection-unstable-v1-protocol.c: external/SDL/wayland-generated-protocols/primary-selection-unstable-v1-client-protocol.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Generating wayland-generated-protocols/primary-selection-unstable-v1-protocol.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Generating wayland-generated-protocols/primary-selection-unstable-v1-protocol.c"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/primary-selection-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/primary-selection-unstable-v1-protocol.c
 
 external/SDL/wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c: external/SDL/wayland-generated-protocols/relative-pointer-unstable-v1-client-protocol.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Generating wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Generating wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/relative-pointer-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c
 
 external/SDL/wayland-generated-protocols/tablet-unstable-v2-protocol.c: external/SDL/wayland-generated-protocols/tablet-unstable-v2-client-protocol.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Generating wayland-generated-protocols/tablet-unstable-v2-protocol.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Generating wayland-generated-protocols/tablet-unstable-v2-protocol.c"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/tablet-unstable-v2.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/tablet-unstable-v2-protocol.c
 
 external/SDL/wayland-generated-protocols/text-input-unstable-v3-protocol.c: external/SDL/wayland-generated-protocols/text-input-unstable-v3-client-protocol.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Generating wayland-generated-protocols/text-input-unstable-v3-protocol.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Generating wayland-generated-protocols/text-input-unstable-v3-protocol.c"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/text-input-unstable-v3.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/text-input-unstable-v3-protocol.c
 
 external/SDL/wayland-generated-protocols/viewporter-protocol.c: external/SDL/wayland-generated-protocols/viewporter-client-protocol.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Generating wayland-generated-protocols/viewporter-protocol.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Generating wayland-generated-protocols/viewporter-protocol.c"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/viewporter.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/viewporter-protocol.c
 
 external/SDL/wayland-generated-protocols/wayland-protocol.c: external/SDL/wayland-generated-protocols/wayland-client-protocol.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Generating wayland-generated-protocols/wayland-protocol.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Generating wayland-generated-protocols/wayland-protocol.c"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/wayland.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/wayland-protocol.c
 
 external/SDL/wayland-generated-protocols/xdg-activation-v1-protocol.c: external/SDL/wayland-generated-protocols/xdg-activation-v1-client-protocol.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Generating wayland-generated-protocols/xdg-activation-v1-protocol.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Generating wayland-generated-protocols/xdg-activation-v1-protocol.c"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-activation-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-activation-v1-protocol.c
 
 external/SDL/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c: external/SDL/wayland-generated-protocols/xdg-decoration-unstable-v1-client-protocol.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Generating wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Generating wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-decoration-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c
 
 external/SDL/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c: external/SDL/wayland-generated-protocols/xdg-output-unstable-v1-client-protocol.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Generating wayland-generated-protocols/xdg-output-unstable-v1-protocol.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_14) "Generating wayland-generated-protocols/xdg-output-unstable-v1-protocol.c"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-output-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c
 
 external/SDL/wayland-generated-protocols/xdg-shell-protocol.c: external/SDL/wayland-generated-protocols/xdg-shell-client-protocol.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_14) "Generating wayland-generated-protocols/xdg-shell-protocol.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_15) "Generating wayland-generated-protocols/xdg-shell-protocol.c"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-shell.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-shell-protocol.c
 
+external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c: external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-client-protocol.h
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_16) "Generating wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner private-code /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-toplevel-icon-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c
+
+external/SDL/wayland-generated-protocols/cursor-shape-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/cursor-shape-v1.xml
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_17) "Generating wayland-generated-protocols/cursor-shape-v1-client-protocol.h"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/cursor-shape-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/cursor-shape-v1-client-protocol.h
+
 external/SDL/wayland-generated-protocols/fractional-scale-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/fractional-scale-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_15) "Generating wayland-generated-protocols/fractional-scale-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_18) "Generating wayland-generated-protocols/fractional-scale-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/fractional-scale-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/fractional-scale-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/idle-inhibit-unstable-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/idle-inhibit-unstable-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_16) "Generating wayland-generated-protocols/idle-inhibit-unstable-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_19) "Generating wayland-generated-protocols/idle-inhibit-unstable-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/idle-inhibit-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/idle-inhibit-unstable-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/keyboard-shortcuts-inhibit-unstable-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_17) "Generating wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_20) "Generating wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/keyboard-shortcuts-inhibit-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/pointer-constraints-unstable-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/pointer-constraints-unstable-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_18) "Generating wayland-generated-protocols/pointer-constraints-unstable-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_21) "Generating wayland-generated-protocols/pointer-constraints-unstable-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/pointer-constraints-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/pointer-constraints-unstable-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/primary-selection-unstable-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/primary-selection-unstable-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_19) "Generating wayland-generated-protocols/primary-selection-unstable-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_22) "Generating wayland-generated-protocols/primary-selection-unstable-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/primary-selection-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/primary-selection-unstable-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/relative-pointer-unstable-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/relative-pointer-unstable-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_20) "Generating wayland-generated-protocols/relative-pointer-unstable-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_23) "Generating wayland-generated-protocols/relative-pointer-unstable-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/relative-pointer-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/relative-pointer-unstable-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/tablet-unstable-v2-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/tablet-unstable-v2.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_21) "Generating wayland-generated-protocols/tablet-unstable-v2-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_24) "Generating wayland-generated-protocols/tablet-unstable-v2-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/tablet-unstable-v2.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/tablet-unstable-v2-client-protocol.h
 
 external/SDL/wayland-generated-protocols/text-input-unstable-v3-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/text-input-unstable-v3.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_22) "Generating wayland-generated-protocols/text-input-unstable-v3-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_25) "Generating wayland-generated-protocols/text-input-unstable-v3-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/text-input-unstable-v3.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/text-input-unstable-v3-client-protocol.h
 
 external/SDL/wayland-generated-protocols/viewporter-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/viewporter.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_23) "Generating wayland-generated-protocols/viewporter-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_26) "Generating wayland-generated-protocols/viewporter-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/viewporter.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/viewporter-client-protocol.h
 
 external/SDL/wayland-generated-protocols/wayland-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/wayland.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_24) "Generating wayland-generated-protocols/wayland-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_27) "Generating wayland-generated-protocols/wayland-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/wayland.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/wayland-client-protocol.h
 
 external/SDL/wayland-generated-protocols/xdg-activation-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-activation-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_25) "Generating wayland-generated-protocols/xdg-activation-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_28) "Generating wayland-generated-protocols/xdg-activation-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-activation-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-activation-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/xdg-decoration-unstable-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-decoration-unstable-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_26) "Generating wayland-generated-protocols/xdg-decoration-unstable-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_29) "Generating wayland-generated-protocols/xdg-decoration-unstable-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-decoration-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-decoration-unstable-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/xdg-output-unstable-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-output-unstable-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_27) "Generating wayland-generated-protocols/xdg-output-unstable-v1-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_30) "Generating wayland-generated-protocols/xdg-output-unstable-v1-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-output-unstable-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-output-unstable-v1-client-protocol.h
 
 external/SDL/wayland-generated-protocols/xdg-shell-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-shell.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_28) "Generating wayland-generated-protocols/xdg-shell-client-protocol.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_31) "Generating wayland-generated-protocols/xdg-shell-client-protocol.h"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-shell.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-shell-client-protocol.h
+
+external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-client-protocol.h: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-toplevel-icon-v1.xml
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_32) "Generating wayland-generated-protocols/xdg-toplevel-icon-v1-client-protocol.h"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/wayland-scanner client-header /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/wayland-protocols/xdg-toplevel-icon-v1.xml /home/marcus/Documents/GitHub\ Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-client-protocol.h
 
 external/SDL/CMakeFiles/SDL2-static.dir/codegen:
 .PHONY : external/SDL/CMakeFiles/SDL2-static.dir/codegen
@@ -190,7 +206,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/codegen:
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/SDL.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_29) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_33) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/SDL.c.o -MF CMakeFiles/SDL2-static.dir/src/SDL.c.o.d -o CMakeFiles/SDL2-static.dir/src/SDL.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/SDL.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL.c.i: cmake_force
@@ -204,7 +220,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/SDL.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_assert.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_assert.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/SDL_assert.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_assert.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_30) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_assert.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_34) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_assert.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_assert.c.o -MF CMakeFiles/SDL2-static.dir/src/SDL_assert.c.o.d -o CMakeFiles/SDL2-static.dir/src/SDL_assert.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/SDL_assert.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_assert.c.i: cmake_force
@@ -218,7 +234,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_assert.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_dataqueue.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_dataqueue.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/SDL_dataqueue.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_dataqueue.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_31) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_dataqueue.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_35) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_dataqueue.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_dataqueue.c.o -MF CMakeFiles/SDL2-static.dir/src/SDL_dataqueue.c.o.d -o CMakeFiles/SDL2-static.dir/src/SDL_dataqueue.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/SDL_dataqueue.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_dataqueue.c.i: cmake_force
@@ -232,7 +248,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_dataqueue.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_error.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_error.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/SDL_error.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_error.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_32) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_error.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_36) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_error.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_error.c.o -MF CMakeFiles/SDL2-static.dir/src/SDL_error.c.o.d -o CMakeFiles/SDL2-static.dir/src/SDL_error.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/SDL_error.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_error.c.i: cmake_force
@@ -246,7 +262,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_error.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_guid.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_guid.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/SDL_guid.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_guid.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_33) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_guid.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_37) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_guid.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_guid.c.o -MF CMakeFiles/SDL2-static.dir/src/SDL_guid.c.o.d -o CMakeFiles/SDL2-static.dir/src/SDL_guid.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/SDL_guid.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_guid.c.i: cmake_force
@@ -260,7 +276,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_guid.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_hints.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_hints.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/SDL_hints.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_hints.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_34) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_hints.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_38) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_hints.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_hints.c.o -MF CMakeFiles/SDL2-static.dir/src/SDL_hints.c.o.d -o CMakeFiles/SDL2-static.dir/src/SDL_hints.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/SDL_hints.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_hints.c.i: cmake_force
@@ -274,7 +290,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_hints.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_list.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_list.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/SDL_list.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_list.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_35) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_list.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_39) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_list.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_list.c.o -MF CMakeFiles/SDL2-static.dir/src/SDL_list.c.o.d -o CMakeFiles/SDL2-static.dir/src/SDL_list.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/SDL_list.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_list.c.i: cmake_force
@@ -288,7 +304,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_list.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_log.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_log.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/SDL_log.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_log.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_36) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_log.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_40) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_log.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_log.c.o -MF CMakeFiles/SDL2-static.dir/src/SDL_log.c.o.d -o CMakeFiles/SDL2-static.dir/src/SDL_log.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/SDL_log.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_log.c.i: cmake_force
@@ -302,7 +318,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_log.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_utils.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_utils.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/SDL_utils.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_utils.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_37) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_utils.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_41) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_utils.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_utils.c.o -MF CMakeFiles/SDL2-static.dir/src/SDL_utils.c.o.d -o CMakeFiles/SDL2-static.dir/src/SDL_utils.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/SDL_utils.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_utils.c.i: cmake_force
@@ -316,7 +332,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/SDL_utils.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_atomic.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_atomic.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/atomic/SDL_atomic.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_atomic.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_38) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_atomic.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_42) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_atomic.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_atomic.c.o -MF CMakeFiles/SDL2-static.dir/src/atomic/SDL_atomic.c.o.d -o CMakeFiles/SDL2-static.dir/src/atomic/SDL_atomic.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/atomic/SDL_atomic.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_atomic.c.i: cmake_force
@@ -330,7 +346,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_atomic.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_spinlock.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_spinlock.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/atomic/SDL_spinlock.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_spinlock.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_39) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_spinlock.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_43) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_spinlock.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_spinlock.c.o -MF CMakeFiles/SDL2-static.dir/src/atomic/SDL_spinlock.c.o.d -o CMakeFiles/SDL2-static.dir/src/atomic/SDL_spinlock.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/atomic/SDL_spinlock.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_spinlock.c.i: cmake_force
@@ -344,7 +360,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/atomic/SDL_spinlock.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audio.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/audio/SDL_audio.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_40) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audio.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_44) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audio.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audio.c.o -MF CMakeFiles/SDL2-static.dir/src/audio/SDL_audio.c.o.d -o CMakeFiles/SDL2-static.dir/src/audio/SDL_audio.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/audio/SDL_audio.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audio.c.i: cmake_force
@@ -358,7 +374,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audio.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiocvt.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiocvt.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/audio/SDL_audiocvt.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiocvt.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_41) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiocvt.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_45) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiocvt.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiocvt.c.o -MF CMakeFiles/SDL2-static.dir/src/audio/SDL_audiocvt.c.o.d -o CMakeFiles/SDL2-static.dir/src/audio/SDL_audiocvt.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/audio/SDL_audiocvt.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiocvt.c.i: cmake_force
@@ -372,7 +388,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiocvt.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiodev.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiodev.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/audio/SDL_audiodev.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiodev.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_42) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiodev.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_46) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiodev.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiodev.c.o -MF CMakeFiles/SDL2-static.dir/src/audio/SDL_audiodev.c.o.d -o CMakeFiles/SDL2-static.dir/src/audio/SDL_audiodev.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/audio/SDL_audiodev.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiodev.c.i: cmake_force
@@ -386,7 +402,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiodev.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiotypecvt.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiotypecvt.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/audio/SDL_audiotypecvt.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiotypecvt.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_43) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiotypecvt.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_47) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiotypecvt.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiotypecvt.c.o -MF CMakeFiles/SDL2-static.dir/src/audio/SDL_audiotypecvt.c.o.d -o CMakeFiles/SDL2-static.dir/src/audio/SDL_audiotypecvt.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/audio/SDL_audiotypecvt.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiotypecvt.c.i: cmake_force
@@ -400,7 +416,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_audiotypecvt.c.s: cmake_fo
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_mixer.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_mixer.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/audio/SDL_mixer.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_mixer.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_44) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_mixer.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_48) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_mixer.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_mixer.c.o -MF CMakeFiles/SDL2-static.dir/src/audio/SDL_mixer.c.o.d -o CMakeFiles/SDL2-static.dir/src/audio/SDL_mixer.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/audio/SDL_mixer.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_mixer.c.i: cmake_force
@@ -414,7 +430,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_mixer.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_wave.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_wave.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/audio/SDL_wave.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_wave.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_45) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_wave.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_49) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_wave.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_wave.c.o -MF CMakeFiles/SDL2-static.dir/src/audio/SDL_wave.c.o.d -o CMakeFiles/SDL2-static.dir/src/audio/SDL_wave.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/audio/SDL_wave.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_wave.c.i: cmake_force
@@ -428,7 +444,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/audio/SDL_wave.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/cpuinfo/SDL_cpuinfo.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/cpuinfo/SDL_cpuinfo.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/cpuinfo/SDL_cpuinfo.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/cpuinfo/SDL_cpuinfo.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_46) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/cpuinfo/SDL_cpuinfo.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_50) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/cpuinfo/SDL_cpuinfo.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/cpuinfo/SDL_cpuinfo.c.o -MF CMakeFiles/SDL2-static.dir/src/cpuinfo/SDL_cpuinfo.c.o.d -o CMakeFiles/SDL2-static.dir/src/cpuinfo/SDL_cpuinfo.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/cpuinfo/SDL_cpuinfo.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/cpuinfo/SDL_cpuinfo.c.i: cmake_force
@@ -442,7 +458,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/cpuinfo/SDL_cpuinfo.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/dynapi/SDL_dynapi.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/dynapi/SDL_dynapi.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/dynapi/SDL_dynapi.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/dynapi/SDL_dynapi.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_47) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/dynapi/SDL_dynapi.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_51) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/dynapi/SDL_dynapi.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/dynapi/SDL_dynapi.c.o -MF CMakeFiles/SDL2-static.dir/src/dynapi/SDL_dynapi.c.o.d -o CMakeFiles/SDL2-static.dir/src/dynapi/SDL_dynapi.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/dynapi/SDL_dynapi.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/dynapi/SDL_dynapi.c.i: cmake_force
@@ -456,7 +472,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/dynapi/SDL_dynapi.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_clipboardevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_clipboardevents.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/events/SDL_clipboardevents.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_clipboardevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_48) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_clipboardevents.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_52) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_clipboardevents.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_clipboardevents.c.o -MF CMakeFiles/SDL2-static.dir/src/events/SDL_clipboardevents.c.o.d -o CMakeFiles/SDL2-static.dir/src/events/SDL_clipboardevents.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/events/SDL_clipboardevents.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_clipboardevents.c.i: cmake_force
@@ -470,7 +486,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_clipboardevents.c.s: cmak
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_displayevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_displayevents.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/events/SDL_displayevents.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_displayevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_49) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_displayevents.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_53) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_displayevents.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_displayevents.c.o -MF CMakeFiles/SDL2-static.dir/src/events/SDL_displayevents.c.o.d -o CMakeFiles/SDL2-static.dir/src/events/SDL_displayevents.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/events/SDL_displayevents.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_displayevents.c.i: cmake_force
@@ -484,7 +500,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_displayevents.c.s: cmake_
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_dropevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_dropevents.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/events/SDL_dropevents.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_dropevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_50) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_dropevents.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_54) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_dropevents.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_dropevents.c.o -MF CMakeFiles/SDL2-static.dir/src/events/SDL_dropevents.c.o.d -o CMakeFiles/SDL2-static.dir/src/events/SDL_dropevents.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/events/SDL_dropevents.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_dropevents.c.i: cmake_force
@@ -498,7 +514,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_dropevents.c.s: cmake_for
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_events.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_events.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/events/SDL_events.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_events.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_51) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_events.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_55) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_events.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_events.c.o -MF CMakeFiles/SDL2-static.dir/src/events/SDL_events.c.o.d -o CMakeFiles/SDL2-static.dir/src/events/SDL_events.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/events/SDL_events.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_events.c.i: cmake_force
@@ -512,7 +528,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_events.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_gesture.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_gesture.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/events/SDL_gesture.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_gesture.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_52) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_gesture.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_56) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_gesture.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_gesture.c.o -MF CMakeFiles/SDL2-static.dir/src/events/SDL_gesture.c.o.d -o CMakeFiles/SDL2-static.dir/src/events/SDL_gesture.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/events/SDL_gesture.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_gesture.c.i: cmake_force
@@ -526,7 +542,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_gesture.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keyboard.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keyboard.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/events/SDL_keyboard.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keyboard.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_53) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keyboard.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_57) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keyboard.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keyboard.c.o -MF CMakeFiles/SDL2-static.dir/src/events/SDL_keyboard.c.o.d -o CMakeFiles/SDL2-static.dir/src/events/SDL_keyboard.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/events/SDL_keyboard.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keyboard.c.i: cmake_force
@@ -540,7 +556,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keyboard.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keysym_to_scancode.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keysym_to_scancode.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/events/SDL_keysym_to_scancode.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keysym_to_scancode.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_54) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keysym_to_scancode.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_58) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keysym_to_scancode.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keysym_to_scancode.c.o -MF CMakeFiles/SDL2-static.dir/src/events/SDL_keysym_to_scancode.c.o.d -o CMakeFiles/SDL2-static.dir/src/events/SDL_keysym_to_scancode.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/events/SDL_keysym_to_scancode.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keysym_to_scancode.c.i: cmake_force
@@ -554,7 +570,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_keysym_to_scancode.c.s: c
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_mouse.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_mouse.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/events/SDL_mouse.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_mouse.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_55) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_mouse.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_59) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_mouse.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_mouse.c.o -MF CMakeFiles/SDL2-static.dir/src/events/SDL_mouse.c.o.d -o CMakeFiles/SDL2-static.dir/src/events/SDL_mouse.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/events/SDL_mouse.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_mouse.c.i: cmake_force
@@ -568,7 +584,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_mouse.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_quit.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_quit.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/events/SDL_quit.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_quit.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_56) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_quit.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_60) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_quit.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_quit.c.o -MF CMakeFiles/SDL2-static.dir/src/events/SDL_quit.c.o.d -o CMakeFiles/SDL2-static.dir/src/events/SDL_quit.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/events/SDL_quit.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_quit.c.i: cmake_force
@@ -582,7 +598,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_quit.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_scancode_tables.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_scancode_tables.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/events/SDL_scancode_tables.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_scancode_tables.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_57) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_scancode_tables.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_61) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_scancode_tables.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_scancode_tables.c.o -MF CMakeFiles/SDL2-static.dir/src/events/SDL_scancode_tables.c.o.d -o CMakeFiles/SDL2-static.dir/src/events/SDL_scancode_tables.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/events/SDL_scancode_tables.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_scancode_tables.c.i: cmake_force
@@ -596,7 +612,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_scancode_tables.c.s: cmak
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_touch.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_touch.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/events/SDL_touch.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_touch.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_58) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_touch.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_62) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_touch.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_touch.c.o -MF CMakeFiles/SDL2-static.dir/src/events/SDL_touch.c.o.d -o CMakeFiles/SDL2-static.dir/src/events/SDL_touch.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/events/SDL_touch.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_touch.c.i: cmake_force
@@ -610,7 +626,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_touch.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_windowevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_windowevents.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/events/SDL_windowevents.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_windowevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_59) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_windowevents.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_63) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_windowevents.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_windowevents.c.o -MF CMakeFiles/SDL2-static.dir/src/events/SDL_windowevents.c.o.d -o CMakeFiles/SDL2-static.dir/src/events/SDL_windowevents.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/events/SDL_windowevents.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_windowevents.c.i: cmake_force
@@ -624,7 +640,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/events/SDL_windowevents.c.s: cmake_f
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/imKStoUCS.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/imKStoUCS.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/events/imKStoUCS.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/imKStoUCS.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_60) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/imKStoUCS.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_64) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/events/imKStoUCS.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/events/imKStoUCS.c.o -MF CMakeFiles/SDL2-static.dir/src/events/imKStoUCS.c.o.d -o CMakeFiles/SDL2-static.dir/src/events/imKStoUCS.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/events/imKStoUCS.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/events/imKStoUCS.c.i: cmake_force
@@ -638,7 +654,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/events/imKStoUCS.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/file/SDL_rwops.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/file/SDL_rwops.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/file/SDL_rwops.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/file/SDL_rwops.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_61) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/file/SDL_rwops.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_65) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/file/SDL_rwops.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/file/SDL_rwops.c.o -MF CMakeFiles/SDL2-static.dir/src/file/SDL_rwops.c.o.d -o CMakeFiles/SDL2-static.dir/src/file/SDL_rwops.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/file/SDL_rwops.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/file/SDL_rwops.c.i: cmake_force
@@ -652,7 +668,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/file/SDL_rwops.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/SDL_haptic.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/SDL_haptic.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/haptic/SDL_haptic.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/SDL_haptic.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_62) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/SDL_haptic.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_66) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/SDL_haptic.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/SDL_haptic.c.o -MF CMakeFiles/SDL2-static.dir/src/haptic/SDL_haptic.c.o.d -o CMakeFiles/SDL2-static.dir/src/haptic/SDL_haptic.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/haptic/SDL_haptic.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/SDL_haptic.c.i: cmake_force
@@ -666,7 +682,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/SDL_haptic.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/hidapi/SDL_hidapi.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/hidapi/SDL_hidapi.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/hidapi/SDL_hidapi.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/hidapi/SDL_hidapi.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_63) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/hidapi/SDL_hidapi.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_67) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/hidapi/SDL_hidapi.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/hidapi/SDL_hidapi.c.o -MF CMakeFiles/SDL2-static.dir/src/hidapi/SDL_hidapi.c.o.d -o CMakeFiles/SDL2-static.dir/src/hidapi/SDL_hidapi.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/hidapi/SDL_hidapi.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/hidapi/SDL_hidapi.c.i: cmake_force
@@ -680,7 +696,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/hidapi/SDL_hidapi.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_gamecontroller.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_gamecontroller.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/SDL_gamecontroller.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_gamecontroller.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_64) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_gamecontroller.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_68) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_gamecontroller.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_gamecontroller.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/SDL_gamecontroller.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/SDL_gamecontroller.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/SDL_gamecontroller.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_gamecontroller.c.i: cmake_force
@@ -694,7 +710,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_gamecontroller.c.s: cma
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_joystick.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_joystick.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/SDL_joystick.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_joystick.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_65) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_joystick.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_69) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_joystick.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_joystick.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/SDL_joystick.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/SDL_joystick.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/SDL_joystick.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_joystick.c.i: cmake_force
@@ -708,7 +724,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_joystick.c.s: cmake_for
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_steam_virtual_gamepad.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_steam_virtual_gamepad.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/SDL_steam_virtual_gamepad.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_steam_virtual_gamepad.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_66) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_steam_virtual_gamepad.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_70) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_steam_virtual_gamepad.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_steam_virtual_gamepad.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/SDL_steam_virtual_gamepad.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/SDL_steam_virtual_gamepad.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/SDL_steam_virtual_gamepad.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_steam_virtual_gamepad.c.i: cmake_force
@@ -722,7 +738,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/SDL_steam_virtual_gamepad.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/controller_type.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/controller_type.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/controller_type.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/controller_type.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_67) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/controller_type.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_71) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/controller_type.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/controller_type.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/controller_type.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/controller_type.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/controller_type.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/controller_type.c.i: cmake_force
@@ -736,7 +752,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/controller_type.c.s: cmake_
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_atan2.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_atan2.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/e_atan2.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_atan2.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_68) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_atan2.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_72) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_atan2.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_atan2.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/e_atan2.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/e_atan2.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/e_atan2.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_atan2.c.i: cmake_force
@@ -750,7 +766,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_atan2.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_exp.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_exp.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/e_exp.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_exp.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_69) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_exp.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_73) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_exp.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_exp.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/e_exp.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/e_exp.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/e_exp.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_exp.c.i: cmake_force
@@ -764,7 +780,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_exp.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_fmod.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_fmod.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/e_fmod.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_fmod.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_70) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_fmod.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_74) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_fmod.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_fmod.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/e_fmod.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/e_fmod.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/e_fmod.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_fmod.c.i: cmake_force
@@ -778,7 +794,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_fmod.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/e_log.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_71) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_75) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/e_log.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/e_log.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/e_log.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log.c.i: cmake_force
@@ -792,7 +808,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log10.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log10.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/e_log10.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log10.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_72) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log10.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_76) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log10.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log10.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/e_log10.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/e_log10.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/e_log10.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log10.c.i: cmake_force
@@ -806,7 +822,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_log10.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_pow.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_pow.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/e_pow.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_pow.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_73) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_pow.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_77) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_pow.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_pow.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/e_pow.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/e_pow.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/e_pow.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_pow.c.i: cmake_force
@@ -820,7 +836,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_pow.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_rem_pio2.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_rem_pio2.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/e_rem_pio2.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_rem_pio2.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_74) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_rem_pio2.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_78) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_rem_pio2.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_rem_pio2.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/e_rem_pio2.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/e_rem_pio2.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/e_rem_pio2.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_rem_pio2.c.i: cmake_force
@@ -834,7 +850,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_rem_pio2.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_sqrt.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_sqrt.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/e_sqrt.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_sqrt.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_75) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_sqrt.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_79) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_sqrt.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_sqrt.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/e_sqrt.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/e_sqrt.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/e_sqrt.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_sqrt.c.i: cmake_force
@@ -848,7 +864,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/e_sqrt.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_cos.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_cos.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/k_cos.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_cos.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_76) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_cos.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_80) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_cos.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_cos.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/k_cos.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/k_cos.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/k_cos.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_cos.c.i: cmake_force
@@ -862,7 +878,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_cos.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_rem_pio2.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_rem_pio2.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/k_rem_pio2.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_rem_pio2.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_77) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_rem_pio2.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_81) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_rem_pio2.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_rem_pio2.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/k_rem_pio2.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/k_rem_pio2.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/k_rem_pio2.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_rem_pio2.c.i: cmake_force
@@ -876,7 +892,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_rem_pio2.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_sin.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_sin.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/k_sin.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_sin.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_78) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_sin.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_82) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_sin.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_sin.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/k_sin.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/k_sin.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/k_sin.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_sin.c.i: cmake_force
@@ -890,7 +906,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_sin.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_tan.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_tan.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/k_tan.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_tan.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_79) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_tan.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_83) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_tan.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_tan.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/k_tan.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/k_tan.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/k_tan.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_tan.c.i: cmake_force
@@ -904,7 +920,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/k_tan.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_atan.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_atan.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/s_atan.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_atan.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_80) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_atan.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_84) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_atan.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_atan.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/s_atan.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/s_atan.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/s_atan.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_atan.c.i: cmake_force
@@ -918,7 +934,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_atan.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_copysign.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_copysign.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/s_copysign.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_copysign.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_81) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_copysign.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_85) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_copysign.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_copysign.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/s_copysign.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/s_copysign.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/s_copysign.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_copysign.c.i: cmake_force
@@ -932,7 +948,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_copysign.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_cos.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_cos.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/s_cos.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_cos.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_82) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_cos.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_86) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_cos.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_cos.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/s_cos.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/s_cos.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/s_cos.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_cos.c.i: cmake_force
@@ -946,7 +962,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_cos.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_fabs.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_fabs.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/s_fabs.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_fabs.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_83) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_fabs.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_87) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_fabs.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_fabs.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/s_fabs.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/s_fabs.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/s_fabs.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_fabs.c.i: cmake_force
@@ -960,7 +976,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_fabs.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_floor.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_floor.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/s_floor.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_floor.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_84) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_floor.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_88) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_floor.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_floor.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/s_floor.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/s_floor.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/s_floor.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_floor.c.i: cmake_force
@@ -974,7 +990,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_floor.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_scalbn.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_scalbn.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/s_scalbn.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_scalbn.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_85) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_scalbn.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_89) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_scalbn.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_scalbn.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/s_scalbn.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/s_scalbn.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/s_scalbn.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_scalbn.c.i: cmake_force
@@ -988,7 +1004,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_scalbn.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_sin.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_sin.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/s_sin.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_sin.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_86) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_sin.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_90) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_sin.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_sin.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/s_sin.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/s_sin.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/s_sin.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_sin.c.i: cmake_force
@@ -1002,7 +1018,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_sin.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_tan.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_tan.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/libm/s_tan.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_tan.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_87) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_tan.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_91) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_tan.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_tan.c.o -MF CMakeFiles/SDL2-static.dir/src/libm/s_tan.c.o.d -o CMakeFiles/SDL2-static.dir/src/libm/s_tan.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/libm/s_tan.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_tan.c.i: cmake_force
@@ -1016,7 +1032,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/libm/s_tan.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/locale/SDL_locale.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/locale/SDL_locale.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/locale/SDL_locale.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/locale/SDL_locale.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_88) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/locale/SDL_locale.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_92) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/locale/SDL_locale.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/locale/SDL_locale.c.o -MF CMakeFiles/SDL2-static.dir/src/locale/SDL_locale.c.o.d -o CMakeFiles/SDL2-static.dir/src/locale/SDL_locale.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/locale/SDL_locale.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/locale/SDL_locale.c.i: cmake_force
@@ -1030,7 +1046,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/locale/SDL_locale.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/misc/SDL_url.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/misc/SDL_url.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/misc/SDL_url.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/misc/SDL_url.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_89) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/misc/SDL_url.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_93) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/misc/SDL_url.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/misc/SDL_url.c.o -MF CMakeFiles/SDL2-static.dir/src/misc/SDL_url.c.o.d -o CMakeFiles/SDL2-static.dir/src/misc/SDL_url.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/misc/SDL_url.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/misc/SDL_url.c.i: cmake_force
@@ -1044,7 +1060,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/misc/SDL_url.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/power/SDL_power.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/power/SDL_power.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/power/SDL_power.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/power/SDL_power.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_90) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/power/SDL_power.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_94) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/power/SDL_power.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/power/SDL_power.c.o -MF CMakeFiles/SDL2-static.dir/src/power/SDL_power.c.o.d -o CMakeFiles/SDL2-static.dir/src/power/SDL_power.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/power/SDL_power.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/power/SDL_power.c.i: cmake_force
@@ -1058,7 +1074,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/power/SDL_power.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_d3dmath.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_d3dmath.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/SDL_d3dmath.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_d3dmath.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_91) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_d3dmath.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_95) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_d3dmath.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_d3dmath.c.o -MF CMakeFiles/SDL2-static.dir/src/render/SDL_d3dmath.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/SDL_d3dmath.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/SDL_d3dmath.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_d3dmath.c.i: cmake_force
@@ -1072,7 +1088,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_d3dmath.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_render.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_render.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/SDL_render.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_render.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_92) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_render.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_96) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_render.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_render.c.o -MF CMakeFiles/SDL2-static.dir/src/render/SDL_render.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/SDL_render.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/SDL_render.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_render.c.i: cmake_force
@@ -1086,7 +1102,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_render.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_yuv_sw.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_yuv_sw.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/SDL_yuv_sw.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_yuv_sw.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_93) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_yuv_sw.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_97) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_yuv_sw.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_yuv_sw.c.o -MF CMakeFiles/SDL2-static.dir/src/render/SDL_yuv_sw.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/SDL_yuv_sw.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/SDL_yuv_sw.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_yuv_sw.c.i: cmake_force
@@ -1100,7 +1116,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/SDL_yuv_sw.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_render_d3d.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_render_d3d.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/direct3d/SDL_render_d3d.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_render_d3d.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_94) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_render_d3d.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_98) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_render_d3d.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_render_d3d.c.o -MF CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_render_d3d.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_render_d3d.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/direct3d/SDL_render_d3d.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_render_d3d.c.i: cmake_force
@@ -1114,7 +1130,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_render_d3d.c.s: 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_shaders_d3d.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_shaders_d3d.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/direct3d/SDL_shaders_d3d.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_shaders_d3d.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_95) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_shaders_d3d.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_99) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_shaders_d3d.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_shaders_d3d.c.o -MF CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_shaders_d3d.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_shaders_d3d.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/direct3d/SDL_shaders_d3d.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_shaders_d3d.c.i: cmake_force
@@ -1128,7 +1144,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_shaders_d3d.c.s:
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_render_d3d11.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_render_d3d11.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/direct3d11/SDL_render_d3d11.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_render_d3d11.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_96) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_render_d3d11.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_100) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_render_d3d11.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_render_d3d11.c.o -MF CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_render_d3d11.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_render_d3d11.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/direct3d11/SDL_render_d3d11.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_render_d3d11.c.i: cmake_force
@@ -1142,7 +1158,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_render_d3d11.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_shaders_d3d11.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_shaders_d3d11.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/direct3d11/SDL_shaders_d3d11.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_shaders_d3d11.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_97) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_shaders_d3d11.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_101) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_shaders_d3d11.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_shaders_d3d11.c.o -MF CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_shaders_d3d11.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_shaders_d3d11.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/direct3d11/SDL_shaders_d3d11.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_shaders_d3d11.c.i: cmake_force
@@ -1156,7 +1172,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_shaders_d3d11.
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_render_d3d12.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_render_d3d12.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/direct3d12/SDL_render_d3d12.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_render_d3d12.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_98) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_render_d3d12.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_102) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_render_d3d12.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_render_d3d12.c.o -MF CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_render_d3d12.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_render_d3d12.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/direct3d12/SDL_render_d3d12.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_render_d3d12.c.i: cmake_force
@@ -1170,7 +1186,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_render_d3d12.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_shaders_d3d12.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_shaders_d3d12.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/direct3d12/SDL_shaders_d3d12.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_shaders_d3d12.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_99) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_shaders_d3d12.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_103) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_shaders_d3d12.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_shaders_d3d12.c.o -MF CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_shaders_d3d12.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_shaders_d3d12.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/direct3d12/SDL_shaders_d3d12.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_shaders_d3d12.c.i: cmake_force
@@ -1184,7 +1200,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_shaders_d3d12.
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_render_gl.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_render_gl.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/opengl/SDL_render_gl.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_render_gl.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_100) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_render_gl.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_104) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_render_gl.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_render_gl.c.o -MF CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_render_gl.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_render_gl.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/opengl/SDL_render_gl.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_render_gl.c.i: cmake_force
@@ -1198,7 +1214,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_render_gl.c.s: cma
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_shaders_gl.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_shaders_gl.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/opengl/SDL_shaders_gl.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_shaders_gl.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_101) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_shaders_gl.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_105) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_shaders_gl.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_shaders_gl.c.o -MF CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_shaders_gl.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_shaders_gl.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/opengl/SDL_shaders_gl.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_shaders_gl.c.i: cmake_force
@@ -1212,7 +1228,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_shaders_gl.c.s: cm
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles/SDL_render_gles.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles/SDL_render_gles.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/opengles/SDL_render_gles.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles/SDL_render_gles.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_102) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles/SDL_render_gles.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_106) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles/SDL_render_gles.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles/SDL_render_gles.c.o -MF CMakeFiles/SDL2-static.dir/src/render/opengles/SDL_render_gles.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/opengles/SDL_render_gles.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/opengles/SDL_render_gles.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles/SDL_render_gles.c.i: cmake_force
@@ -1226,7 +1242,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles/SDL_render_gles.c.s:
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_render_gles2.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_render_gles2.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/opengles2/SDL_render_gles2.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_render_gles2.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_103) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_render_gles2.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_107) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_render_gles2.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_render_gles2.c.o -MF CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_render_gles2.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_render_gles2.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/opengles2/SDL_render_gles2.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_render_gles2.c.i: cmake_force
@@ -1240,7 +1256,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_render_gles2.c.
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_shaders_gles2.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_shaders_gles2.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/opengles2/SDL_shaders_gles2.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_shaders_gles2.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_104) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_shaders_gles2.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_108) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_shaders_gles2.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_shaders_gles2.c.o -MF CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_shaders_gles2.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_shaders_gles2.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/opengles2/SDL_shaders_gles2.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_shaders_gles2.c.i: cmake_force
@@ -1254,7 +1270,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_shaders_gles2.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/ps2/SDL_render_ps2.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/ps2/SDL_render_ps2.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/ps2/SDL_render_ps2.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/ps2/SDL_render_ps2.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_105) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/ps2/SDL_render_ps2.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_109) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/ps2/SDL_render_ps2.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/ps2/SDL_render_ps2.c.o -MF CMakeFiles/SDL2-static.dir/src/render/ps2/SDL_render_ps2.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/ps2/SDL_render_ps2.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/ps2/SDL_render_ps2.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/ps2/SDL_render_ps2.c.i: cmake_force
@@ -1268,7 +1284,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/ps2/SDL_render_ps2.c.s: cmake
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/psp/SDL_render_psp.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/psp/SDL_render_psp.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/psp/SDL_render_psp.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/psp/SDL_render_psp.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_106) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/psp/SDL_render_psp.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_110) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/psp/SDL_render_psp.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/psp/SDL_render_psp.c.o -MF CMakeFiles/SDL2-static.dir/src/render/psp/SDL_render_psp.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/psp/SDL_render_psp.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/psp/SDL_render_psp.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/psp/SDL_render_psp.c.i: cmake_force
@@ -1282,7 +1298,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/psp/SDL_render_psp.c.s: cmake
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendfillrect.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendfillrect.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/software/SDL_blendfillrect.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendfillrect.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_107) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendfillrect.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_111) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendfillrect.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendfillrect.c.o -MF CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendfillrect.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendfillrect.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/software/SDL_blendfillrect.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendfillrect.c.i: cmake_force
@@ -1296,7 +1312,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendfillrect.c.
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendline.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendline.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/software/SDL_blendline.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendline.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_108) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendline.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_112) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendline.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendline.c.o -MF CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendline.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendline.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/software/SDL_blendline.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendline.c.i: cmake_force
@@ -1310,7 +1326,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendline.c.s: c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendpoint.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendpoint.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/software/SDL_blendpoint.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendpoint.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_109) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendpoint.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_113) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendpoint.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendpoint.c.o -MF CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendpoint.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendpoint.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/software/SDL_blendpoint.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendpoint.c.i: cmake_force
@@ -1324,7 +1340,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendpoint.c.s: 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawline.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawline.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/software/SDL_drawline.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawline.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_110) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawline.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_114) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawline.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawline.c.o -MF CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawline.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawline.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/software/SDL_drawline.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawline.c.i: cmake_force
@@ -1338,7 +1354,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawline.c.s: cm
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawpoint.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawpoint.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/software/SDL_drawpoint.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawpoint.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_111) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawpoint.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_115) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawpoint.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawpoint.c.o -MF CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawpoint.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawpoint.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/software/SDL_drawpoint.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawpoint.c.i: cmake_force
@@ -1352,7 +1368,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawpoint.c.s: c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_render_sw.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_render_sw.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/software/SDL_render_sw.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_render_sw.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_112) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_render_sw.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_116) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_render_sw.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_render_sw.c.o -MF CMakeFiles/SDL2-static.dir/src/render/software/SDL_render_sw.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/software/SDL_render_sw.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/software/SDL_render_sw.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_render_sw.c.i: cmake_force
@@ -1366,7 +1382,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_render_sw.c.s: c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_rotate.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_rotate.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/software/SDL_rotate.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_rotate.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_113) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_rotate.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_117) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_rotate.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_rotate.c.o -MF CMakeFiles/SDL2-static.dir/src/render/software/SDL_rotate.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/software/SDL_rotate.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/software/SDL_rotate.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_rotate.c.i: cmake_force
@@ -1380,7 +1396,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_rotate.c.s: cmak
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_triangle.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_triangle.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/software/SDL_triangle.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_triangle.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_114) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_triangle.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_118) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_triangle.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_triangle.c.o -MF CMakeFiles/SDL2-static.dir/src/render/software/SDL_triangle.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/software/SDL_triangle.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/software/SDL_triangle.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_triangle.c.i: cmake_force
@@ -1394,7 +1410,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/software/SDL_triangle.c.s: cm
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/vitagxm/SDL_render_vita_gxm.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_115) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_119) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm.c.o -MF CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/vitagxm/SDL_render_vita_gxm.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm.c.i: cmake_force
@@ -1408,7 +1424,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/vitagxm/SDL_render_vita_gxm_memory.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_116) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_120) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.o -MF CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/vitagxm/SDL_render_vita_gxm_memory.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.i: cmake_force
@@ -1422,7 +1438,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_m
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/render/vitagxm/SDL_render_vita_gxm_tools.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_117) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_121) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.o -MF CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.o.d -o CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/render/vitagxm/SDL_render_vita_gxm_tools.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.i: cmake_force
@@ -1436,7 +1452,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_t
 external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/SDL_sensor.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/SDL_sensor.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/sensor/SDL_sensor.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/SDL_sensor.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_118) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/SDL_sensor.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_122) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/SDL_sensor.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/SDL_sensor.c.o -MF CMakeFiles/SDL2-static.dir/src/sensor/SDL_sensor.c.o.d -o CMakeFiles/SDL2-static.dir/src/sensor/SDL_sensor.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/sensor/SDL_sensor.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/SDL_sensor.c.i: cmake_force
@@ -1450,7 +1466,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/SDL_sensor.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc16.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc16.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/stdlib/SDL_crc16.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc16.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_119) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc16.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_123) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc16.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc16.c.o -MF CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc16.c.o.d -o CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc16.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/stdlib/SDL_crc16.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc16.c.i: cmake_force
@@ -1464,7 +1480,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc16.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc32.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc32.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/stdlib/SDL_crc32.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc32.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_120) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc32.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_124) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc32.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc32.c.o -MF CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc32.c.o.d -o CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc32.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/stdlib/SDL_crc32.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc32.c.i: cmake_force
@@ -1478,7 +1494,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc32.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_getenv.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_getenv.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/stdlib/SDL_getenv.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_getenv.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_121) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_getenv.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_125) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_getenv.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_getenv.c.o -MF CMakeFiles/SDL2-static.dir/src/stdlib/SDL_getenv.c.o.d -o CMakeFiles/SDL2-static.dir/src/stdlib/SDL_getenv.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/stdlib/SDL_getenv.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_getenv.c.i: cmake_force
@@ -1492,7 +1508,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_getenv.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_iconv.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_iconv.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/stdlib/SDL_iconv.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_iconv.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_122) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_iconv.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_126) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_iconv.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_iconv.c.o -MF CMakeFiles/SDL2-static.dir/src/stdlib/SDL_iconv.c.o.d -o CMakeFiles/SDL2-static.dir/src/stdlib/SDL_iconv.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/stdlib/SDL_iconv.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_iconv.c.i: cmake_force
@@ -1506,7 +1522,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_iconv.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_malloc.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_malloc.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/stdlib/SDL_malloc.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_malloc.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_123) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_malloc.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_127) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_malloc.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_malloc.c.o -MF CMakeFiles/SDL2-static.dir/src/stdlib/SDL_malloc.c.o.d -o CMakeFiles/SDL2-static.dir/src/stdlib/SDL_malloc.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/stdlib/SDL_malloc.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_malloc.c.i: cmake_force
@@ -1520,7 +1536,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_malloc.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_mslibc.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_mslibc.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/stdlib/SDL_mslibc.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_mslibc.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_124) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_mslibc.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_128) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_mslibc.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_mslibc.c.o -MF CMakeFiles/SDL2-static.dir/src/stdlib/SDL_mslibc.c.o.d -o CMakeFiles/SDL2-static.dir/src/stdlib/SDL_mslibc.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/stdlib/SDL_mslibc.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_mslibc.c.i: cmake_force
@@ -1534,7 +1550,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_mslibc.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_qsort.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_qsort.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/stdlib/SDL_qsort.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_qsort.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_125) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_qsort.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_129) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_qsort.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_qsort.c.o -MF CMakeFiles/SDL2-static.dir/src/stdlib/SDL_qsort.c.o.d -o CMakeFiles/SDL2-static.dir/src/stdlib/SDL_qsort.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/stdlib/SDL_qsort.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_qsort.c.i: cmake_force
@@ -1548,7 +1564,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_qsort.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_stdlib.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_stdlib.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/stdlib/SDL_stdlib.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_stdlib.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_126) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_stdlib.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_130) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_stdlib.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_stdlib.c.o -MF CMakeFiles/SDL2-static.dir/src/stdlib/SDL_stdlib.c.o.d -o CMakeFiles/SDL2-static.dir/src/stdlib/SDL_stdlib.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/stdlib/SDL_stdlib.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_stdlib.c.i: cmake_force
@@ -1562,7 +1578,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_stdlib.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_string.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_string.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/stdlib/SDL_string.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_string.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_127) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_string.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_131) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_string.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_string.c.o -MF CMakeFiles/SDL2-static.dir/src/stdlib/SDL_string.c.o.d -o CMakeFiles/SDL2-static.dir/src/stdlib/SDL_string.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/stdlib/SDL_string.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_string.c.i: cmake_force
@@ -1576,7 +1592,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_string.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_strtokr.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_strtokr.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/stdlib/SDL_strtokr.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_strtokr.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_128) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_strtokr.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_132) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_strtokr.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_strtokr.c.o -MF CMakeFiles/SDL2-static.dir/src/stdlib/SDL_strtokr.c.o.d -o CMakeFiles/SDL2-static.dir/src/stdlib/SDL_strtokr.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/stdlib/SDL_strtokr.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_strtokr.c.i: cmake_force
@@ -1590,7 +1606,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/stdlib/SDL_strtokr.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/SDL_thread.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/SDL_thread.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/thread/SDL_thread.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/SDL_thread.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_129) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/thread/SDL_thread.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_133) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/thread/SDL_thread.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/thread/SDL_thread.c.o -MF CMakeFiles/SDL2-static.dir/src/thread/SDL_thread.c.o.d -o CMakeFiles/SDL2-static.dir/src/thread/SDL_thread.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/thread/SDL_thread.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/SDL_thread.c.i: cmake_force
@@ -1604,7 +1620,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/thread/SDL_thread.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/timer/SDL_timer.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/timer/SDL_timer.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/timer/SDL_timer.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/timer/SDL_timer.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_130) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/timer/SDL_timer.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_134) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/timer/SDL_timer.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/timer/SDL_timer.c.o -MF CMakeFiles/SDL2-static.dir/src/timer/SDL_timer.c.o.d -o CMakeFiles/SDL2-static.dir/src/timer/SDL_timer.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/timer/SDL_timer.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/timer/SDL_timer.c.i: cmake_force
@@ -1618,7 +1634,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/timer/SDL_timer.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_RLEaccel.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_RLEaccel.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_RLEaccel.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_RLEaccel.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_131) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_RLEaccel.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_135) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_RLEaccel.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_RLEaccel.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_RLEaccel.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_RLEaccel.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_RLEaccel.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_RLEaccel.c.i: cmake_force
@@ -1632,7 +1648,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_RLEaccel.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_blit.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_132) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_136) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_blit.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_blit.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_blit.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit.c.i: cmake_force
@@ -1646,7 +1662,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_0.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_0.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_blit_0.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_0.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_133) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_0.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_137) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_0.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_0.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_blit_0.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_blit_0.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_blit_0.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_0.c.i: cmake_force
@@ -1660,7 +1676,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_0.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_1.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_1.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_blit_1.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_1.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_134) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_1.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_138) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_1.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_1.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_blit_1.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_blit_1.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_blit_1.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_1.c.i: cmake_force
@@ -1674,7 +1690,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_1.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_A.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_A.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_blit_A.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_A.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_135) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_A.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_139) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_A.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_A.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_blit_A.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_blit_A.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_blit_A.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_A.c.i: cmake_force
@@ -1688,7 +1704,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_A.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_N.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_N.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_blit_N.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_N.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_136) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_N.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_140) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_N.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_N.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_blit_N.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_blit_N.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_blit_N.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_N.c.i: cmake_force
@@ -1702,7 +1718,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_N.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_auto.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_auto.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_blit_auto.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_auto.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_137) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_auto.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_141) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_auto.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_auto.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_blit_auto.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_blit_auto.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_blit_auto.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_auto.c.i: cmake_force
@@ -1716,7 +1732,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_auto.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_copy.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_copy.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_blit_copy.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_copy.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_138) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_copy.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_142) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_copy.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_copy.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_blit_copy.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_blit_copy.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_blit_copy.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_copy.c.i: cmake_force
@@ -1730,7 +1746,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_copy.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_slow.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_slow.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_blit_slow.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_slow.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_139) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_slow.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_143) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_slow.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_slow.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_blit_slow.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_blit_slow.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_blit_slow.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_slow.c.i: cmake_force
@@ -1744,7 +1760,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_blit_slow.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_bmp.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_bmp.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_bmp.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_bmp.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_140) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_bmp.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_144) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_bmp.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_bmp.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_bmp.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_bmp.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_bmp.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_bmp.c.i: cmake_force
@@ -1758,7 +1774,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_bmp.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_clipboard.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_clipboard.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_clipboard.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_clipboard.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_141) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_clipboard.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_145) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_clipboard.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_clipboard.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_clipboard.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_clipboard.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_clipboard.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_clipboard.c.i: cmake_force
@@ -1772,7 +1788,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_clipboard.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_egl.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_egl.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_egl.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_egl.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_142) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_egl.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_146) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_egl.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_egl.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_egl.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_egl.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_egl.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_egl.c.i: cmake_force
@@ -1786,7 +1802,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_egl.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_fillrect.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_fillrect.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_fillrect.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_fillrect.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_143) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_fillrect.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_147) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_fillrect.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_fillrect.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_fillrect.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_fillrect.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_fillrect.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_fillrect.c.i: cmake_force
@@ -1800,7 +1816,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_fillrect.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_pixels.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_pixels.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_pixels.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_pixels.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_144) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_pixels.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_148) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_pixels.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_pixels.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_pixels.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_pixels.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_pixels.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_pixels.c.i: cmake_force
@@ -1814,7 +1830,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_pixels.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_rect.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_rect.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_rect.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_rect.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_145) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_rect.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_149) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_rect.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_rect.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_rect.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_rect.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_rect.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_rect.c.i: cmake_force
@@ -1828,7 +1844,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_rect.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_shape.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_shape.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_shape.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_shape.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_146) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_shape.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_150) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_shape.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_shape.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_shape.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_shape.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_shape.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_shape.c.i: cmake_force
@@ -1842,7 +1858,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_shape.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_stretch.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_stretch.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_stretch.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_stretch.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_147) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_stretch.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_151) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_stretch.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_stretch.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_stretch.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_stretch.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_stretch.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_stretch.c.i: cmake_force
@@ -1856,7 +1872,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_stretch.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_surface.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_surface.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_surface.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_surface.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_148) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_surface.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_152) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_surface.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_surface.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_surface.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_surface.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_surface.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_surface.c.i: cmake_force
@@ -1870,7 +1886,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_surface.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_video.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_video.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_video.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_video.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_149) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_video.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_153) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_video.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_video.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_video.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_video.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_video.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_video.c.i: cmake_force
@@ -1884,7 +1900,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_video.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_vulkan_utils.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_vulkan_utils.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_vulkan_utils.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_vulkan_utils.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_150) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_vulkan_utils.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_154) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_vulkan_utils.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_vulkan_utils.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_vulkan_utils.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_vulkan_utils.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_vulkan_utils.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_vulkan_utils.c.i: cmake_force
@@ -1898,7 +1914,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_vulkan_utils.c.s: cmake_fo
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_yuv.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_yuv.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/SDL_yuv.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_yuv.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_151) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_yuv.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_155) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_yuv.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_yuv.c.o -MF CMakeFiles/SDL2-static.dir/src/video/SDL_yuv.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/SDL_yuv.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/SDL_yuv.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_yuv.c.i: cmake_force
@@ -1912,7 +1928,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/SDL_yuv.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/yuv2rgb/yuv_rgb_lsx.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_152) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_156) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.o -MF CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/yuv2rgb/yuv_rgb_lsx.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.i: cmake_force
@@ -1926,7 +1942,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.s: cmake
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_sse.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_sse.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/yuv2rgb/yuv_rgb_sse.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_sse.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_153) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_sse.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_157) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_sse.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_sse.c.o -MF CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_sse.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_sse.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/yuv2rgb/yuv_rgb_sse.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_sse.c.i: cmake_force
@@ -1940,7 +1956,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_sse.c.s: cmake
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/yuv2rgb/yuv_rgb_std.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_154) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_158) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.o -MF CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/yuv2rgb/yuv_rgb_std.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.i: cmake_force
@@ -1954,7 +1970,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.s: cmake
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dummy/SDL_dummyaudio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dummy/SDL_dummyaudio.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/audio/dummy/SDL_dummyaudio.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dummy/SDL_dummyaudio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_155) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dummy/SDL_dummyaudio.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_159) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dummy/SDL_dummyaudio.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dummy/SDL_dummyaudio.c.o -MF CMakeFiles/SDL2-static.dir/src/audio/dummy/SDL_dummyaudio.c.o.d -o CMakeFiles/SDL2-static.dir/src/audio/dummy/SDL_dummyaudio.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/audio/dummy/SDL_dummyaudio.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dummy/SDL_dummyaudio.c.i: cmake_force
@@ -1968,7 +1984,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dummy/SDL_dummyaudio.c.s: cmak
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/disk/SDL_diskaudio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/disk/SDL_diskaudio.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/audio/disk/SDL_diskaudio.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/disk/SDL_diskaudio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_156) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/disk/SDL_diskaudio.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_160) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/disk/SDL_diskaudio.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/audio/disk/SDL_diskaudio.c.o -MF CMakeFiles/SDL2-static.dir/src/audio/disk/SDL_diskaudio.c.o.d -o CMakeFiles/SDL2-static.dir/src/audio/disk/SDL_diskaudio.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/audio/disk/SDL_diskaudio.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/disk/SDL_diskaudio.c.i: cmake_force
@@ -1982,7 +1998,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/audio/disk/SDL_diskaudio.c.s: cmake_
 external/SDL/CMakeFiles/SDL2-static.dir/src/loadso/dlopen/SDL_sysloadso.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/loadso/dlopen/SDL_sysloadso.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/loadso/dlopen/SDL_sysloadso.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/loadso/dlopen/SDL_sysloadso.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_157) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/loadso/dlopen/SDL_sysloadso.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_161) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/loadso/dlopen/SDL_sysloadso.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/loadso/dlopen/SDL_sysloadso.c.o -MF CMakeFiles/SDL2-static.dir/src/loadso/dlopen/SDL_sysloadso.c.o.d -o CMakeFiles/SDL2-static.dir/src/loadso/dlopen/SDL_sysloadso.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/loadso/dlopen/SDL_sysloadso.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/loadso/dlopen/SDL_sysloadso.c.i: cmake_force
@@ -1996,7 +2012,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/loadso/dlopen/SDL_sysloadso.c.s: cma
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/virtual/SDL_virtualjoystick.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/virtual/SDL_virtualjoystick.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/virtual/SDL_virtualjoystick.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/virtual/SDL_virtualjoystick.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_158) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/virtual/SDL_virtualjoystick.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_162) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/virtual/SDL_virtualjoystick.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/virtual/SDL_virtualjoystick.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/virtual/SDL_virtualjoystick.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/virtual/SDL_virtualjoystick.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/virtual/SDL_virtualjoystick.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/virtual/SDL_virtualjoystick.c.i: cmake_force
@@ -2010,7 +2026,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/virtual/SDL_virtualjoystick
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullevents.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/dummy/SDL_nullevents.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_159) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullevents.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_163) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullevents.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullevents.c.o -MF CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullevents.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullevents.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/dummy/SDL_nullevents.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullevents.c.i: cmake_force
@@ -2024,7 +2040,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullevents.c.s: cmak
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullframebuffer.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullframebuffer.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/dummy/SDL_nullframebuffer.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullframebuffer.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_160) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullframebuffer.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_164) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullframebuffer.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullframebuffer.c.o -MF CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullframebuffer.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullframebuffer.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/dummy/SDL_nullframebuffer.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullframebuffer.c.i: cmake_force
@@ -2038,7 +2054,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullframebuffer.c.s:
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullvideo.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullvideo.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/dummy/SDL_nullvideo.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullvideo.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_161) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullvideo.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_165) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullvideo.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullvideo.c.o -MF CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullvideo.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullvideo.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/dummy/SDL_nullvideo.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullvideo.c.i: cmake_force
@@ -2052,7 +2068,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullvideo.c.s: cmake
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenevents.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/offscreen/SDL_offscreenevents.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_162) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenevents.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_166) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenevents.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenevents.c.o -MF CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenevents.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenevents.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/offscreen/SDL_offscreenevents.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenevents.c.i: cmake_force
@@ -2066,7 +2082,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenevents.
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenframebuffer.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenframebuffer.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/offscreen/SDL_offscreenframebuffer.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenframebuffer.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_163) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenframebuffer.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_167) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenframebuffer.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenframebuffer.c.o -MF CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenframebuffer.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenframebuffer.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/offscreen/SDL_offscreenframebuffer.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenframebuffer.c.i: cmake_force
@@ -2080,7 +2096,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenframebu
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenopengles.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenopengles.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/offscreen/SDL_offscreenopengles.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenopengles.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_164) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenopengles.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_168) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenopengles.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenopengles.c.o -MF CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenopengles.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenopengles.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/offscreen/SDL_offscreenopengles.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenopengles.c.i: cmake_force
@@ -2094,7 +2110,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenopengle
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenvideo.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenvideo.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/offscreen/SDL_offscreenvideo.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenvideo.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_165) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenvideo.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_169) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenvideo.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenvideo.c.o -MF CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenvideo.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenvideo.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/offscreen/SDL_offscreenvideo.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenvideo.c.i: cmake_force
@@ -2108,7 +2124,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenvideo.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenwindow.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenwindow.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/offscreen/SDL_offscreenwindow.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenwindow.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_166) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenwindow.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_170) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenwindow.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenwindow.c.o -MF CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenwindow.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenwindow.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/offscreen/SDL_offscreenwindow.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenwindow.c.i: cmake_force
@@ -2122,7 +2138,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenwindow.
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dsp/SDL_dspaudio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dsp/SDL_dspaudio.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/audio/dsp/SDL_dspaudio.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dsp/SDL_dspaudio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_167) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dsp/SDL_dspaudio.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_171) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dsp/SDL_dspaudio.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dsp/SDL_dspaudio.c.o -MF CMakeFiles/SDL2-static.dir/src/audio/dsp/SDL_dspaudio.c.o.d -o CMakeFiles/SDL2-static.dir/src/audio/dsp/SDL_dspaudio.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/audio/dsp/SDL_dspaudio.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dsp/SDL_dspaudio.c.i: cmake_force
@@ -2136,7 +2152,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/audio/dsp/SDL_dspaudio.c.s: cmake_fo
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/alsa/SDL_alsa_audio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/alsa/SDL_alsa_audio.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/audio/alsa/SDL_alsa_audio.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/alsa/SDL_alsa_audio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_168) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/alsa/SDL_alsa_audio.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_172) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/alsa/SDL_alsa_audio.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/audio/alsa/SDL_alsa_audio.c.o -MF CMakeFiles/SDL2-static.dir/src/audio/alsa/SDL_alsa_audio.c.o.d -o CMakeFiles/SDL2-static.dir/src/audio/alsa/SDL_alsa_audio.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/audio/alsa/SDL_alsa_audio.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/alsa/SDL_alsa_audio.c.i: cmake_force
@@ -2150,7 +2166,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/audio/alsa/SDL_alsa_audio.c.s: cmake
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/jack/SDL_jackaudio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/jack/SDL_jackaudio.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/audio/jack/SDL_jackaudio.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/jack/SDL_jackaudio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_169) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/jack/SDL_jackaudio.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_173) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/jack/SDL_jackaudio.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/audio/jack/SDL_jackaudio.c.o -MF CMakeFiles/SDL2-static.dir/src/audio/jack/SDL_jackaudio.c.o.d -o CMakeFiles/SDL2-static.dir/src/audio/jack/SDL_jackaudio.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/audio/jack/SDL_jackaudio.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/jack/SDL_jackaudio.c.i: cmake_force
@@ -2164,7 +2180,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/audio/jack/SDL_jackaudio.c.s: cmake_
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pipewire/SDL_pipewire.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pipewire/SDL_pipewire.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/audio/pipewire/SDL_pipewire.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pipewire/SDL_pipewire.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_170) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pipewire/SDL_pipewire.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_174) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pipewire/SDL_pipewire.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pipewire/SDL_pipewire.c.o -MF CMakeFiles/SDL2-static.dir/src/audio/pipewire/SDL_pipewire.c.o.d -o CMakeFiles/SDL2-static.dir/src/audio/pipewire/SDL_pipewire.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/audio/pipewire/SDL_pipewire.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pipewire/SDL_pipewire.c.i: cmake_force
@@ -2178,7 +2194,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pipewire/SDL_pipewire.c.s: cma
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pulseaudio/SDL_pulseaudio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pulseaudio/SDL_pulseaudio.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/audio/pulseaudio/SDL_pulseaudio.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pulseaudio/SDL_pulseaudio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_171) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pulseaudio/SDL_pulseaudio.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_175) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pulseaudio/SDL_pulseaudio.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pulseaudio/SDL_pulseaudio.c.o -MF CMakeFiles/SDL2-static.dir/src/audio/pulseaudio/SDL_pulseaudio.c.o.d -o CMakeFiles/SDL2-static.dir/src/audio/pulseaudio/SDL_pulseaudio.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/audio/pulseaudio/SDL_pulseaudio.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pulseaudio/SDL_pulseaudio.c.i: cmake_force
@@ -2192,7 +2208,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/audio/pulseaudio/SDL_pulseaudio.c.s:
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/sndio/SDL_sndioaudio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/sndio/SDL_sndioaudio.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/audio/sndio/SDL_sndioaudio.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/sndio/SDL_sndioaudio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_172) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/sndio/SDL_sndioaudio.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_176) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/audio/sndio/SDL_sndioaudio.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/audio/sndio/SDL_sndioaudio.c.o -MF CMakeFiles/SDL2-static.dir/src/audio/sndio/SDL_sndioaudio.c.o.d -o CMakeFiles/SDL2-static.dir/src/audio/sndio/SDL_sndioaudio.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/audio/sndio/SDL_sndioaudio.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/audio/sndio/SDL_sndioaudio.c.i: cmake_force
@@ -2206,7 +2222,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/audio/sndio/SDL_sndioaudio.c.s: cmak
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11clipboard.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11clipboard.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11clipboard.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11clipboard.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_173) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11clipboard.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_177) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11clipboard.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11clipboard.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11clipboard.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11clipboard.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11clipboard.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11clipboard.c.i: cmake_force
@@ -2220,7 +2236,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11clipboard.c.s: cmak
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11dyn.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11dyn.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11dyn.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11dyn.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_174) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11dyn.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_178) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11dyn.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11dyn.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11dyn.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11dyn.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11dyn.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11dyn.c.i: cmake_force
@@ -2234,7 +2250,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11dyn.c.s: cmake_forc
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11events.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11events.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11events.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11events.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_175) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11events.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_179) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11events.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11events.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11events.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11events.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11events.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11events.c.i: cmake_force
@@ -2248,7 +2264,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11events.c.s: cmake_f
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11framebuffer.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11framebuffer.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11framebuffer.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11framebuffer.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_176) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11framebuffer.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_180) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11framebuffer.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11framebuffer.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11framebuffer.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11framebuffer.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11framebuffer.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11framebuffer.c.i: cmake_force
@@ -2262,7 +2278,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11framebuffer.c.s: cm
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11keyboard.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11keyboard.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11keyboard.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11keyboard.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_177) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11keyboard.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_181) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11keyboard.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11keyboard.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11keyboard.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11keyboard.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11keyboard.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11keyboard.c.i: cmake_force
@@ -2276,7 +2292,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11keyboard.c.s: cmake
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11messagebox.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11messagebox.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11messagebox.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11messagebox.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_178) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11messagebox.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_182) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11messagebox.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11messagebox.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11messagebox.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11messagebox.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11messagebox.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11messagebox.c.i: cmake_force
@@ -2290,7 +2306,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11messagebox.c.s: cma
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11modes.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11modes.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11modes.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11modes.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_179) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11modes.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_183) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11modes.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11modes.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11modes.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11modes.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11modes.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11modes.c.i: cmake_force
@@ -2304,7 +2320,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11modes.c.s: cmake_fo
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11mouse.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11mouse.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11mouse.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11mouse.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_180) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11mouse.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_184) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11mouse.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11mouse.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11mouse.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11mouse.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11mouse.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11mouse.c.i: cmake_force
@@ -2318,7 +2334,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11mouse.c.s: cmake_fo
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengl.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengl.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11opengl.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengl.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_181) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengl.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_185) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengl.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengl.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengl.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengl.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11opengl.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengl.c.i: cmake_force
@@ -2332,7 +2348,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengl.c.s: cmake_f
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengles.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengles.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11opengles.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengles.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_182) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengles.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_186) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengles.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengles.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengles.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengles.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11opengles.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengles.c.i: cmake_force
@@ -2346,7 +2362,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11opengles.c.s: cmake
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11shape.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11shape.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11shape.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11shape.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_183) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11shape.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_187) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11shape.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11shape.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11shape.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11shape.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11shape.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11shape.c.i: cmake_force
@@ -2360,7 +2376,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11shape.c.s: cmake_fo
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11touch.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11touch.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11touch.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11touch.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_184) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11touch.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_188) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11touch.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11touch.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11touch.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11touch.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11touch.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11touch.c.i: cmake_force
@@ -2374,7 +2390,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11touch.c.s: cmake_fo
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11video.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11video.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11video.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11video.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_185) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11video.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_189) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11video.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11video.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11video.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11video.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11video.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11video.c.i: cmake_force
@@ -2388,7 +2404,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11video.c.s: cmake_fo
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11vulkan.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11vulkan.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11vulkan.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11vulkan.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_186) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11vulkan.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_190) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11vulkan.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11vulkan.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11vulkan.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11vulkan.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11vulkan.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11vulkan.c.i: cmake_force
@@ -2402,7 +2418,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11vulkan.c.s: cmake_f
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11window.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11window.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11window.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11window.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_187) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11window.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_191) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11window.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11window.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11window.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11window.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11window.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11window.c.i: cmake_force
@@ -2416,7 +2432,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11window.c.s: cmake_f
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xfixes.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xfixes.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11xfixes.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xfixes.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_188) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xfixes.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_192) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xfixes.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xfixes.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xfixes.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xfixes.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11xfixes.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xfixes.c.i: cmake_force
@@ -2430,7 +2446,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xfixes.c.s: cmake_f
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xinput2.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xinput2.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11xinput2.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xinput2.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_189) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xinput2.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_193) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xinput2.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xinput2.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xinput2.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xinput2.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/SDL_x11xinput2.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xinput2.c.i: cmake_force
@@ -2444,7 +2460,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/SDL_x11xinput2.c.s: cmake_
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/edid-parse.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/edid-parse.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/x11/edid-parse.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/edid-parse.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_190) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/edid-parse.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_194) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/edid-parse.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/edid-parse.c.o -MF CMakeFiles/SDL2-static.dir/src/video/x11/edid-parse.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/x11/edid-parse.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/x11/edid-parse.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/edid-parse.c.i: cmake_force
@@ -2458,7 +2474,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/x11/edid-parse.c.s: cmake_forc
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmdyn.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmdyn.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/kmsdrm/SDL_kmsdrmdyn.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmdyn.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_191) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmdyn.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_195) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmdyn.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmdyn.c.o -MF CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmdyn.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmdyn.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/kmsdrm/SDL_kmsdrmdyn.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmdyn.c.i: cmake_force
@@ -2472,7 +2488,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmdyn.c.s: cmak
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmevents.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/kmsdrm/SDL_kmsdrmevents.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_192) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmevents.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_196) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmevents.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmevents.c.o -MF CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmevents.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmevents.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/kmsdrm/SDL_kmsdrmevents.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmevents.c.i: cmake_force
@@ -2486,7 +2502,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmevents.c.s: c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmmouse.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmmouse.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/kmsdrm/SDL_kmsdrmmouse.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmmouse.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_193) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmmouse.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_197) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmmouse.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmmouse.c.o -MF CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmmouse.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmmouse.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/kmsdrm/SDL_kmsdrmmouse.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmmouse.c.i: cmake_force
@@ -2500,7 +2516,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmmouse.c.s: cm
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmopengles.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmopengles.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/kmsdrm/SDL_kmsdrmopengles.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmopengles.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_194) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmopengles.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_198) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmopengles.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmopengles.c.o -MF CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmopengles.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmopengles.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/kmsdrm/SDL_kmsdrmopengles.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmopengles.c.i: cmake_force
@@ -2514,7 +2530,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmopengles.c.s:
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvideo.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvideo.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/kmsdrm/SDL_kmsdrmvideo.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvideo.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_195) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvideo.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_199) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvideo.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvideo.c.o -MF CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvideo.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvideo.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/kmsdrm/SDL_kmsdrmvideo.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvideo.c.i: cmake_force
@@ -2528,7 +2544,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvideo.c.s: cm
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvulkan.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvulkan.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/kmsdrm/SDL_kmsdrmvulkan.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvulkan.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_196) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvulkan.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_200) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvulkan.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvulkan.c.o -MF CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvulkan.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvulkan.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/kmsdrm/SDL_kmsdrmvulkan.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvulkan.c.i: cmake_force
@@ -2542,7 +2558,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/kmsdrm/SDL_kmsdrmvulkan.c.s: c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandclipboard.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandclipboard.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandclipboard.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandclipboard.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_197) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandclipboard.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_201) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandclipboard.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandclipboard.c.o -MF CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandclipboard.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandclipboard.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandclipboard.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandclipboard.c.i: cmake_force
@@ -2556,7 +2572,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandclipboard.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddatamanager.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddatamanager.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylanddatamanager.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddatamanager.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_198) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddatamanager.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_202) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddatamanager.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddatamanager.c.o -MF CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddatamanager.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddatamanager.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylanddatamanager.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddatamanager.c.i: cmake_force
@@ -2570,7 +2586,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddatamanager
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddyn.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddyn.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylanddyn.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddyn.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_199) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddyn.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_203) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddyn.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddyn.c.o -MF CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddyn.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddyn.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylanddyn.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddyn.c.i: cmake_force
@@ -2584,7 +2600,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylanddyn.c.s: cm
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandevents.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandevents.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandevents.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_200) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandevents.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_204) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandevents.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandevents.c.o -MF CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandevents.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandevents.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandevents.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandevents.c.i: cmake_force
@@ -2598,7 +2614,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandevents.c.s:
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandkeyboard.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandkeyboard.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandkeyboard.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandkeyboard.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_201) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandkeyboard.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_205) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandkeyboard.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandkeyboard.c.o -MF CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandkeyboard.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandkeyboard.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandkeyboard.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandkeyboard.c.i: cmake_force
@@ -2612,7 +2628,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandkeyboard.c.
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmessagebox.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmessagebox.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandmessagebox.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmessagebox.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_202) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmessagebox.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_206) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmessagebox.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmessagebox.c.o -MF CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmessagebox.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmessagebox.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandmessagebox.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmessagebox.c.i: cmake_force
@@ -2626,7 +2642,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmessagebox.
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmouse.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmouse.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandmouse.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmouse.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_203) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmouse.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_207) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmouse.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmouse.c.o -MF CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmouse.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmouse.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandmouse.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmouse.c.i: cmake_force
@@ -2640,7 +2656,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmouse.c.s: 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandopengles.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_204) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_208) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.o -MF CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandopengles.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.i: cmake_force
@@ -2651,10 +2667,24 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.s"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandopengles.c" -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.s
 
+external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
+external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandshmbuffer.c
+external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_209) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.o"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.o -MF CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandshmbuffer.c"
+
+external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.i"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandshmbuffer.c" > CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.i
+
+external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.s"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandshmbuffer.c" -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.s
+
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandtouch.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandtouch.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandtouch.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandtouch.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_205) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandtouch.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_210) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandtouch.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandtouch.c.o -MF CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandtouch.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandtouch.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandtouch.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandtouch.c.i: cmake_force
@@ -2668,7 +2698,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandtouch.c.s: 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvideo.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvideo.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandvideo.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvideo.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_206) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvideo.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_211) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvideo.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvideo.c.o -MF CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvideo.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvideo.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandvideo.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvideo.c.i: cmake_force
@@ -2682,7 +2712,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvideo.c.s: 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvulkan.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvulkan.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandvulkan.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvulkan.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_207) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvulkan.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_212) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvulkan.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvulkan.c.o -MF CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvulkan.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvulkan.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandvulkan.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvulkan.c.i: cmake_force
@@ -2696,7 +2726,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvulkan.c.s:
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandwindow.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandwindow.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandwindow.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandwindow.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_208) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandwindow.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_213) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandwindow.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandwindow.c.o -MF CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandwindow.c.o.d -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandwindow.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandwindow.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandwindow.c.i: cmake_force
@@ -2707,10 +2737,24 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandwindow.c.s:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandwindow.c.s"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/video/wayland/SDL_waylandwindow.c" -o CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandwindow.c.s
 
+external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
+external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.o: external/SDL/wayland-generated-protocols/cursor-shape-v1-protocol.c
+external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_214) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.o"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/cursor-shape-v1-protocol.c"
+
+external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.i"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/cursor-shape-v1-protocol.c" > CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.i
+
+external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.s"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/cursor-shape-v1-protocol.c" -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.s
+
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/fractional-scale-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/fractional-scale-v1-protocol.c.o: external/SDL/wayland-generated-protocols/fractional-scale-v1-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/fractional-scale-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_209) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/fractional-scale-v1-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_215) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/fractional-scale-v1-protocol.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/fractional-scale-v1-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/fractional-scale-v1-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/fractional-scale-v1-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/fractional-scale-v1-protocol.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/fractional-scale-v1-protocol.c.i: cmake_force
@@ -2724,7 +2768,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/fractional-s
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c.o: external/SDL/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_210) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_216) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c.i: cmake_force
@@ -2738,7 +2782,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/idle-inhibit
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c.o: external/SDL/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_211) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_217) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c.i: cmake_force
@@ -2752,7 +2796,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/keyboard-sho
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c.o: external/SDL/wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_212) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_218) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/pointer-constraints-unstable-v1-protocol.c.i: cmake_force
@@ -2766,7 +2810,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/pointer-cons
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/primary-selection-unstable-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/primary-selection-unstable-v1-protocol.c.o: external/SDL/wayland-generated-protocols/primary-selection-unstable-v1-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/primary-selection-unstable-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_213) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/primary-selection-unstable-v1-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_219) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/primary-selection-unstable-v1-protocol.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/primary-selection-unstable-v1-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/primary-selection-unstable-v1-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/primary-selection-unstable-v1-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/primary-selection-unstable-v1-protocol.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/primary-selection-unstable-v1-protocol.c.i: cmake_force
@@ -2780,7 +2824,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/primary-sele
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c.o: external/SDL/wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_214) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_220) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/relative-pointer-unstable-v1-protocol.c.i: cmake_force
@@ -2794,7 +2838,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/relative-poi
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/tablet-unstable-v2-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/tablet-unstable-v2-protocol.c.o: external/SDL/wayland-generated-protocols/tablet-unstable-v2-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/tablet-unstable-v2-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_215) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/tablet-unstable-v2-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_221) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/tablet-unstable-v2-protocol.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/tablet-unstable-v2-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/tablet-unstable-v2-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/tablet-unstable-v2-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/tablet-unstable-v2-protocol.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/tablet-unstable-v2-protocol.c.i: cmake_force
@@ -2808,7 +2852,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/tablet-unsta
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/text-input-unstable-v3-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/text-input-unstable-v3-protocol.c.o: external/SDL/wayland-generated-protocols/text-input-unstable-v3-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/text-input-unstable-v3-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_216) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/text-input-unstable-v3-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_222) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/text-input-unstable-v3-protocol.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/text-input-unstable-v3-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/text-input-unstable-v3-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/text-input-unstable-v3-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/text-input-unstable-v3-protocol.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/text-input-unstable-v3-protocol.c.i: cmake_force
@@ -2822,7 +2866,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/text-input-u
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/viewporter-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/viewporter-protocol.c.o: external/SDL/wayland-generated-protocols/viewporter-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/viewporter-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_217) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/viewporter-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_223) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/viewporter-protocol.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/viewporter-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/viewporter-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/viewporter-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/viewporter-protocol.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/viewporter-protocol.c.i: cmake_force
@@ -2836,7 +2880,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/viewporter-p
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/wayland-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/wayland-protocol.c.o: external/SDL/wayland-generated-protocols/wayland-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/wayland-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_218) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/wayland-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_224) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/wayland-protocol.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/wayland-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/wayland-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/wayland-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/wayland-protocol.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/wayland-protocol.c.i: cmake_force
@@ -2850,7 +2894,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/wayland-prot
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-activation-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-activation-v1-protocol.c.o: external/SDL/wayland-generated-protocols/xdg-activation-v1-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-activation-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_219) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-activation-v1-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_225) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-activation-v1-protocol.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-activation-v1-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-activation-v1-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-activation-v1-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-activation-v1-protocol.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-activation-v1-protocol.c.i: cmake_force
@@ -2864,7 +2908,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-activati
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c.o: external/SDL/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_220) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_226) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c.i: cmake_force
@@ -2878,7 +2922,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-decorati
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c.o: external/SDL/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_221) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_227) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c.i: cmake_force
@@ -2892,7 +2936,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-output-u
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-protocol.c.o: external/SDL/wayland-generated-protocols/xdg-shell-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_222) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_228) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-protocol.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-shell-protocol.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-protocol.c.i: cmake_force
@@ -2903,10 +2947,24 @@ external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-pr
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-protocol.c.s"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-shell-protocol.c" -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-protocol.c.s
 
+external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
+external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.o: external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c
+external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_229) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.o"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.o -MF CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.o.d -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c"
+
+external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.i"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c" > CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.i
+
+external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.s"
+	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c" -o CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.s
+
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/unix/SDL_poll.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/unix/SDL_poll.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/core/unix/SDL_poll.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/unix/SDL_poll.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_223) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/unix/SDL_poll.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_230) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/unix/SDL_poll.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/core/unix/SDL_poll.c.o -MF CMakeFiles/SDL2-static.dir/src/core/unix/SDL_poll.c.o.d -o CMakeFiles/SDL2-static.dir/src/core/unix/SDL_poll.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/core/unix/SDL_poll.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/unix/SDL_poll.c.i: cmake_force
@@ -2920,7 +2978,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/core/unix/SDL_poll.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/linux/SDL_syshaptic.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/linux/SDL_syshaptic.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/haptic/linux/SDL_syshaptic.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/linux/SDL_syshaptic.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_224) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/linux/SDL_syshaptic.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_231) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/linux/SDL_syshaptic.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/linux/SDL_syshaptic.c.o -MF CMakeFiles/SDL2-static.dir/src/haptic/linux/SDL_syshaptic.c.o.d -o CMakeFiles/SDL2-static.dir/src/haptic/linux/SDL_syshaptic.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/haptic/linux/SDL_syshaptic.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/linux/SDL_syshaptic.c.i: cmake_force
@@ -2934,7 +2992,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/linux/SDL_syshaptic.c.s: cmak
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_dbus.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_dbus.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/core/linux/SDL_dbus.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_dbus.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_225) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_dbus.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_232) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_dbus.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_dbus.c.o -MF CMakeFiles/SDL2-static.dir/src/core/linux/SDL_dbus.c.o.d -o CMakeFiles/SDL2-static.dir/src/core/linux/SDL_dbus.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/core/linux/SDL_dbus.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_dbus.c.i: cmake_force
@@ -2948,7 +3006,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_dbus.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_ime.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_ime.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/core/linux/SDL_ime.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_ime.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_226) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_ime.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_233) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_ime.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_ime.c.o -MF CMakeFiles/SDL2-static.dir/src/core/linux/SDL_ime.c.o.d -o CMakeFiles/SDL2-static.dir/src/core/linux/SDL_ime.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/core/linux/SDL_ime.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_ime.c.i: cmake_force
@@ -2962,7 +3020,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_ime.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_fcitx.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_fcitx.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/core/linux/SDL_fcitx.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_fcitx.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_227) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_fcitx.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_234) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_fcitx.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_fcitx.c.o -MF CMakeFiles/SDL2-static.dir/src/core/linux/SDL_fcitx.c.o.d -o CMakeFiles/SDL2-static.dir/src/core/linux/SDL_fcitx.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/core/linux/SDL_fcitx.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_fcitx.c.i: cmake_force
@@ -2976,7 +3034,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_fcitx.c.s: cmake_forc
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_udev.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_udev.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/core/linux/SDL_udev.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_udev.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_228) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_udev.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_235) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_udev.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_udev.c.o -MF CMakeFiles/SDL2-static.dir/src/core/linux/SDL_udev.c.o.d -o CMakeFiles/SDL2-static.dir/src/core/linux/SDL_udev.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/core/linux/SDL_udev.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_udev.c.i: cmake_force
@@ -2990,7 +3048,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_udev.c.s: cmake_force
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/core/linux/SDL_evdev.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_229) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_236) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev.c.o -MF CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev.c.o.d -o CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/core/linux/SDL_evdev.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev.c.i: cmake_force
@@ -3004,7 +3062,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev.c.s: cmake_forc
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_kbd.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_kbd.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/core/linux/SDL_evdev_kbd.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_kbd.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_230) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_kbd.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_237) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_kbd.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_kbd.c.o -MF CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_kbd.c.o.d -o CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_kbd.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/core/linux/SDL_evdev_kbd.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_kbd.c.i: cmake_force
@@ -3018,7 +3076,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_kbd.c.s: cmake_
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_capabilities.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_capabilities.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/core/linux/SDL_evdev_capabilities.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_capabilities.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_231) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_capabilities.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_238) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_capabilities.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_capabilities.c.o -MF CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_capabilities.c.o.d -o CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_capabilities.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/core/linux/SDL_evdev_capabilities.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_capabilities.c.i: cmake_force
@@ -3032,7 +3090,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_evdev_capabilities.c.
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_threadprio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_threadprio.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/core/linux/SDL_threadprio.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_threadprio.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_232) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_threadprio.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_239) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_threadprio.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_threadprio.c.o -MF CMakeFiles/SDL2-static.dir/src/core/linux/SDL_threadprio.c.o.d -o CMakeFiles/SDL2-static.dir/src/core/linux/SDL_threadprio.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/core/linux/SDL_threadprio.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_threadprio.c.i: cmake_force
@@ -3046,7 +3104,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_threadprio.c.s: cmake
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_sandbox.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_sandbox.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/core/linux/SDL_sandbox.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_sandbox.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_233) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_sandbox.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_240) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_sandbox.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_sandbox.c.o -MF CMakeFiles/SDL2-static.dir/src/core/linux/SDL_sandbox.c.o.d -o CMakeFiles/SDL2-static.dir/src/core/linux/SDL_sandbox.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/core/linux/SDL_sandbox.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_sandbox.c.i: cmake_force
@@ -3060,7 +3118,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_sandbox.c.s: cmake_fo
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_combined.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_combined.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_combined.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_combined.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_234) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_combined.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_241) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_combined.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_combined.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_combined.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_combined.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_combined.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_combined.c.i: cmake_force
@@ -3074,7 +3132,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_combined.
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_gamecube.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_gamecube.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_gamecube.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_gamecube.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_235) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_gamecube.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_242) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_gamecube.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_gamecube.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_gamecube.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_gamecube.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_gamecube.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_gamecube.c.i: cmake_force
@@ -3088,7 +3146,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_gamecube.
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_luna.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_luna.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_luna.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_luna.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_236) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_luna.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_243) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_luna.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_luna.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_luna.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_luna.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_luna.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_luna.c.i: cmake_force
@@ -3102,7 +3160,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_luna.c.s:
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_ps3.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_237) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_244) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_ps3.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.i: cmake_force
@@ -3116,7 +3174,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.s: 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_ps4.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_238) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_245) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_ps4.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.i: cmake_force
@@ -3130,7 +3188,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.s: 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_ps5.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_239) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_246) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_ps5.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.i: cmake_force
@@ -3144,7 +3202,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.s: 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_rumble.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_240) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_247) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_rumble.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.i: cmake_force
@@ -3158,7 +3216,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_shield.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_shield.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_shield.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_shield.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_241) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_shield.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_248) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_shield.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_shield.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_shield.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_shield.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_shield.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_shield.c.i: cmake_force
@@ -3172,7 +3230,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_shield.c.
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_stadia.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_242) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_249) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_stadia.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.i: cmake_force
@@ -3186,7 +3244,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steam.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steam.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_steam.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steam.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_243) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steam.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_250) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steam.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steam.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steam.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steam.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_steam.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steam.c.i: cmake_force
@@ -3200,7 +3258,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steam.c.s
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steamdeck.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steamdeck.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_steamdeck.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steamdeck.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_244) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steamdeck.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_251) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steamdeck.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steamdeck.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steamdeck.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steamdeck.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_steamdeck.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steamdeck.c.i: cmake_force
@@ -3214,7 +3272,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steamdeck
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_switch.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_switch.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_switch.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_switch.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_245) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_switch.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_252) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_switch.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_switch.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_switch.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_switch.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_switch.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_switch.c.i: cmake_force
@@ -3228,7 +3286,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_switch.c.
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_wii.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_wii.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_wii.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_wii.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_246) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_wii.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_253) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_wii.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_wii.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_wii.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_wii.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_wii.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_wii.c.i: cmake_force
@@ -3242,7 +3300,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_wii.c.s: 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_xbox360.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_247) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_254) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_xbox360.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c.i: cmake_force
@@ -3256,7 +3314,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_xbox360w.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_248) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_255) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_xbox360w.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.c.i: cmake_force
@@ -3270,7 +3328,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_xboxone.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_249) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_256) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapi_xboxone.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c.i: cmake_force
@@ -3284,7 +3342,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapijoystick.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapijoystick.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapijoystick.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapijoystick.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_250) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapijoystick.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_257) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapijoystick.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapijoystick.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapijoystick.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapijoystick.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/hidapi/SDL_hidapijoystick.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapijoystick.c.i: cmake_force
@@ -3298,7 +3356,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapijoystick.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/linux/SDL_sysjoystick.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/linux/SDL_sysjoystick.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/linux/SDL_sysjoystick.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/linux/SDL_sysjoystick.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_251) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/linux/SDL_sysjoystick.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_258) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/linux/SDL_sysjoystick.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/linux/SDL_sysjoystick.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/linux/SDL_sysjoystick.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/linux/SDL_sysjoystick.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/linux/SDL_sysjoystick.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/linux/SDL_sysjoystick.c.i: cmake_force
@@ -3312,7 +3370,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/linux/SDL_sysjoystick.c.s: 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/steam/SDL_steamcontroller.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/steam/SDL_steamcontroller.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/joystick/steam/SDL_steamcontroller.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/steam/SDL_steamcontroller.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_252) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/steam/SDL_steamcontroller.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_259) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/steam/SDL_steamcontroller.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/steam/SDL_steamcontroller.c.o -MF CMakeFiles/SDL2-static.dir/src/joystick/steam/SDL_steamcontroller.c.o.d -o CMakeFiles/SDL2-static.dir/src/joystick/steam/SDL_steamcontroller.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/joystick/steam/SDL_steamcontroller.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/steam/SDL_steamcontroller.c.i: cmake_force
@@ -3326,7 +3384,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/joystick/steam/SDL_steamcontroller.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systhread.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systhread.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/thread/pthread/SDL_systhread.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systhread.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_253) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systhread.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_260) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systhread.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systhread.c.o -MF CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systhread.c.o.d -o CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systhread.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/thread/pthread/SDL_systhread.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systhread.c.i: cmake_force
@@ -3340,7 +3398,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systhread.c.s: cm
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_sysmutex.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_sysmutex.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/thread/pthread/SDL_sysmutex.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_sysmutex.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_254) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_sysmutex.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_261) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_sysmutex.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_sysmutex.c.o -MF CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_sysmutex.c.o.d -o CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_sysmutex.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/thread/pthread/SDL_sysmutex.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_sysmutex.c.i: cmake_force
@@ -3354,7 +3412,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_sysmutex.c.s: cma
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syscond.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syscond.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/thread/pthread/SDL_syscond.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syscond.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_255) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syscond.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_262) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syscond.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syscond.c.o -MF CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syscond.c.o.d -o CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syscond.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/thread/pthread/SDL_syscond.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syscond.c.i: cmake_force
@@ -3368,7 +3426,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syscond.c.s: cmak
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systls.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systls.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/thread/pthread/SDL_systls.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systls.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_256) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systls.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_263) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systls.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systls.c.o -MF CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systls.c.o.d -o CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systls.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/thread/pthread/SDL_systls.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systls.c.i: cmake_force
@@ -3382,7 +3440,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systls.c.s: cmake
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syssem.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syssem.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/thread/pthread/SDL_syssem.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syssem.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_257) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syssem.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_264) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syssem.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syssem.c.o -MF CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syssem.c.o.d -o CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syssem.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/thread/pthread/SDL_syssem.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syssem.c.i: cmake_force
@@ -3396,7 +3454,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syssem.c.s: cmake
 external/SDL/CMakeFiles/SDL2-static.dir/src/misc/unix/SDL_sysurl.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/misc/unix/SDL_sysurl.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/misc/unix/SDL_sysurl.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/misc/unix/SDL_sysurl.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_258) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/misc/unix/SDL_sysurl.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_265) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/misc/unix/SDL_sysurl.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/misc/unix/SDL_sysurl.c.o -MF CMakeFiles/SDL2-static.dir/src/misc/unix/SDL_sysurl.c.o.d -o CMakeFiles/SDL2-static.dir/src/misc/unix/SDL_sysurl.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/misc/unix/SDL_sysurl.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/misc/unix/SDL_sysurl.c.i: cmake_force
@@ -3410,7 +3468,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/misc/unix/SDL_sysurl.c.s: cmake_forc
 external/SDL/CMakeFiles/SDL2-static.dir/src/power/linux/SDL_syspower.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/power/linux/SDL_syspower.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/power/linux/SDL_syspower.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/power/linux/SDL_syspower.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_259) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/power/linux/SDL_syspower.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_266) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/power/linux/SDL_syspower.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/power/linux/SDL_syspower.c.o -MF CMakeFiles/SDL2-static.dir/src/power/linux/SDL_syspower.c.o.d -o CMakeFiles/SDL2-static.dir/src/power/linux/SDL_syspower.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/power/linux/SDL_syspower.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/power/linux/SDL_syspower.c.i: cmake_force
@@ -3424,7 +3482,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/power/linux/SDL_syspower.c.s: cmake_
 external/SDL/CMakeFiles/SDL2-static.dir/src/locale/unix/SDL_syslocale.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/locale/unix/SDL_syslocale.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/locale/unix/SDL_syslocale.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/locale/unix/SDL_syslocale.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_260) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/locale/unix/SDL_syslocale.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_267) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/locale/unix/SDL_syslocale.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/locale/unix/SDL_syslocale.c.o -MF CMakeFiles/SDL2-static.dir/src/locale/unix/SDL_syslocale.c.o.d -o CMakeFiles/SDL2-static.dir/src/locale/unix/SDL_syslocale.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/locale/unix/SDL_syslocale.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/locale/unix/SDL_syslocale.c.i: cmake_force
@@ -3438,7 +3496,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/locale/unix/SDL_syslocale.c.s: cmake
 external/SDL/CMakeFiles/SDL2-static.dir/src/filesystem/unix/SDL_sysfilesystem.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/filesystem/unix/SDL_sysfilesystem.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/filesystem/unix/SDL_sysfilesystem.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/filesystem/unix/SDL_sysfilesystem.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_261) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/filesystem/unix/SDL_sysfilesystem.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_268) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/filesystem/unix/SDL_sysfilesystem.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/filesystem/unix/SDL_sysfilesystem.c.o -MF CMakeFiles/SDL2-static.dir/src/filesystem/unix/SDL_sysfilesystem.c.o.d -o CMakeFiles/SDL2-static.dir/src/filesystem/unix/SDL_sysfilesystem.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/filesystem/unix/SDL_sysfilesystem.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/filesystem/unix/SDL_sysfilesystem.c.i: cmake_force
@@ -3452,7 +3510,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/filesystem/unix/SDL_sysfilesystem.c.
 external/SDL/CMakeFiles/SDL2-static.dir/src/timer/unix/SDL_systimer.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/timer/unix/SDL_systimer.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/timer/unix/SDL_systimer.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/timer/unix/SDL_systimer.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_262) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/timer/unix/SDL_systimer.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_269) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/timer/unix/SDL_systimer.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/timer/unix/SDL_systimer.c.o -MF CMakeFiles/SDL2-static.dir/src/timer/unix/SDL_systimer.c.o.d -o CMakeFiles/SDL2-static.dir/src/timer/unix/SDL_systimer.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/timer/unix/SDL_systimer.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/timer/unix/SDL_systimer.c.i: cmake_force
@@ -3466,7 +3524,7 @@ external/SDL/CMakeFiles/SDL2-static.dir/src/timer/unix/SDL_systimer.c.s: cmake_f
 external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/dummy/SDL_dummysensor.c.o: external/SDL/CMakeFiles/SDL2-static.dir/flags.make
 external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/dummy/SDL_dummysensor.c.o: /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/SDL/src/sensor/dummy/SDL_dummysensor.c
 external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/dummy/SDL_dummysensor.c.o: external/SDL/CMakeFiles/SDL2-static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_263) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/dummy/SDL_dummysensor.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_270) "Building C object external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/dummy/SDL_dummysensor.c.o"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/dummy/SDL_dummysensor.c.o -MF CMakeFiles/SDL2-static.dir/src/sensor/dummy/SDL_dummysensor.c.o.d -o CMakeFiles/SDL2-static.dir/src/sensor/dummy/SDL_dummysensor.c.o -c "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL/src/sensor/dummy/SDL_dummysensor.c"
 
 external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/dummy/SDL_dummysensor.c.i: cmake_force
@@ -3655,10 +3713,12 @@ SDL2__static_OBJECTS = \
 "CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmessagebox.c.o" \
 "CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmouse.c.o" \
 "CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.o" \
+"CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.o" \
 "CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandtouch.c.o" \
 "CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvideo.c.o" \
 "CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvulkan.c.o" \
 "CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandwindow.c.o" \
+"CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.o" \
 "CMakeFiles/SDL2-static.dir/wayland-generated-protocols/fractional-scale-v1-protocol.c.o" \
 "CMakeFiles/SDL2-static.dir/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c.o" \
 "CMakeFiles/SDL2-static.dir/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c.o" \
@@ -3673,6 +3733,7 @@ SDL2__static_OBJECTS = \
 "CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c.o" \
 "CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c.o" \
 "CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-protocol.c.o" \
+"CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.o" \
 "CMakeFiles/SDL2-static.dir/src/core/unix/SDL_poll.c.o" \
 "CMakeFiles/SDL2-static.dir/src/haptic/linux/SDL_syshaptic.c.o" \
 "CMakeFiles/SDL2-static.dir/src/core/linux/SDL_dbus.c.o" \
@@ -3894,10 +3955,12 @@ external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/src/video/waylan
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmessagebox.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandmouse.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandopengles.c.o
+external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandshmbuffer.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandtouch.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvideo.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandvulkan.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/src/video/wayland/SDL_waylandwindow.c.o
+external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/cursor-shape-v1-protocol.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/fractional-scale-v1-protocol.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/idle-inhibit-unstable-v1-protocol.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/keyboard-shortcuts-inhibit-unstable-v1-protocol.c.o
@@ -3912,6 +3975,7 @@ external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/wayland-generate
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-decoration-unstable-v1-protocol.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-shell-protocol.c.o
+external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/src/core/unix/SDL_poll.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/src/haptic/linux/SDL_syshaptic.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/src/core/linux/SDL_dbus.c.o
@@ -3955,7 +4019,7 @@ external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/src/timer/unix/S
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/src/sensor/dummy/SDL_dummysensor.c.o
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/build.make
 external/SDL/libSDL2.a: external/SDL/CMakeFiles/SDL2-static.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_264) "Linking C static library libSDL2.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_271) "Linking C static library libSDL2.a"
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && $(CMAKE_COMMAND) -P CMakeFiles/SDL2-static.dir/cmake_clean_target.cmake
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/SDL2-static.dir/link.txt --verbose=$(VERBOSE)
 
@@ -3967,6 +4031,8 @@ external/SDL/CMakeFiles/SDL2-static.dir/clean:
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" && $(CMAKE_COMMAND) -P CMakeFiles/SDL2-static.dir/cmake_clean.cmake
 .PHONY : external/SDL/CMakeFiles/SDL2-static.dir/clean
 
+external/SDL/CMakeFiles/SDL2-static.dir/depend: external/SDL/wayland-generated-protocols/cursor-shape-v1-client-protocol.h
+external/SDL/CMakeFiles/SDL2-static.dir/depend: external/SDL/wayland-generated-protocols/cursor-shape-v1-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/depend: external/SDL/wayland-generated-protocols/fractional-scale-v1-client-protocol.h
 external/SDL/CMakeFiles/SDL2-static.dir/depend: external/SDL/wayland-generated-protocols/fractional-scale-v1-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/depend: external/SDL/wayland-generated-protocols/idle-inhibit-unstable-v1-client-protocol.h
@@ -3995,6 +4061,8 @@ external/SDL/CMakeFiles/SDL2-static.dir/depend: external/SDL/wayland-generated-p
 external/SDL/CMakeFiles/SDL2-static.dir/depend: external/SDL/wayland-generated-protocols/xdg-output-unstable-v1-protocol.c
 external/SDL/CMakeFiles/SDL2-static.dir/depend: external/SDL/wayland-generated-protocols/xdg-shell-client-protocol.h
 external/SDL/CMakeFiles/SDL2-static.dir/depend: external/SDL/wayland-generated-protocols/xdg-shell-protocol.c
+external/SDL/CMakeFiles/SDL2-static.dir/depend: external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-client-protocol.h
+external/SDL/CMakeFiles/SDL2-static.dir/depend: external/SDL/wayland-generated-protocols/xdg-toplevel-icon-v1-protocol.c
 	cd "/home/marcus/Documents/GitHub Repos/thoughtcrime/build" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/marcus/Documents/GitHub Repos/thoughtcrime" "/home/marcus/Documents/GitHub Repos/thoughtcrime/external/SDL" "/home/marcus/Documents/GitHub Repos/thoughtcrime/build" "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL" "/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/CMakeFiles/SDL2-static.dir/DependInfo.cmake" "--color=$(COLOR)" SDL2-static
 .PHONY : external/SDL/CMakeFiles/SDL2-static.dir/depend
 

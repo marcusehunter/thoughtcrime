@@ -1,0 +1,609 @@
+external/lvgl/CMakeFiles/lvgl.dir/src/drivers/sdl/lv_sdl_sw.c.o: \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/lv_sdl_sw.c \
+ /usr/include/stdc-predef.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/lv_sdl_private.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../lvgl_public.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/lvgl.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/lv_version.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/3d/lv_3dmath.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/3d/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/lv_conf.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/3d/lv_gltf_environment.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/3d/lv_gltf_model.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/3d/lv_gltf_model_loader.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/3d/lv_gltf_model_node.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/config/lv_conf_kconfig.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_anim.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../config/lv_conf_internal.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h \
+ /usr/include/stdint.h /usr/include/bits/libc-header-start.h \
+ /usr/include/features.h /usr/include/features-time64.h \
+ /usr/include/bits/wordsize.h /usr/include/bits/timesize.h \
+ /usr/include/sys/cdefs.h /usr/include/bits/long-double.h \
+ /usr/include/gnu/stubs.h /usr/include/gnu/stubs-64.h \
+ /usr/include/bits/types.h /usr/include/bits/typesizes.h \
+ /usr/include/bits/time64.h /usr/include/bits/wchar.h \
+ /usr/include/bits/stdint-intn.h /usr/include/bits/stdint-uintn.h \
+ /usr/include/bits/stdint-least.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stddef.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdbool.h \
+ /usr/include/inttypes.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/limits.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/pthread_stack_min-dynamic.h \
+ /usr/include/bits/pthread_stack_min.h /usr/include/bits/posix2_lim.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdarg.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../misc/lv_math.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../misc/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../misc/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_ext_data.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_anim_timeline.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_anim.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_area.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_event.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_ext_data.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_group.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_init.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_matrix.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_style.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/lv_font.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/lv_symbol_def.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/lv_draw_buf.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../core/lv_area.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/lv_color.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../debugging/lv_assert.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../debugging/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../debugging/../logging/lv_log.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../debugging/../logging/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../debugging/../logging/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../debugging/../stdlib/lv_mem.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../debugging/../stdlib/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../debugging/../stdlib/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../misc/lv_math.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/lv_palette.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/lv_color_op.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../draw/lv_color.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../stdlib/lv_string.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../stdlib/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/../stdlib/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../draw/lv_image_dsc.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../core/lv_area.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/lv_color.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_area.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/lv_text.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/lv_font.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../stdlib/lv_sprintf.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../stdlib/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/../stdlib/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../debugging/lv_assert.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/lv_bidi.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../font/lv_text.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/lv_grad.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/lv_color.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../core/lv_area.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../layouts/lv_layout.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../layouts/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../layouts/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../layouts/lv_flex.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../layouts/../core/lv_area.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../layouts/lv_grid.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_style_gen.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_tree.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../display/lv_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../display/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../display/../core/lv_timer.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../display/../core/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../display/../core/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../display/../core/lv_event.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../display/../draw/lv_color.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../display/../core/lv_area.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_pos.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_scroll.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_style.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_style_gen.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_draw.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/lv_draw_rect.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/lv_draw.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../core/lv_style.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../font/lv_text.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../debugging/profiler/lv_profiler.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../debugging/profiler/../../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../core/lv_matrix.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../core/lv_event.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/lv_draw_buf.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/lv_draw_label.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/lv_draw_rect.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../font/lv_bidi.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/lv_draw_image.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../image/lv_image_decoder.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../image/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../image/../draw/lv_draw_buf.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../image/../fs/lv_fs.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../image/../fs/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../image/../fs/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../image/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/../image/../core/lv_area.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/lv_draw_line.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/lv_draw_arc.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/lv_draw_triangle.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../draw/lv_draw_blur.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_class.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_property.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_event.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_event.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../indev/lv_indev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../indev/../core/lv_group.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../indev/../core/lv_area.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../indev/../core/lv_timer.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../indev/../core/lv_event.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_group.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_class.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_draw.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_event.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_pos.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_property.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_property_names.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_scroll.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_style.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_style_gen.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj_tree.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_observer.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_obj.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/../misc/lv_ll.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_refr.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_style.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_style_gen.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_style_properties.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_timer.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/core/lv_translation.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/lv_assert.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/lv_check_arg.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/../logging/lv_log.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/lv_assert.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/lv_check_obj.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/lv_check_arg.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/lv_monkey.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/../indev/lv_indev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/lv_sysmon.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/../core/lv_timer.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/../core/lv_observer.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/profiler/lv_profiler.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/profiler/lv_profiler_builtin.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/profiler/../../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/test/lv_test.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/test/../../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/test/lv_test_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/test/lv_test_fs.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/test/lv_test_helpers.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/test/lv_test_indev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/test/lv_test_indev_gesture.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/debugging/test/lv_test_screenshot_compare.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/display/lv_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_color.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_color_op.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw_3d.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw_arc.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw_blur.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw_buf.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw_image.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw_label.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw_line.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw_mask.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_color.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/../core/lv_area.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/../core/lv_style.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw_rect.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw_triangle.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw_vector.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/../core/lv_matrix.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw_image.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_grad.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_image_dsc.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_palette.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_snapshot.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/../core/lv_obj.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/lv_draw_utils.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/draw/../display/lv_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_linux_drm.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/../../display/lv_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_draw_eve_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/../../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_draw_eve_display_defines.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_draw_eve_target.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_linux_fbdev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_ft81x.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_ili9341.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_lcd_generic_mipi.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_lcd_generic_mipi.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_lovyan_gfx.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/../../indev/lv_indev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_nv3007.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_nxp_elcdif.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_renesas_glcdc.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_st7735.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_st7789.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_st7796.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_st_ltdc.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/display/lv_tft_espi.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/indev/lv_evdev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/indev/../../indev/lv_indev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/indev/lv_libinput.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/indev/lv_xkb.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/indev/../../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/nuttx/lv_nuttx_entry.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/nuttx/../../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/nuttx/../../display/lv_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/nuttx/../../indev/lv_indev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/nuttx/lv_nuttx_fbdev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/nuttx/lv_nuttx_lcd.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/nuttx/lv_nuttx_libuv.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/nuttx/lv_nuttx_touchscreen.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/opengles/lv_opengles_driver.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/opengles/../../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/opengles/lv_opengles_glfw.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/opengles/lv_opengles_texture.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/opengles/lv_opengles_window.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/qnx/lv_qnx.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/qnx/../../display/lv_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/qnx/../../indev/lv_indev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/sdl/lv_sdl_keyboard.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/sdl/lv_sdl_window.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/sdl/../../display/lv_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/sdl/../../indev/lv_indev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/sdl/lv_sdl_mouse.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/sdl/lv_sdl_mousewheel.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/sdl/lv_sdl_window.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/uefi/lv_uefi.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/uefi/lv_uefi_context.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/uefi/../../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/uefi/lv_uefi_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/uefi/../../display/lv_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/uefi/lv_uefi_edk2.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/uefi/lv_uefi_gnu_efi.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/uefi/lv_uefi_indev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/uefi/../../indev/lv_indev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/wayland/lv_wayland.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/wayland/../../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/wayland/lv_wayland_keyboard.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/wayland/../../indev/lv_indev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/wayland/../../indev/lv_indev_gesture.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/wayland/../../indev/../core/lv_obj.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/wayland/lv_wayland_pointer.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/wayland/lv_wayland_pointer_axis.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/wayland/lv_wayland_touch.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/wayland/lv_wayland_window.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/wayland/../../display/lv_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/windows/lv_windows_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/windows/../../display/lv_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/windows/../../indev/lv_indev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/windows/lv_windows_input.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/windows/lv_windows_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/x11/lv_x11.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/x11/../../display/lv_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/x11/../../indev/lv_indev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/drivers/x11/../../draw/lv_image_dsc.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/font/lv_bidi.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/font/lv_binfont_loader.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/font/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/font/lv_font.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/font/lv_font_fmt_txt.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/font/lv_font.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/font/lv_font_manager.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/font/lv_freetype.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/font/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/font/lv_imgfont.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/font/lv_symbol_def.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/font/lv_text.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/font/lv_tiny_ttf.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/fs/lv_fs.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/fs/lv_fsdrv.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/fs/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/image/lv_bin_decoder.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/image/lv_image_decoder.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/image/lv_bmp.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/image/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/image/lv_libjpeg_turbo.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/image/lv_libpng.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/image/lv_libwebp.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/image/lv_lodepng.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/image/lv_image_decoder.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/image/lv_svg.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/image/lv_tjpgd.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/indev/lv_gridnav.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/indev/../core/lv_obj.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/indev/lv_indev.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/indev/lv_indev_gesture.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/layouts/lv_flex.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/layouts/lv_grid.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/layouts/lv_layout.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/logging/lv_log.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/misc/lv_async.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/misc/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/misc/lv_math.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/misc/lv_ll.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/osal/lv_os.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/osal/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/stdlib/lv_mem.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/stdlib/lv_sprintf.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/stdlib/lv_string.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/themes/lv_theme.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/themes/../core/lv_obj.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/themes/lv_theme_default.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/themes/lv_theme.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/themes/lv_theme_mono.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/themes/lv_theme_simple.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/themes/../display/lv_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/themes/lv_theme_default.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/themes/lv_theme_mono.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/themes/lv_theme_simple.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/tick/lv_tick.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/tick/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/tick/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_3dtexture.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/../config/lv_conf_internal.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_animimage.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_image.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/../core/lv_obj.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/../fs/lv_fs.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/../draw/lv_draw.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/../core/lv_observer.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_arc.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_arclabel.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_bar.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_label.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/../font/lv_font.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/../font/lv_symbol_def.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/../font/lv_text.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_barcode.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/../draw/lv_color.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_canvas.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_button.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_buttonmatrix.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/../core/lv_obj_property.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_calendar.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_buttonmatrix.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_calendar_header_arrow.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_calendar_header_dropdown.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_calendar_chinese.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_calendar.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_calendar_chinese.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_calendar_header_arrow.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_calendar_header_dropdown.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_canvas.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_chart.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_checkbox.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_dropdown.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_ffmpeg.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_gif.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_gltf.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_gstreamer.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_image.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_imagebutton.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_ime_pinyin.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_keyboard.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_label.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_led.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_line.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_lottie.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_msgbox.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_qrcode.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_roller.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_scale.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_line.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_slider.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_bar.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_span.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_spinbox.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_textarea.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_spinner.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_switch.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_table.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_tabview.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_textarea.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/widgets/lv_tileview.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/lv_api_map_v8.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/../lv_types.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/../draw/lv_image_dsc.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/../display/lv_display.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/../core/lv_anim_timeline.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/../widgets/lv_buttonmatrix.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/lv_api_map_v9_0.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/lv_api_map_v9_1.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/lv_api_map_v9_2.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/lv_api_map_v9_3.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/lv_api_map_v9_4.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/lv_api_map_v9_5.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/../core/lv_area.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/lv_api_map_v9_6.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../../include/lvgl/api_map/../draw/lv_draw.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../opengles/lv_opengles_egl_private.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../opengles/../../lvgl_public.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../opengles/lv_opengles_texture_private.h \
+ /usr/include/SDL2/SDL.h /usr/include/SDL2/SDL_main.h \
+ /usr/include/SDL2/SDL_stdinc.h /usr/include/SDL2/SDL_config.h \
+ /usr/include/SDL2/SDL_platform.h /usr/include/SDL2/begin_code.h \
+ /usr/include/SDL2/close_code.h /usr/include/SDL2/SDL_config_unix.h \
+ /usr/include/sys/types.h /usr/include/bits/types/clock_t.h \
+ /usr/include/bits/types/clockid_t.h /usr/include/bits/types/time_t.h \
+ /usr/include/bits/types/timer_t.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/thread-shared-types.h \
+ /usr/include/bits/pthreadtypes-arch.h \
+ /usr/include/bits/atomic_wide_counter.h /usr/include/bits/struct_mutex.h \
+ /usr/include/bits/struct_rwlock.h /usr/include/stdio.h \
+ /usr/include/bits/types/__fpos_t.h /usr/include/bits/types/__mbstate_t.h \
+ /usr/include/bits/types/__fpos64_t.h /usr/include/bits/types/__FILE.h \
+ /usr/include/bits/types/FILE.h /usr/include/bits/types/struct_FILE.h \
+ /usr/include/bits/stdio_lim.h /usr/include/bits/floatn.h \
+ /usr/include/bits/floatn-common.h /usr/include/stdlib.h \
+ /usr/include/bits/waitflags.h /usr/include/bits/waitstatus.h \
+ /usr/include/bits/types/once_flag.h /usr/include/bits/stdlib-float.h \
+ /usr/include/string.h /usr/include/bits/types/locale_t.h \
+ /usr/include/bits/types/__locale_t.h /usr/include/strings.h \
+ /usr/include/wchar.h /usr/include/bits/types/wint_t.h \
+ /usr/include/bits/types/mbstate_t.h /usr/include/ctype.h \
+ /usr/include/bits/endian.h /usr/include/bits/endianness.h \
+ /usr/include/math.h /usr/include/bits/math-vector.h \
+ /usr/include/bits/libm-simd-decl-stubs.h \
+ /usr/include/bits/flt-eval-method.h /usr/include/bits/fp-logb.h \
+ /usr/include/bits/fp-fast.h /usr/include/bits/mathcalls-macros.h \
+ /usr/include/bits/mathcalls-helper-functions.h \
+ /usr/include/bits/mathcalls.h /usr/include/bits/mathcalls-narrow.h \
+ /usr/include/bits/iscanonical.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/float.h \
+ /usr/include/alloca.h /usr/include/SDL2/SDL_assert.h \
+ /usr/include/SDL2/SDL_atomic.h /usr/include/SDL2/SDL_audio.h \
+ /usr/include/SDL2/SDL_error.h /usr/include/SDL2/SDL_endian.h \
+ /usr/include/endian.h /usr/include/SDL2/SDL_mutex.h \
+ /usr/include/SDL2/SDL_thread.h /usr/include/SDL2/SDL_rwops.h \
+ /usr/include/SDL2/SDL_clipboard.h /usr/include/SDL2/SDL_cpuinfo.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/immintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/x86gprintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/ia32intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/adxintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/bmiintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/bmi2intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/cetintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/cldemoteintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/clflushoptintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/clwbintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/clzerointrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/cmpccxaddintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/enqcmdintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/fxsrintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/lzcntintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/lwpintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/movdirintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/mwaitintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/mwaitxintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/pconfigintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/popcntintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/pkuintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/prfchiintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/raointintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/rdseedintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/rtmintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/serializeintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/sgxintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/tbmintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/tsxldtrkintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/uintrintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/waitpkgintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/wbnoinvdintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/xsaveintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/xsavecintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/xsaveoptintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/xsavesintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/xtestintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/hresetintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/usermsrintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/mmintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/xmmintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/mm_malloc.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/emmintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/pmmintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/tmmintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/smmintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/wmmintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avxintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avxvnniintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avxifmaintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avxvnniint8intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avxvnniint16intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx2intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512fintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512cdintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512vlintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512bwintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512dqintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512vlbwintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512vldqintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512ifmaintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512ifmavlintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512vbmiintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512vbmivlintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512vpopcntdqintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512vbmi2intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512vbmi2vlintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512vnniintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512vnnivlintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512vpopcntdqvlintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512bitalgintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512bitalgvlintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512vp2intersectintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512vp2intersectvlintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512fp16intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512fp16vlintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/shaintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/sm3intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/sha512intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/sm4intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/fmaintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/f16cintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/gfniintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/vaesintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/vpclmulqdqintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512bf16vlintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512bf16intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avxneconvertintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/amxtileintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/amxint8intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/amxbf16intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/amxcomplexintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/amxavx512intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/amxtf32intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/amxfp8intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/prfchwintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/keylockerintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/amxfp16intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx10_2mediaintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx10_2convertintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx10_2bf16intrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx10_2satcvtintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx10_2minmaxintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx10_2copyintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/movrsintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/amxmovrsintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512bmmintrin.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/avx512bmmvlintrin.h \
+ /usr/include/SDL2/SDL_events.h /usr/include/SDL2/SDL_video.h \
+ /usr/include/SDL2/SDL_pixels.h /usr/include/SDL2/SDL_rect.h \
+ /usr/include/SDL2/SDL_surface.h /usr/include/SDL2/SDL_blendmode.h \
+ /usr/include/SDL2/SDL_keyboard.h /usr/include/SDL2/SDL_keycode.h \
+ /usr/include/SDL2/SDL_scancode.h /usr/include/SDL2/SDL_mouse.h \
+ /usr/include/SDL2/SDL_joystick.h /usr/include/SDL2/SDL_guid.h \
+ /usr/include/SDL2/SDL_gamecontroller.h /usr/include/SDL2/SDL_sensor.h \
+ /usr/include/SDL2/SDL_quit.h /usr/include/SDL2/SDL_gesture.h \
+ /usr/include/SDL2/SDL_touch.h /usr/include/SDL2/SDL_filesystem.h \
+ /usr/include/SDL2/SDL_haptic.h /usr/include/SDL2/SDL_hidapi.h \
+ /usr/include/SDL2/SDL_hints.h /usr/include/SDL2/SDL_loadso.h \
+ /usr/include/SDL2/SDL_log.h /usr/include/SDL2/SDL_messagebox.h \
+ /usr/include/SDL2/SDL_metal.h /usr/include/SDL2/SDL_power.h \
+ /usr/include/SDL2/SDL_render.h /usr/include/SDL2/SDL_shape.h \
+ /usr/include/SDL2/SDL_system.h /usr/include/SDL2/SDL_timer.h \
+ /usr/include/SDL2/SDL_version.h /usr/include/SDL2/SDL_locale.h \
+ /usr/include/SDL2/SDL_misc.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../display/lv_display_private.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../display/../lvgl_public.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../display/../misc/lv_event_private.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../display/../misc/../lvgl_public.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../display/../misc/../misc/lv_array.h \
+ /home/marcus/Documents/GitHub\ Repos/thoughtcrime/external/lvgl/src/drivers/sdl/../../display/../misc/../misc/../lvgl_public.h
