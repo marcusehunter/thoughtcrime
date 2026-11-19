@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/thoughtcrime.dir/link.d CMakeFiles/thoughtcrime.dir/src/main.c.o -o thoughtcrime  external/lvgl/liblvgl.a /usr/lib/libSDL2-2.0.so.0.3200.74 external/lvgl/liblvgl_thorvg.a external/lvgl/liblvgl.a external/lvgl/liblvgl_thorvg.a -lm

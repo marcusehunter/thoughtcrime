@@ -1,0 +1,16 @@
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles/thoughtcrime.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles/edit_cache.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/CMakeFiles/rebuild_cache.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/lvgl/CMakeFiles/lvgl.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/lvgl/CMakeFiles/lvgl_thorvg.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/lvgl/CMakeFiles/lvgl_examples.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/lvgl/CMakeFiles/lvgl_demos.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/lvgl/CMakeFiles/edit_cache.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/lvgl/CMakeFiles/rebuild_cache.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/CMakeFiles/sdl_headers_copy.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/CMakeFiles/SDL2main.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/CMakeFiles/SDL2-static.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/CMakeFiles/SDL2_test.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/CMakeFiles/uninstall.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/CMakeFiles/edit_cache.dir
+/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/CMakeFiles/rebuild_cache.dir
