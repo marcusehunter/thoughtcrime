@@ -46,7 +46,7 @@ with the software.  For example:
 > Required Notice:
 Copyright (c) 2026 - Eternity, Marcus "Vũ" Edwin Hunter. All rights reserved
 
-Project Name: Thoughtcrime Music Player (and all of its components as described below)
+Project Name: thoughtCrime Music Player (and all of its components as described below)
 Project Components:
 - Thoughtcrime Music Player (thoughtCrime): Main frontend and user-facing music application
 - Ministry of Psychoacoustic Reasoning (MoPS): Backend abstraction layer and weighted decision engine
