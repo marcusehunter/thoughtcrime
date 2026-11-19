@@ -14,7 +14,7 @@ int main(void)
 
     lv_obj_t *label = lv_label_create(lv_screen_active());
 
-    lv_label_set_text(label, "Thoughtcrime");
+    lv_label_set_text(label, "IT'S ALIVE!");
     lv_obj_center(label);
 
     while (true)
