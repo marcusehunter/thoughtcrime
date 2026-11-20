@@ -46,14 +46,6 @@ with the software.  For example:
 > Required Notice:
 Copyright (c) 2026 - Eternity, Marcus "Vũ" Edwin Hunter. All rights reserved
 
-- Project Name: thoughtCrime Music Player (and all of its components as described below)
-- Project Components:
-    - Thoughtcrime Music Player (thoughtCrime): Main frontend and user-facing music application
-    - Ministry of Psychoacoustic Reasoning (MoPS): Backend abstraction layer and weighted decision engine
-- License: PolyForm Noncommercial License 1.0.0
-- License URL: https://polyformproject.org/licenses/noncommercial/1.0.0
-- Version: 1.0.0
-
 ## Changes and New Works License
 
 The licensor grants you an additional copyright license to
