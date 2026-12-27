@@ -120,8 +120,9 @@ add_library(tc_common STATIC
     src/common/tc_library.c
     src/common/tc_text.c
     src/common/tc_config.c
+    src/common/tc_smart.c
 )
-target_link_libraries(tc_common PUBLIC tc_platform)
+target_link_libraries(tc_common PUBLIC tc_platform m)
 
 add_library(tc_scan STATIC
     src/scan/tc_id3.c
@@ -162,6 +163,9 @@ target_link_libraries(tpd PRIVATE tc_common)
 add_executable(thoughtcrime-settings src/settings/main.c)
 target_link_libraries(thoughtcrime-settings PRIVATE tc_platform)
 
+add_executable(thoughtcrime-sim tools/thoughtcrime-sim.c)
+target_link_libraries(thoughtcrime-sim PRIVATE tc_common)
+
 include(GNUInstallDirs)
 install(TARGETS recdep moart tpd thoughtcrime-settings
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
@@ -175,6 +179,7 @@ add_executable(tc_tests
     tests/test_library.c
     tests/test_audio_engine.c
     tests/test_protocol.c
+    tests/test_smart.c
 )
 target_link_libraries(tc_tests PRIVATE tc_audio)
 add_test(NAME unit_tests COMMAND tc_tests)
