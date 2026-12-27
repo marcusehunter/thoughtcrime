@@ -197,8 +197,13 @@ else()
     target_link_libraries(tpd PRIVATE tc_ui_model)
 endif()
 
+add_library(tc_settings_lib STATIC
+    src/settings/tc_ini_edit.c
+)
+target_link_libraries(tc_settings_lib PUBLIC tc_platform)
+
 add_executable(thoughtcrime-settings src/settings/main.c)
-target_link_libraries(thoughtcrime-settings PRIVATE tc_platform)
+target_link_libraries(thoughtcrime-settings PRIVATE tc_settings_lib)
 
 add_executable(thoughtcrime-sim tools/thoughtcrime-sim.c)
 target_link_libraries(thoughtcrime-sim PRIVATE tc_common)
@@ -219,6 +224,7 @@ add_executable(tc_tests
     tests/test_smart.c
     tests/test_ui_model.c
     tests/test_views.c
+    tests/test_settings.c
 )
-target_link_libraries(tc_tests PRIVATE tc_audio tc_ui_model)
+target_link_libraries(tc_tests PRIVATE tc_audio tc_ui_model tc_settings_lib)
 add_test(NAME unit_tests COMMAND tc_tests)
