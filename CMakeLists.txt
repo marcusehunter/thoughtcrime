@@ -99,6 +99,17 @@ target_include_directories(tc_dr_libs SYSTEM PUBLIC
 )
 target_compile_options(tc_dr_libs PRIVATE -w)
 
+# miniaudio output backend (separate TU, warnings silenced)
+add_library(tc_miniaudio STATIC
+    src/daemon/tc_audio_output_ma.c
+)
+target_include_directories(tc_miniaudio SYSTEM PUBLIC
+    ${CMAKE_SOURCE_DIR}/third_party/miniaudio
+)
+target_include_directories(tc_miniaudio PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_compile_options(tc_miniaudio PRIVATE -w)
+target_link_libraries(tc_miniaudio PUBLIC m pthread dl)
+
 # --- Thoughtcrime core libraries ---
 add_library(tc_platform STATIC
     src/platform/tc_platform_posix.c
@@ -128,12 +139,19 @@ target_link_libraries(tc_scan PUBLIC
     m
 )
 
+add_library(tc_audio STATIC
+    src/daemon/tc_ring.c
+    src/daemon/tc_decoder.c
+    src/daemon/tc_audio_engine.c
+)
+target_link_libraries(tc_audio PUBLIC tc_scan tc_miniaudio)
+
 # --- Executables ---
 add_executable(recdep src/scan/main.c)
 target_link_libraries(recdep PRIVATE tc_scan)
 
 add_executable(moart src/daemon/main.c)
-target_link_libraries(moart PRIVATE tc_common)
+target_link_libraries(moart PRIVATE tc_audio)
 
 add_executable(tpd src/ui/main.c)
 target_link_libraries(tpd PRIVATE tc_common)
@@ -152,6 +170,7 @@ add_executable(tc_tests
     tests/test_runner.c
     tests/test_platform.c
     tests/test_library.c
+    tests/test_audio_engine.c
 )
-target_link_libraries(tc_tests PRIVATE tc_scan)
+target_link_libraries(tc_tests PRIVATE tc_audio)
 add_test(NAME unit_tests COMMAND tc_tests)

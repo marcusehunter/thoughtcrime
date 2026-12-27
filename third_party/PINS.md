@@ -12,3 +12,4 @@ Noncommercial 1.0.0. License texts live in `third_party/licenses/`.
 | `libvorbis` | `1.3.7` | BSD-3-Clause | `downloads.xiph.org/releases/vorbis/` |
 | `opus` | `1.5.2` | BSD-3-Clause | `downloads.xiph.org/releases/opus/` |
 | `opusfile` | `0.12` | BSD-3-Clause | `downloads.xiph.org/releases/opus/` |
+| `miniaudio` | `0.11.21` | MIT-0 / Public Domain | `github.com/mackron/miniaudio` |
