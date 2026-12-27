@@ -81,4 +81,22 @@ typedef void (*tc_walk_cb)(const char *path, uint64_t size, int64_t mtime_sec,
                            void *userdata);
 tc_status tc_dir_walk(const char *root_dir, tc_walk_cb cb, void *userdata);
 
+/*
+ * Single-instance lock (owner-only). Returns TC_ERR_EXISTS if another instance
+ * holds the lock.
+ */
+tc_status tc_lock_acquire(const char *path, int *out_fd);
+void tc_lock_release(int fd, const char *path);
+
+/* Owner-only local IPC socket (Unix socket on POSIX, named pipe on Windows). */
+tc_status tc_ipc_listen(const char *path, int *out_fd);
+int tc_ipc_accept(int listen_fd);
+int tc_ipc_connect(const char *path);
+void tc_ipc_close(int fd);
+int tc_ipc_read(int fd, char *buf, size_t cap);
+int tc_ipc_write_all(int fd, const char *buf, size_t len);
+/* Waits until any fd in fds[0..count-1] is readable. Writes ready flags (0/1). */
+int tc_ipc_wait_readable(const int *fds, int *ready, int count, int timeout_ms);
+void tc_ipc_unlink(const char *path);
+
 #endif /* TC_PLATFORM_H */

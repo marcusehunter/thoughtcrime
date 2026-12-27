@@ -112,6 +112,8 @@ void tc_engine_render_callback(tc_audio_engine *e, float *out, size_t frames);
 /* Optional miniaudio device backend (desktop/mobile). */
 typedef struct tc_audio_device tc_audio_device;
 tc_status tc_audio_device_start(tc_audio_engine *e, tc_audio_device **out_dev);
+/* Starts miniaudio null (virtual) backend for headless real-callback testing. */
+tc_status tc_audio_device_start_null(tc_audio_engine *e, tc_audio_device **out_dev);
 void tc_audio_device_stop(tc_audio_device *dev);
 
 #endif /* TC_AUDIO_ENGINE_H */

@@ -6,11 +6,15 @@
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <poll.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/file.h>
 #include <sys/mman.h>
+#include <sys/socket.h>
 #include <sys/stat.h>
+#include <sys/un.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -377,4 +381,128 @@ tc_status tc_dir_walk(const char *root_dir, tc_walk_cb cb, void *userdata) {
         return TC_ERR_INVALID;
     }
     return walk_rec(root_dir, cb, userdata);
+}
+
+tc_status tc_lock_acquire(const char *path, int *out_fd) {
+    int fd;
+    struct flock fl;
+    if (path == NULL || out_fd == NULL) return TC_ERR_INVALID;
+    fd = open(path, O_CREAT | O_RDWR, 0600);
+    if (fd < 0) return errno_to_status(errno);
+    memset(&fl, 0, sizeof(fl));
+    fl.l_type = F_WRLCK;
+    fl.l_whence = SEEK_SET;
+    fl.l_start = 0;
+    fl.l_len = 0;
+    if (fcntl(fd, F_SETLK, &fl) != 0) {
+        int e = errno;
+        close(fd);
+        if (e == EACCES || e == EAGAIN) return TC_ERR_EXISTS;
+        return errno_to_status(e);
+    }
+    *out_fd = fd;
+    return TC_OK;
+}
+
+void tc_lock_release(int fd, const char *path) {
+    if (fd >= 0) close(fd);
+    if (path != NULL) (void)unlink(path);
+}
+
+tc_status tc_ipc_listen(const char *path, int *out_fd) {
+    int fd;
+    struct sockaddr_un addr;
+    if (path == NULL || out_fd == NULL) return TC_ERR_INVALID;
+    if (strlen(path) >= sizeof(addr.sun_path)) return TC_ERR_OVERFLOW;
+
+    (void)unlink(path);
+    fd = socket(AF_UNIX, SOCK_STREAM, 0);
+    if (fd < 0) return errno_to_status(errno);
+
+    memset(&addr, 0, sizeof(addr));
+    addr.sun_family = AF_UNIX;
+    memcpy(addr.sun_path, path, strlen(path) + 1);
+    if (bind(fd, (struct sockaddr *)&addr, sizeof(addr)) != 0) {
+        tc_status err = errno_to_status(errno);
+        close(fd);
+        return err;
+    }
+    (void)chmod(path, 0600); /* owner-only socket */
+    if (listen(fd, 16) != 0) {
+        tc_status err = errno_to_status(errno);
+        close(fd);
+        (void)unlink(path);
+        return err;
+    }
+    *out_fd = fd;
+    return TC_OK;
+}
+
+int tc_ipc_accept(int listen_fd) {
+    return accept(listen_fd, NULL, NULL);
+}
+
+int tc_ipc_connect(const char *path) {
+    int fd;
+    struct sockaddr_un addr;
+    if (path == NULL || strlen(path) >= sizeof(addr.sun_path)) return -1;
+    fd = socket(AF_UNIX, SOCK_STREAM, 0);
+    if (fd < 0) return -1;
+    memset(&addr, 0, sizeof(addr));
+    addr.sun_family = AF_UNIX;
+    memcpy(addr.sun_path, path, strlen(path) + 1);
+    if (connect(fd, (struct sockaddr *)&addr, sizeof(addr)) != 0) {
+        close(fd);
+        return -1;
+    }
+    return fd;
+}
+
+void tc_ipc_close(int fd) {
+    if (fd >= 0) close(fd);
+}
+
+int tc_ipc_read(int fd, char *buf, size_t cap) {
+    ssize_t n;
+    if (fd < 0 || buf == NULL || cap == 0) return -1;
+    n = read(fd, buf, cap);
+    return (int)n;
+}
+
+int tc_ipc_write_all(int fd, const char *buf, size_t len) {
+    size_t sent = 0;
+    if (fd < 0 || buf == NULL) return -1;
+    while (sent < len) {
+        ssize_t n = write(fd, buf + sent, len - sent);
+        if (n <= 0) {
+            if (n < 0 && errno == EINTR) continue;
+            return -1;
+        }
+        sent += (size_t)n;
+    }
+    return 0;
+}
+
+int tc_ipc_wait_readable(const int *fds, int *ready, int count, int timeout_ms) {
+    struct pollfd pfds[64];
+    int i, rc;
+    if (count <= 0 || count > 64) return -1;
+    for (i = 0; i < count; i++) {
+        pfds[i].fd = fds[i];
+        pfds[i].events = POLLIN;
+        pfds[i].revents = 0;
+        ready[i] = 0;
+    }
+    rc = poll(pfds, (nfds_t)count, timeout_ms);
+    if (rc < 0) return (errno == EINTR) ? 0 : -1;
+    for (i = 0; i < count; i++) {
+        if (pfds[i].revents & (POLLIN | POLLHUP | POLLERR)) {
+            ready[i] = 1;
+        }
+    }
+    return rc;
+}
+
+void tc_ipc_unlink(const char *path) {
+    if (path != NULL) (void)unlink(path);
 }

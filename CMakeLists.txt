@@ -119,6 +119,7 @@ target_link_libraries(tc_platform PUBLIC tc_options)
 add_library(tc_common STATIC
     src/common/tc_library.c
     src/common/tc_text.c
+    src/common/tc_config.c
 )
 target_link_libraries(tc_common PUBLIC tc_platform)
 
@@ -143,6 +144,8 @@ add_library(tc_audio STATIC
     src/daemon/tc_ring.c
     src/daemon/tc_decoder.c
     src/daemon/tc_audio_engine.c
+    src/daemon/tc_state.c
+    src/daemon/tc_protocol.c
 )
 target_link_libraries(tc_audio PUBLIC tc_scan tc_miniaudio)
 
@@ -171,6 +174,7 @@ add_executable(tc_tests
     tests/test_platform.c
     tests/test_library.c
     tests/test_audio_engine.c
+    tests/test_protocol.c
 )
 target_link_libraries(tc_tests PRIVATE tc_audio)
 add_test(NAME unit_tests COMMAND tc_tests)

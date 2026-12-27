@@ -6,6 +6,7 @@
 extern int test_platform_all(void);
 extern int test_library_all(void);
 extern int test_audio_engine_all(void);
+extern int test_protocol_all(void);
 
 int main(void) {
     int failures = 0;
@@ -13,6 +14,7 @@ int main(void) {
     failures += test_platform_all();
     failures += test_library_all();
     failures += test_audio_engine_all();
+    failures += test_protocol_all();
 
     if (failures > 0) {
         fprintf(stderr, "FAILED: %d test(s)\n", failures);

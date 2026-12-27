@@ -1,24 +1,27 @@
 <!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
 # Thoughtcrime Progress
 
-- **Stage:** 2 (audio engine) — complete
+- **Stage:** 3 (`moart` daemon and protocol) — complete
 - **Done:**
-  - Fetched and pinned `miniaudio` 0.11.21 (`third_party/miniaudio/miniaudio.h`, license in `third_party/licenses/miniaudio-LICENSE.txt`, updated `third_party/PINS.md`).
-  - Implemented `tc_ring.{h,c}` (lock-free ISO C11 atomic SPSC float ring buffer, zero malloc/locks in callback).
-  - Implemented `tc_decoder.{h,c}` (unified interface for FLAC, MP3 with LAME/Xing delay & padding trimming, WAV, Ogg Vorbis with end trim, Opus with pre-skip & end trim via `opusfile`).
-  - Implemented `tc_audio_engine.{h,c}` (fixed output rate + linear resampler, 1000 ms gapless ring buffer, open next track 5 s early, ReplayGain `track`/`album`/`off` + preamp + clip prevention, post-buffer volume, 10 ms fade-out + flush on skip/seek) and `tc_audio_output_ma.c` (`miniaudio` backend).
-  - Verified: `./build test` (**1/1 passed**, 3.56s, ASan/UBSan, `--network none`). Covers ring buffer wrap-around, RG/preamp/clip prevention, lossless split sine wave gapless join (0 added/lost samples, max error < 0.0002), post-buffer volume, 10 ms fade-out, and 30-minute continuous playback (86.4M frames, 0 underruns).
-- **Next:** Stage 3 (`moart` daemon and protocol). Show short plan and wait for "go".
+  - Wrote `docs/API.md` (UTF-8 tab-separated protocol v1, all 25 commands, `OK`/`ERR`/`.`/`EV`, `moart.conf`, `moods.conf`).
+  - Implemented `tc_config.{h,c}` (INI parser for `moart.conf`/`moods.conf`, works when absent, reports bad lines without failing startup).
+  - Implemented `tc_state.{h,c}` (atomic `state` persistence) and `tc_protocol.{h,c}` (Cardputer-safe pure command dispatcher for all commands).
+  - Added owner-only Unix socket (`0600`), single-instance lock (`fcntl` write lock), and `poll()` helper in `src/platform/tc_platform.{h,c}`.
+  - Implemented multi-client `moart` daemon in `src/daemon/main.c` with `EV` broadcast, oversized-line guard, config reload, and atomic state save.
+  - Added `tc_audio_device_start_null` (`miniaudio` null virtual backend) and verified real audio thread invokes `tc_engine_render_callback` under ASan/UBSan.
+  - Verified: `./build test` (**1/1 passed**, 2.88s, ASan/UBSan, `--network none`); live `moart` in fresh Debian 12 container (`socket mode: 600`, single-instance lock OK, two concurrent clients + `EV` push + 5000-byte `ERR TOO_LONG` + `ERR BAD_CMD` OK, restart restored `37 plain all match 3.00 1`).
+- **Next:** Stage 4 (smart shuffle, `events.log`, `tools/thoughtcrime-sim`, then draft `AGENTS.md` to show before saving). Show short plan and wait for "go".
 - **Open problems:**
   - Confirm copyright name in `NOTICE` (`Marcus "Vũ" Edwin Hunter`).
-  - Live hardware playback through `miniaudio` not run (headless Podman).
-  - Real encoded `.flac`, `.mp3`, `.ogg`, `.opus` fixtures not yet decoded/gapless-tested end-to-end (lossy tolerance not empirically measured yet; lossless WAV verified bit-exact with 0 added/lost samples).
+  - Windows named pipe IPC is planned for Stage 8.
+  - Live hardware audio output not run (tested with `miniaudio` null virtual device instead).
+  - Real encoded `.flac`, `.mp3`, `.ogg`, `.opus` fixtures not yet decoded/gapless-tested end-to-end.
   - `debian/arm64` runtime test blocked (no `qemu-aarch64` binfmt on host).
-  - No `AGENTS.md` yet (deferred until after Stage 4).
+  - No `AGENTS.md` yet (will be drafted at the end of Stage 4 and shown before saving).
 - **Changes to the spec:**
   - All builds and tests run in rootless Podman so the host system stays untouched.
 
 ## Log
 
-- **2026-12-27:** Completed Stage 0 (`b429dd8`) and Stage 1 (`1678579`).
-- **2026-12-27:** Completed Stage 2. Pinned `miniaudio` 0.11.21, added `tc_ring`, `tc_decoder`, `tc_audio_engine`, `tc_audio_output_ma`, and `tests/test_audio_engine.c`. All tests passed on first run under ASan/UBSan (3.56s), including split sine gapless join (0 added/lost samples) and 30-minute playback simulation (0 underruns).
+- **2026-12-27:** Completed Stages 0 (`b429dd8`), 1 (`1678579`), and 2 (`9055e43`).
+- **2026-12-27:** Completed Stage 3. User asked to test on virtual devices where possible; added `miniaudio` null virtual device test in `test_protocol.c` and verified real audio thread callback under ASan/UBSan. Live `moart` socket integration test in fresh Debian 12 container passed (`0600` socket, single-instance lock, multi-client + `EV` broadcast, malformed/5000-byte input, restart state restore).
