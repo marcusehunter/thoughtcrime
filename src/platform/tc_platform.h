@@ -69,4 +69,16 @@ typedef struct tc_mmap {
 tc_status tc_mmap_open_ro(const char *path, tc_mmap *out);
 void tc_mmap_close(tc_mmap *map);
 
+/* Queries regular file size and modification time (Unix seconds). */
+tc_status tc_file_stat(const char *path, uint64_t *out_size,
+                       int64_t *out_mtime_sec);
+
+/*
+ * Recursively visits every regular file under root_dir in lexicographical
+ * (byte-wise sorted) path order so results never depend on filesystem order.
+ */
+typedef void (*tc_walk_cb)(const char *path, uint64_t size, int64_t mtime_sec,
+                           void *userdata);
+tc_status tc_dir_walk(const char *root_dir, tc_walk_cb cb, void *userdata);
+
 #endif /* TC_PLATFORM_H */

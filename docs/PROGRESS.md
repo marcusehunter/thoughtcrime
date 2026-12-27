@@ -1,26 +1,22 @@
 <!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
 # Thoughtcrime Progress
 
-- **Stage:** 0 (skeleton and build system) — complete
+- **Stage:** 1 (`recdep` and the library) — complete
 - **Done:**
-  - Read `docs/SPEC.md`; drafted and got approval on Stage 0 plan.
-  - Layout created: `src/{common,scan,daemon,ui,settings,platform}`, `tests/`, `docs/`, `third_party/licenses/`, `packaging/{common,debian,arch,containers}`, `os/`, `tools/`, `nix/`.
-  - Fetched official unchanged PolyForm Noncommercial 1.0.0 text into `LICENSE.md` (4563 bytes); created `NOTICE` and `README.md`.
-  - C11 skeleton with `-std=c11 -pedantic -Wall -Wextra -Werror`, platform contract (`tc_platform.h` + `tc_platform_posix.c`), stub `recdep`, `moart`, `tpd`, `thoughtcrime-settings`, and CTest runner with ASan/UBSan.
-  - Podman-only reproducible `./build` system (`--list`, `doctor`, `test`, `all`, interactive menu), fetch-then-offline (`--network none`) builds, split `thoughtcrime` and `thoughtcrime-settings` packages, desktop entries, icon, `moart.service`, `PKGBUILD`, `.SRCINFO`, `docs/BUILD.md`, and `nix/flake.nix`.
-  - Verified: `./build test` (1/1 passed, ASan/UBSan, `--network none`); `debian/x86_64` and `arch/x86_64` installed and ran `--version` in fresh containers; `debian/arm64` cross-built cleanly (`ELF64`, `AArch64`); `portable/x86_64` max glibc symbol is `GLIBC_2.2.5` (<= 2.30); two builds from different source paths produced identical `SHA256SUMS` for `debian/x86_64` and `portable/x86_64`; second run reused cached images.
-- **Next:** Stage 1 (`recdep` and the library). Show short plan and wait for "go".
+  - Wrote `docs/LIBRARY_FORMAT.md` (`.tclib` v1, little-endian fixed records, string table, lowercase accent-folded search text, ReplayGain `-18 LUFS` / Opus `R128` + header output gain, atomic `library-N.tclib` -> `current` publication).
+  - Fetched and pinned `dr_libs`, `libebur128` v1.2.6, `libogg` 1.3.5, `libvorbis` 1.3.7, `opus` 1.5.2, and `opusfile` 0.12 in `third_party/` with license texts in `third_party/licenses/` and `third_party/PINS.md`.
+  - Implemented `tc_text.{h,c}` (search folding + FNV-1a 64-bit hash), `tc_library.{h,c}` (Cardputer-safe buffer/non-mmap reader + writer), `tc_id3.{h,c}` (bounds-checked ID3v1/v2 + ReplayGain/R128), `tc_mood.{h,c}` (`energy`/`brightness` in `-1..1`), `tc_audio_scan.{h,c}` (FLAC, MP3, Ogg Vorbis, Opus, WAV), `tc_scanner.{h,c}` (incremental rescan, album artist grouping, atomic publish), and `recdep --scan`.
+  - Verified: `./build test` (**1/1 passed**, ASan/UBSan, `--network none`) and `./build debian --arch x86_64` built cleanly.
+- **Next:** Stage 2 (audio engine). Show short plan and wait for "go".
 - **Open problems:**
-  - Confirm copyright name in `NOTICE` (`Marcus "Vũ" Edwin Hunter`, taken from `HEAD:LICENSE.md`).
-  - `debian/arm64` runtime test was not executed because host `/proc/sys/fs/binfmt_misc/` has no `qemu-aarch64` handler.
-  - `nix/flake.lock` not yet generated (Nix cross-build targets start in Stage 8/9/11).
-  - `ubuntu`, `fedora`, `rhel`, `opensuse` targets are listed in `--list` and `docs/BUILD.md` as unported.
+  - Confirm copyright name in `NOTICE` (`Marcus "Vũ" Edwin Hunter`).
+  - End-to-end decoding tests with real encoded `.flac`, `.mp3`, `.ogg`, and `.opus` fixtures were **not** run yet (only real `.wav`, corrupt files for all 5 formats, truncated ID3v2, and Opus R128 formula unit test).
+  - `debian/arm64` runtime test blocked (no `qemu-aarch64` binfmt on host).
   - No `AGENTS.md` yet (deferred until after Stage 4).
 - **Changes to the spec:**
   - All builds and tests run in rootless Podman so the host system stays untouched.
 
 ## Log
 
-- **2026-12-27:** Started Stage 0. Read full `docs/SPEC.md`. Created Stage 0 plan; user approved it. Removed obsolete `.gitmodules` and replaced old prototype skeleton. Fetched official PolyForm Noncommercial 1.0.0 text into `LICENSE.md`. Used `Marcus "Vũ" Edwin Hunter` from `HEAD:LICENSE.md` in `NOTICE` pending confirmation.
-- **2026-12-27:** Debian 11 `bullseye-security` returned 404 (EOL in 2026). Updated `packaging/containers/Containerfile.portable` to drop `bullseye-security`/`bullseye-updates` and align `libc6`/`perl-base` to `bullseye` main.
-- **2026-12-27:** Completed Stage 0 verification and committed. `./build test` passed (ASan/UBSan). `debian/x86_64` and `arch/x86_64` installed and ran in fresh containers. `debian/arm64` cross-built cleanly (`ELF64`/`AArch64`), not executed (no `qemu-aarch64` binfmt on host). `portable/x86_64` max glibc symbol: `GLIBC_2.2.5`. Reproducibility verified across two different source paths for `debian/x86_64` and `portable/x86_64` (identical `SHA256SUMS`).
+- **2026-12-27:** Completed Stage 0 (`b429dd8`).
+- **2026-12-27:** Completed Stage 1. Wrote `docs/LIBRARY_FORMAT.md`, pinned all 6 third-party libraries (licenses in `third_party/licenses/`), implemented `tc_library`, `tc_text`, `tc_id3`, `tc_mood`, `tc_audio_scan`, `tc_scanner`, and `recdep --scan`. Fixed `M_PI` (`_GNU_SOURCE`) for `tc_ebur128`, upstream C extensions for `libvorbis` (`alloca`), `OV_EXCLUDE_STATIC_CALLBACKS` in `tc_audio_scan.c`, and filtered third-party `EXCLUDE_FROM_ALL` tests from `ctest`. Verified `./build test` (ASan/UBSan) and `./build debian --arch x86_64`.

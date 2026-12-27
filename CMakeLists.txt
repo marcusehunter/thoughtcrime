@@ -4,7 +4,12 @@ project(thoughtcrime VERSION 0.1.0 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
-set(CMAKE_C_EXTENSIONS OFF)
+# Keep extensions enabled for upstream third_party (libvorbis uses alloca);
+# Thoughtcrime's own targets strictly enforce -std=c11 -pedantic via tc_options.
+set(CMAKE_C_EXTENSIONS ON)
+
+# Allow older pinned third-party CMakeLists (e.g. libvorbis 1.3.7) on CMake 4.x.
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "" FORCE)
 
 option(TC_SANITIZE "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 
@@ -40,21 +45,98 @@ endif()
 
 target_include_directories(tc_options INTERFACE ${CMAKE_SOURCE_DIR}/src)
 
-# Platform library (POSIX.1-2008 for Unix/Linux targets).
+# --- Pinned third-party libraries (static, warnings disabled) ---
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+set(INSTALL_DOCS OFF CACHE BOOL "" FORCE)
+set(INSTALL_PKG_CONFIG_MODULE OFF CACHE BOOL "" FORCE)
+set(INSTALL_CMAKE_PACKAGE_MODULE OFF CACHE BOOL "" FORCE)
+set(OPUS_BUILD_TESTING OFF CACHE BOOL "" FORCE)
+set(OPUS_BUILD_PROGRAMS OFF CACHE BOOL "" FORCE)
+set(OPUS_INSTALL_PKG_CONFIG_MODULE OFF CACHE BOOL "" FORCE)
+set(OPUS_INSTALL_CMAKE_CONFIG_MODULE OFF CACHE BOOL "" FORCE)
+set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
+
+add_subdirectory(third_party/libogg EXCLUDE_FROM_ALL)
+set(OGG_INCLUDE_DIR "${CMAKE_SOURCE_DIR}/third_party/libogg/include" "${CMAKE_BINARY_DIR}/third_party/libogg/include" CACHE PATH "" FORCE)
+set(OGG_LIBRARY ogg CACHE STRING "" FORCE)
+add_subdirectory(third_party/libvorbis EXCLUDE_FROM_ALL)
+add_subdirectory(third_party/opus EXCLUDE_FROM_ALL)
+
+# opusfile (4 core C files, no HTTP/OpenSSL dependency)
+add_library(tc_opusfile STATIC
+    third_party/opusfile/src/info.c
+    third_party/opusfile/src/internal.c
+    third_party/opusfile/src/opusfile.c
+    third_party/opusfile/src/stream.c
+)
+target_include_directories(tc_opusfile SYSTEM PUBLIC
+    ${CMAKE_SOURCE_DIR}/third_party/opusfile/include
+    ${CMAKE_SOURCE_DIR}/third_party/libogg/include
+    ${CMAKE_BINARY_DIR}/third_party/libogg/include
+    ${CMAKE_SOURCE_DIR}/third_party/opus/include
+)
+target_compile_options(tc_opusfile PRIVATE -w)
+target_link_libraries(tc_opusfile PUBLIC opus ogg m)
+
+# libebur128 (loudness measurement)
+add_library(tc_ebur128 STATIC
+    third_party/libebur128/ebur128/ebur128.c
+)
+target_include_directories(tc_ebur128 SYSTEM PUBLIC
+    ${CMAKE_SOURCE_DIR}/third_party/libebur128/ebur128
+    ${CMAKE_SOURCE_DIR}/third_party/libebur128/ebur128/queue
+)
+target_compile_options(tc_ebur128 PRIVATE -w)
+target_compile_definitions(tc_ebur128 PRIVATE _GNU_SOURCE)
+target_link_libraries(tc_ebur128 PUBLIC m)
+
+# dr_libs single-TU implementation
+add_library(tc_dr_libs STATIC
+    src/scan/tc_third_party_impl.c
+)
+target_include_directories(tc_dr_libs SYSTEM PUBLIC
+    ${CMAKE_SOURCE_DIR}/third_party/dr_libs
+)
+target_compile_options(tc_dr_libs PRIVATE -w)
+
+# --- Thoughtcrime core libraries ---
 add_library(tc_platform STATIC
     src/platform/tc_platform_posix.c
 )
 target_link_libraries(tc_platform PUBLIC tc_options)
 
-# Core executables.
+add_library(tc_common STATIC
+    src/common/tc_library.c
+    src/common/tc_text.c
+)
+target_link_libraries(tc_common PUBLIC tc_platform)
+
+add_library(tc_scan STATIC
+    src/scan/tc_id3.c
+    src/scan/tc_mood.c
+    src/scan/tc_audio_scan.c
+    src/scan/tc_scanner.c
+)
+target_link_libraries(tc_scan PUBLIC
+    tc_common
+    tc_dr_libs
+    tc_ebur128
+    tc_opusfile
+    vorbisfile
+    vorbis
+    ogg
+    m
+)
+
+# --- Executables ---
 add_executable(recdep src/scan/main.c)
-target_link_libraries(recdep PRIVATE tc_platform)
+target_link_libraries(recdep PRIVATE tc_scan)
 
 add_executable(moart src/daemon/main.c)
-target_link_libraries(moart PRIVATE tc_platform)
+target_link_libraries(moart PRIVATE tc_common)
 
 add_executable(tpd src/ui/main.c)
-target_link_libraries(tpd PRIVATE tc_platform)
+target_link_libraries(tpd PRIVATE tc_common)
 
 add_executable(thoughtcrime-settings src/settings/main.c)
 target_link_libraries(thoughtcrime-settings PRIVATE tc_platform)
@@ -64,11 +146,12 @@ install(TARGETS recdep moart tpd thoughtcrime-settings
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
-# Unit tests.
+# --- Unit tests ---
 enable_testing()
 add_executable(tc_tests
     tests/test_runner.c
     tests/test_platform.c
+    tests/test_library.c
 )
-target_link_libraries(tc_tests PRIVATE tc_platform)
+target_link_libraries(tc_tests PRIVATE tc_scan)
 add_test(NAME unit_tests COMMAND tc_tests)

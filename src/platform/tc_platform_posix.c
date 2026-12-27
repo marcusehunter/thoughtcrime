@@ -3,6 +3,7 @@
 
 #include "tc_platform.h"
 
+#include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -252,4 +253,128 @@ void tc_mmap_close(tc_mmap *map) {
     map->data = NULL;
     map->size = 0;
     map->handle = NULL;
+}
+
+tc_status tc_file_stat(const char *path, uint64_t *out_size,
+                       int64_t *out_mtime_sec) {
+    struct stat st;
+    if (path == NULL || path[0] == '\0') {
+        return TC_ERR_INVALID;
+    }
+    if (stat(path, &st) != 0) {
+        return errno_to_status(errno);
+    }
+    if (!S_ISREG(st.st_mode) || st.st_size < 0) {
+        return TC_ERR_INVALID;
+    }
+    if (out_size != NULL) {
+        *out_size = (uint64_t)st.st_size;
+    }
+    if (out_mtime_sec != NULL) {
+        *out_mtime_sec = (int64_t)st.st_mtime;
+    }
+    return TC_OK;
+}
+
+typedef struct tc_str_vec {
+    char **items;
+    size_t count;
+    size_t cap;
+} tc_str_vec;
+
+static int cmp_str_ptr(const void *a, const void *b) {
+    const char *sa = *(const char *const *)a;
+    const char *sb = *(const char *const *)b;
+    return strcmp(sa, sb);
+}
+
+static void str_vec_free(tc_str_vec *v) {
+    size_t i;
+    for (i = 0; i < v->count; i++) {
+        free(v->items[i]);
+    }
+    free(v->items);
+    v->items = NULL;
+    v->count = 0;
+    v->cap = 0;
+}
+
+static tc_status str_vec_push(tc_str_vec *v, const char *s) {
+    size_t len = strlen(s);
+    char *copy;
+    if (v->count == v->cap) {
+        size_t new_cap = (v->cap == 0) ? 16 : v->cap * 2;
+        char **next = (char **)realloc(v->items, new_cap * sizeof(char *));
+        if (next == NULL) {
+            return TC_ERR_NO_MEMORY;
+        }
+        v->items = next;
+        v->cap = new_cap;
+    }
+    copy = (char *)malloc(len + 1);
+    if (copy == NULL) {
+        return TC_ERR_NO_MEMORY;
+    }
+    memcpy(copy, s, len + 1);
+    v->items[v->count++] = copy;
+    return TC_OK;
+}
+
+static tc_status walk_rec(const char *dir, tc_walk_cb cb, void *userdata) {
+    DIR *dp;
+    struct dirent *ent;
+    tc_str_vec names = {0, 0, 0};
+    tc_status err = TC_OK;
+    size_t i;
+
+    dp = opendir(dir);
+    if (dp == NULL) {
+        return errno_to_status(errno);
+    }
+    while ((ent = readdir(dp)) != NULL) {
+        if (strcmp(ent->d_name, ".") == 0 || strcmp(ent->d_name, "..") == 0) {
+            continue;
+        }
+        err = str_vec_push(&names, ent->d_name);
+        if (err != TC_OK) {
+            closedir(dp);
+            str_vec_free(&names);
+            return err;
+        }
+    }
+    closedir(dp);
+
+    if (names.count > 1) {
+        qsort(names.items, names.count, sizeof(char *), cmp_str_ptr);
+    }
+
+    for (i = 0; i < names.count; i++) {
+        char full[4096];
+        struct stat st;
+        size_t dlen = strlen(dir);
+        int n = snprintf(full, sizeof(full), "%s%s%s", dir,
+                         (dlen > 0 && dir[dlen - 1] == '/') ? "" : "/",
+                         names.items[i]);
+        if (n < 0 || (size_t)n >= sizeof(full)) {
+            continue;
+        }
+        if (lstat(full, &st) != 0) {
+            continue;
+        }
+        if (S_ISDIR(st.st_mode)) {
+            (void)walk_rec(full, cb, userdata);
+        } else if (S_ISREG(st.st_mode) && st.st_size >= 0) {
+            cb(full, (uint64_t)st.st_size, (int64_t)st.st_mtime, userdata);
+        }
+    }
+
+    str_vec_free(&names);
+    return TC_OK;
+}
+
+tc_status tc_dir_walk(const char *root_dir, tc_walk_cb cb, void *userdata) {
+    if (root_dir == NULL || root_dir[0] == '\0' || cb == NULL) {
+        return TC_ERR_INVALID;
+    }
+    return walk_rec(root_dir, cb, userdata);
 }

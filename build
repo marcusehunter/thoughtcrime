@@ -97,7 +97,7 @@ run_tests() {
         "$IMG_DEBIAN" bash -euo pipefail -c '
             cmake -S /work -B /tmp/tc-test -DCMAKE_BUILD_TYPE=Debug -DTC_SANITIZE=ON >/dev/null
             cmake --build /tmp/tc-test -j"$(nproc)" >/dev/null
-            ctest --test-dir /tmp/tc-test --output-on-failure
+            ctest --test-dir /tmp/tc-test -R '^unit_tests$' --output-on-failure
         '
 }
 
