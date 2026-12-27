@@ -13,3 +13,5 @@ Noncommercial 1.0.0. License texts live in `third_party/licenses/`.
 | `opus` | `1.5.2` | BSD-3-Clause | `downloads.xiph.org/releases/opus/` |
 | `opusfile` | `0.12` | BSD-3-Clause | `downloads.xiph.org/releases/opus/` |
 | `miniaudio` | `0.11.21` | MIT-0 / Public Domain | `github.com/mackron/miniaudio` |
+| `lvgl` | `v9.6.1` | MIT | `github.com/lvgl/lvgl` |
+| `sdl2` | `release-2.32.4` | zlib | `github.com/libsdl-org/SDL` |

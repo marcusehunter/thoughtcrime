@@ -110,6 +110,25 @@ target_include_directories(tc_miniaudio PRIVATE ${CMAKE_SOURCE_DIR}/src)
 target_compile_options(tc_miniaudio PRIVATE -w)
 target_link_libraries(tc_miniaudio PUBLIC m pthread dl)
 
+# LVGL 9.6.1 (static C library, no C++/ThorVG/demos/examples)
+option(TC_BUILD_UI "Build tpd with LVGL + SDL2" ON)
+if(TC_BUILD_UI)
+    set(LV_BUILD_CONF_PATH "${CMAKE_SOURCE_DIR}/src/ui/lv_conf.h" CACHE PATH "" FORCE)
+    set(CONFIG_LV_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+    set(CONFIG_LV_BUILD_DEMOS OFF CACHE BOOL "" FORCE)
+    set(CONFIG_LV_USE_THORVG_INTERNAL OFF CACHE BOOL "" FORCE)
+    add_subdirectory(third_party/lvgl EXCLUDE_FROM_ALL)
+    target_compile_options(lvgl PRIVATE -w)
+
+    # SDL2 2.32.4 (static, no tests)
+    set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+    set(SDL_STATIC ON CACHE BOOL "" FORCE)
+    set(SDL_TEST OFF CACHE BOOL "" FORCE)
+    set(SDL_TESTS OFF CACHE BOOL "" FORCE)
+    set(SDL_WERROR OFF CACHE BOOL "" FORCE)
+    add_subdirectory(third_party/sdl2 EXCLUDE_FROM_ALL)
+endif()
+
 # --- Thoughtcrime core libraries ---
 add_library(tc_platform STATIC
     src/platform/tc_platform_posix.c
@@ -157,8 +176,25 @@ target_link_libraries(recdep PRIVATE tc_scan)
 add_executable(moart src/daemon/main.c)
 target_link_libraries(moart PRIVATE tc_audio)
 
-add_executable(tpd src/ui/main.c)
-target_link_libraries(tpd PRIVATE tc_common)
+add_library(tc_ui_model STATIC
+    src/ui/tc_theme.c
+    src/ui/tc_model.c
+    src/ui/tc_client.c
+)
+target_link_libraries(tc_ui_model PUBLIC tc_common)
+
+add_executable(tpd src/ui/main.c src/ui/tc_ui.c)
+if(TC_BUILD_UI)
+    target_link_libraries(tpd PRIVATE tc_ui_model lvgl SDL2-static)
+    target_include_directories(tpd SYSTEM PRIVATE
+        ${CMAKE_SOURCE_DIR}/third_party/lvgl
+        ${CMAKE_SOURCE_DIR}/third_party/sdl2/include
+    )
+    target_compile_definitions(tpd PRIVATE LV_CONF_INCLUDE_SIMPLE=1)
+    target_include_directories(tpd PRIVATE ${CMAKE_SOURCE_DIR}/src/ui)
+else()
+    target_link_libraries(tpd PRIVATE tc_ui_model)
+endif()
 
 add_executable(thoughtcrime-settings src/settings/main.c)
 target_link_libraries(thoughtcrime-settings PRIVATE tc_platform)
@@ -180,6 +216,7 @@ add_executable(tc_tests
     tests/test_audio_engine.c
     tests/test_protocol.c
     tests/test_smart.c
+    tests/test_ui_model.c
 )
-target_link_libraries(tc_tests PRIVATE tc_audio)
+target_link_libraries(tc_tests PRIVATE tc_audio tc_ui_model)
 add_test(NAME unit_tests COMMAND tc_tests)

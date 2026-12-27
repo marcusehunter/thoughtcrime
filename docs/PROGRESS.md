@@ -1,22 +1,23 @@
 <!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
 # Thoughtcrime Progress
 
-- **Stage:** 4 (smart shuffle) — complete (awaiting `AGENTS.md` approval before saving)
+- **Stage:** 5 (`tpd`: LVGL on SDL2) — complete
 - **Done:**
-  - Implemented pure ISO C11 listening algorithm in `src/common/tc_smart.{h,c}` (injected clock + seed, zero OS dependencies, Cardputer-safe, sparse track context cells, 180-day decay, exact evidence/theta/fit/freshness/time-split/mood-quad formulas, 90-day confidence z-test, `events.log` append & rebuild, `WHY` formatting).
-  - Added `tests/test_smart.c` and `tools/thoughtcrime-sim.c` (built by CMake).
+  - Saved approved `AGENTS.md`.
+  - Fetched and pinned LVGL `v9.6.1` (MIT) and SDL2 `release-2.32.4` (zlib) in `third_party/` with licenses in `third_party/licenses/` and `third_party/PINS.md`.
+  - Updated `packaging/containers/Containerfile.debian` with OS dev headers for static SDL2 + `xvfb`.
+  - Implemented `tc_theme.{h,c}` (Jet Blue dark NeXTSTEP palette, 1 px two-tone bevels), `tc_model.{h,c}` (pure C11 virtualized 3-column filter, multi-word accent-folded search, desktop/`640x480`/`480x320` responsive layouts, keyboard/gamepad nav), `tc_client.{h,c}` (protocol v1 client), `src/ui/lv_conf.h` (LVGL 9.6.x config, wide Unicode font, zero C++/ThorVG), `tc_ui.{h,c}`, and `src/ui/main.c` (`tpd`).
+  - Added `tests/test_ui_model.c` (layout breakpoints, L1/R1 nav, bevel pixel test, 50,000-track refilter/search/scroll).
   - Verified in Podman (`--network none`):
-    - `./build test`: **1/1 passed** (3.57s, ASan/UBSan/LSan).
-    - `thoughtcrime-sim` (Release):
-      - 20 seeds: smart skip rate `0.265` vs control `0.550` (**20/20 wins**).
-      - Taste flip: skip rate `0.626` -> relearned `0.457`.
-      - No-preference false confidence: **0/20 seeds (0.0%)**.
-      - 50,000-track single pick: **7.850 ms**.
-  - Drafted `AGENTS.md` for user review (NOT yet written to disk).
-- **Next:** Save approved `AGENTS.md`, then start Stage 5 (`tpd`: LVGL on SDL2). Show short plan and wait for "go".
+    - `./build test`: **1/1 passed** (3.22s, ASan/UBSan).
+    - Release `tc_tests`: **50,000-track UI refilter + search = `4.42 ms`** (target: `< 30 ms` @ 10k).
+    - `tpd` static binary size: **`3.0 MB`** (LVGL 9.6.1 + SDL2 2.32.4).
+    - `tpd` peak RSS (desktop `960x600`): **`10.06 MB`** (target: `<= 24 MB`).
+    - Captured screenshots in `dist/screenshots/`: `desktop_960x600.bmp`, `handheld_640x480.bmp`, `compact_480x320.bmp`.
+- **Next:** Stage 6 (time, mood, and ratings views). Show short plan and wait for "go".
 - **Open problems:**
-  - Confirm copyright name in `NOTICE` (`Marcus "Vũ" Edwin Hunter`).
-  - `tc_smart` is implemented and tested as a pure module; wiring `TOP`/`WHY` live track data from `moart`'s `events.log` into the daemon loop can be finalized alongside Stage 5/6 UI.
+  - Interactive GPU/display window launch under X11/Wayland and live physical gamepad input not tested (headless container verified software rendering + BMP screenshots).
+  - `tpd` idle CPU under an interactive SDL event loop not yet measured in a live desktop session.
   - Real encoded `.flac`, `.mp3`, `.ogg`, `.opus` fixtures not yet decoded/gapless-tested end-to-end.
   - `debian/arm64` runtime test blocked (no `qemu-aarch64` binfmt on host).
 - **Changes to the spec:**
@@ -24,5 +25,5 @@
 
 ## Log
 
-- **2026-12-27:** Completed Stages 0 (`b429dd8`), 1 (`1678579`), 2 (`9055e43`), and 3 (`2725174`).
-- **2026-12-27:** Completed Stage 4. Implemented `tc_smart.{h,c}`, `tests/test_smart.c`, and `tools/thoughtcrime-sim.c`. `./build test` passed (3.57s, ASan/UBSan). Simulator: 20/20 smart wins (`0.265` vs `0.550`), taste flip relearned (`0.626` -> `0.457`), `0.0%` false confidence on no-preference listener, `7.850 ms` for one 50,000-track pick. Drafted `AGENTS.md` for approval before saving.
+- **2026-12-27:** Completed Stages 0–4 (`b429dd8`, `1678579`, `9055e43`, `2725174`, `0e68c70`).
+- **2026-12-27:** Saved `AGENTS.md`. Completed Stage 5: pinned LVGL `v9.6.1` and SDL2 `release-2.32.4`; fixed `LV_USE_SCALE 0`, `LV_COLOR_FORMAT_DEFAULT`, and `lv_obj_set_scrollable` for LVGL 9.6.1. `./build test` passed (3.22s, ASan/UBSan). Release 50k search `4.42 ms`, `tpd` peak RSS `10.06 MB`, static binary `3.0 MB`. Captured `960x600`, `640x480`, and `480x320` BMP screenshots.
