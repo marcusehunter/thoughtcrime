@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Thoughtcrime
+Comment=Lightweight music player
+Exec=tpd
+Icon=thoughtcrime
+Categories=AudioVideo;Audio;Player;
+Terminal=false

@@ -1,0 +1,72 @@
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+#ifndef TC_PLATFORM_H
+#define TC_PLATFORM_H
+
+/*
+ * Platform abstraction contract.
+ *
+ * All OS-specific APIs (POSIX.1-2008, Win32, Android, ESP-IDF) live solely in
+ * src/platform/. Core modules must include only this header and ISO C11
+ * headers.
+ *
+ * Cardputer compatibility: memory mapping and separate processes are optional.
+ * Callers must check TC_ERR_UNSUPPORTED and fall back where required.
+ */
+
+#include <stddef.h>
+#include <stdint.h>
+
+typedef enum tc_status {
+    TC_OK = 0,
+    TC_ERR_INVALID = -1,
+    TC_ERR_IO = -2,
+    TC_ERR_NOT_FOUND = -3,
+    TC_ERR_NO_MEMORY = -4,
+    TC_ERR_PERMISSION = -5,
+    TC_ERR_EXISTS = -6,
+    TC_ERR_WOULD_BLOCK = -7,
+    TC_ERR_UNSUPPORTED = -8,
+    TC_ERR_OVERFLOW = -9
+} tc_status;
+
+/* Returns a static NUL-terminated description for status. */
+const char *tc_status_str(tc_status status);
+
+/* Wall-clock time in Unix seconds and monotonic clock in nanoseconds. */
+tc_status tc_wall_time_sec(int64_t *out_sec);
+tc_status tc_monotonic_ns(uint64_t *out_ns);
+
+/*
+ * Atomically replace dst_path with src_path (same directory/filesystem).
+ * Fails without modifying dst_path on error.
+ */
+tc_status tc_file_replace_atomic(const char *src_path, const char *dst_path);
+
+/* Ensures directory dir_path exists (creating parent components as needed). */
+tc_status tc_dir_ensure(const char *dir_path);
+
+/* Returns 1 if path exists, 0 if not found, or negative tc_status on error. */
+int tc_path_exists(const char *path);
+
+/*
+ * Resolves the user's configuration/state/runtime directory paths into caller
+ * buffers. Returns TC_ERR_OVERFLOW if out_cap is too small.
+ */
+tc_status tc_config_dir(char *out, size_t out_cap);
+tc_status tc_state_dir(char *out, size_t out_cap);
+tc_status tc_runtime_dir(char *out, size_t out_cap);
+
+/*
+ * Optional read-only file mapping.
+ * Implementations without mmap (e.g. Cardputer) return TC_ERR_UNSUPPORTED.
+ */
+typedef struct tc_mmap {
+    const uint8_t *data;
+    size_t size;
+    void *handle;
+} tc_mmap;
+
+tc_status tc_mmap_open_ro(const char *path, tc_mmap *out);
+void tc_mmap_close(tc_mmap *map);
+
+#endif /* TC_PLATFORM_H */

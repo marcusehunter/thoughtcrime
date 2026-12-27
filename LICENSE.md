@@ -2,14 +2,6 @@
 
 <https://polyformproject.org/licenses/noncommercial/1.0.0>
 
-## Disclaimer
-
-The following license applies EXCLUSIVELY (to and only) to original software, source code, and other intellectual property authored by Marcus "Vũ" Edwin Hunter (me, creator and lead developer of the project) as part of Thoughtcrime.
-
-Third-party components retain their respective copyright ownership and licensing terms, as described within THIRD_PARTY_LICENSES, included within the project repository.
-
-Accordingly, such materials are excluded from the scope of this license and remain subject to their respective licensing terms, which must be observed independently.
-
 ## Acceptance
 
 In order to get any license under these terms, you must agree
@@ -43,8 +35,7 @@ URL for them above, as well as copies of any plain-text lines
 beginning with `Required Notice:` that the licensor provided
 with the software.  For example:
 
-> Required Notice:
-Copyright (c) 2026 - Eternity, Marcus "Vũ" Edwin Hunter. All rights reserved
+> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
 
 ## Changes and New Works License
 

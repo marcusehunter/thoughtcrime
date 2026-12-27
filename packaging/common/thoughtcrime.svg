@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#15181E"/>
+  <rect x="4" y="4" width="56" height="56" fill="#222731" stroke="#4B5567" stroke-width="2"/>
+  <circle cx="32" cy="32" r="18" fill="#1B3F86" stroke="#2F66C8" stroke-width="2"/>
+  <circle cx="32" cy="32" r="5" fill="#DDE3EE"/>
+</svg>

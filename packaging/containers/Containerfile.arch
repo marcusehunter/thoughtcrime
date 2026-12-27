@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+FROM docker.io/library/archlinux:base-devel
+RUN pacman -Sy --noconfirm --needed cmake binutils \
+    && rm -rf /var/cache/pacman/pkg/*
+RUN useradd -m -s /bin/bash builder
+WORKDIR /work

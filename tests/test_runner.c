@@ -1,0 +1,19 @@
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+#include "platform/tc_platform.h"
+
+#include <stdio.h>
+
+extern int test_platform_all(void);
+
+int main(void) {
+    int failures = 0;
+
+    failures += test_platform_all();
+
+    if (failures > 0) {
+        fprintf(stderr, "FAILED: %d test(s)\n", failures);
+        return 1;
+    }
+    puts("PASS: all tests passed");
+    return 0;
+}

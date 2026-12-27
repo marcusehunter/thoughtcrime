@@ -1,9 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/home/marcus/Documents/GitHub Repos/thoughtcrime/build/cmake_install.cmake",
-		"/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/lvgl/cmake_install.cmake",
-		"/home/marcus/Documents/GitHub Repos/thoughtcrime/build/external/SDL/cmake_install.cmake"
-	],
-	"Parallel" : false
-}

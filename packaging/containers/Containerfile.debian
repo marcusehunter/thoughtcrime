@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+FROM docker.io/library/debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential cmake dpkg-dev binutils \
+        gcc-aarch64-linux-gnu libc6-dev-arm64-cross \
+        gcc-i686-linux-gnu libc6-dev-i386-cross \
+        gcc-arm-linux-gnueabihf libc6-dev-armhf-cross \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /work

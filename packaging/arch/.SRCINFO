@@ -1,0 +1,19 @@
+pkgbase = thoughtcrime
+	pkgdesc = Lightweight C11 music player (recdep, moart, tpd)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://example.invalid/thoughtcrime
+	arch = x86_64
+	arch = aarch64
+	arch = i686
+	arch = armv7h
+	license = custom:PolyForm-Noncommercial-1.0.0
+	makedepends = cmake
+	makedepends = gcc
+	makedepends = make
+	depends = glibc
+
+pkgname = thoughtcrime
+
+pkgname = thoughtcrime-settings
+	pkgdesc = Optional settings editor for Thoughtcrime
