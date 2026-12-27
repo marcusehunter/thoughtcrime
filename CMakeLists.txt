@@ -180,6 +180,7 @@ add_library(tc_ui_model STATIC
     src/ui/tc_theme.c
     src/ui/tc_model.c
     src/ui/tc_client.c
+    src/ui/tc_views.c
 )
 target_link_libraries(tc_ui_model PUBLIC tc_common)
 
@@ -217,6 +218,7 @@ add_executable(tc_tests
     tests/test_protocol.c
     tests/test_smart.c
     tests/test_ui_model.c
+    tests/test_views.c
 )
 target_link_libraries(tc_tests PRIVATE tc_audio tc_ui_model)
 add_test(NAME unit_tests COMMAND tc_tests)

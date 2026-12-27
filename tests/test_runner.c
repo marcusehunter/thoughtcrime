@@ -9,6 +9,7 @@ extern int test_audio_engine_all(void);
 extern int test_protocol_all(void);
 extern int test_smart_all(void);
 extern int test_ui_model_all(void);
+extern int test_views_all(void);
 
 int main(void) {
     int failures = 0;
@@ -19,6 +20,7 @@ int main(void) {
     failures += test_protocol_all();
     failures += test_smart_all();
     failures += test_ui_model_all();
+    failures += test_views_all();
 
     if (failures > 0) {
         fprintf(stderr, "FAILED: %d test(s)\n", failures);

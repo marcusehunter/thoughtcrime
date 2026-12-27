@@ -195,4 +195,11 @@ tc_status tc_event_log_rebuild(tc_smart_ctx *ctx, const char *path,
 /* Formats last pick's WHY factors into tab-separated lines ending with ".". */
 void tc_smart_format_why(const tc_smart_ctx *ctx, char *out, size_t out_cap);
 
+/*
+ * Formats TOP summary for time block (0..11) as UTF-8 tab-separated lines
+ * ending with ".". Matches the Time tab view directly.
+ */
+void tc_smart_format_top(const tc_smart_ctx *ctx, int block,
+                         char *out, size_t out_cap);
+
 #endif /* TC_SMART_H */

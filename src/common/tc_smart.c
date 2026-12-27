@@ -711,3 +711,58 @@ void tc_smart_format_why(const tc_smart_ctx *ctx, char *out, size_t out_cap) {
              w->theta, w->time_fit, w->mood_fit, w->sound_match,
              w->freshness, w->artist_penalty, w->catalogue_norm, w->weight);
 }
+
+static uint32_t best_index_for_block(const tc_sn *arr, uint32_t count, int block) {
+    uint32_t i, best = 0;
+    double best_score = -1.0;
+    for (i = 0; i < count; i++) {
+        const tc_sn *cell = &arr[(size_t)i * TC_TIME_BLOCKS + (size_t)block];
+        double score = (cell->n > 0.0) ? (cell->s / (cell->n + 2.0)) : 0.0;
+        if (score > best_score) {
+            best_score = score;
+            best = i;
+        }
+    }
+    return best;
+}
+
+void tc_smart_format_top(const tc_smart_ctx *ctx, int block,
+                         char *out, size_t out_cap) {
+    const tc_block_conf *bc;
+    size_t pos;
+    uint32_t best_g = 0, best_ar = 0, best_al = 0;
+    uint32_t best_tr = 0;
+    double best_tr_score = -1.0;
+    uint32_t i;
+
+    if (out == NULL || out_cap == 0) return;
+    if (ctx == NULL || block < 0 || block >= TC_TIME_BLOCKS) {
+        snprintf(out, out_cap, "ERR\tBAD_ARG\tblock must be 0..11\n");
+        return;
+    }
+    bc = &ctx->block_conf[block];
+    pos = (size_t)snprintf(out, out_cap,
+                           "OK\nblock\t%d\nsmart_n\t%u\ncontrol_n\t%u\nstatus\t%s\n",
+                           block, (unsigned int)bc->smart_n,
+                           (unsigned int)bc->control_n,
+                           bc->confident ? "confident" : "learning");
+    if (ctx->cell_count == 0u) {
+        snprintf(out + pos, out_cap - pos, "empty\tNo listening history yet\n.\n");
+        return;
+    }
+    best_g = best_index_for_block(ctx->genre_time, ctx->genre_count, block);
+    best_ar = best_index_for_block(ctx->artist_time, ctx->artist_count, block);
+    best_al = best_index_for_block(ctx->album_time, ctx->album_count, block);
+    for (i = 0; i < ctx->cell_count; i++) {
+        const tc_sn *cell = &ctx->cells[i].time_cells[block];
+        double score = (cell->n > 0.0) ? (cell->s / (cell->n + 2.0)) : 0.0;
+        if (score > best_tr_score) {
+            best_tr_score = score;
+            best_tr = ctx->cells[i].track_idx;
+        }
+    }
+    snprintf(out + pos, out_cap - pos,
+             "genre\t%u\nartist\t%u\nalbum\t%u\ntrack\t%u\n.\n",
+             (unsigned int)best_g, (unsigned int)best_ar,
+             (unsigned int)best_al, (unsigned int)best_tr);
+}
