@@ -1,9 +1,11 @@
 <!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
 # Building Thoughtcrime
 
-All release and verification builds run inside **rootless Podman** so the host
-system needs only Bash and Podman. Dependencies are fetched first, then
-compilation runs with `--network none`.
+All release and verification builds run inside **rootless Podman**. The host
+needs Bash and a working Podman installation. Dependencies are fetched first,
+then compilation runs with `--network none`. Android also requires a
+user-installed and licensed SDK and NDK. QEMU is needed to boot the system
+image, and foreign-architecture containers may require binfmt emulation.
 
 ## Quick start
 
@@ -20,30 +22,44 @@ TC_ANDROID_SDK=/path/to/sdk ./build android --arch arm64
 ./build fuzz            # 60-second parser fuzz run
 ./build measure         # 10,000-track search benchmark
 ./build os --arch x86_64
-./build all              # build all supported/ported targets
+./build all              # tests and the default desktop package targets
 ```
 
-Outputs are written to `dist/<target>/<arch>/` along with `SHA256SUMS` and
-`build.log`.
+Release outputs are written to `dist/<target>/<arch>/` along with
+`SHA256SUMS` and `build.log`. Rebuilding a release target replaces its output
+directory. Test, fuzz and measurement targets have separate output behavior.
+
+Run `./build doctor` first if Podman is new to this machine. It reports
+rootless operation, emulation and cached images. A local Podman CLI does not
+normally need a socket. If your environment connects to a remote Podman
+service, the socket and its permissions must be available to that environment.
+Keep the socket private to your user.
+
+Use `./build test` for the sanitizer test suite. To verify release files, run
+`sha256sum -c SHA256SUMS` from the output directory. See
+[Configuration and usage](CONFIGURATION.md) for running the installed programs.
 
 ## Targets
 
-| Target | Output | Container | Supported architectures | Status |
-| --- | --- | --- | --- | --- |
-| `debian` | `.deb` (split) | Debian 12 | `x86`, `x86_64`, `arm`, `arm64` | Stage 0: `x86_64`, `arm64` |
-| `ubuntu` | `.deb` (split) | Ubuntu 24.04 | `x86_64`, `arm`, `arm64` | Deferred / unported |
-| `fedora` | `.rpm` (split) | Fedora | `x86_64`, `arm64` | Deferred / unported |
-| `rhel` | `.rpm` (split) | AlmaLinux | `x86_64`, `arm64` | Deferred / unported |
-| `opensuse` | `.rpm` (split) | openSUSE | `x86`*, `x86_64`, `arm`*, `arm64` | Deferred / unported |
-| `arch` | `PKGBUILD`, `.SRCINFO`, `.pkg.tar.zst` | Arch Linux | `x86`*, `x86_64`, `arm`*, `arm64` | Stage 0: `x86_64` |
-| `portable` | AppImage, raw binaries | Debian 11 snapshot | `x86`, `x86_64`, `arm`, `arm64` | Stage 0: `x86_64` (raw + glibc ≤ 2.30 check) |
-| `portmaster` | Port `.zip` | Debian 11 snapshot | `x86_64`*, `arm`, `arm64` | Stage 8 |
-| `windows` | `.zip` with `.exe` | Nix (MinGW GCC) | `x86`, `x86_64`, `arm64` | Stage 8, x86_64 built |
-| `android` | unsigned `.apk` | Nix + user SDK/NDK | `x86`, `x86_64`, `arm`, `arm64` | Stage 9, arm64 assembled |
-| `cardputer` | Firmware `.bin` | Nix (`nixpkgs-esp-dev`) | `esp32s3` | Stage 11 (optional) |
-| `os` | Kernel and root filesystem | Buildroot | `x86_64` | Stage 10, QEMU |
+| Target | Output | Available architectures | Verification |
+| --- | --- | --- | --- |
+| `debian` | Split `.deb` packages | `x86`, `x86_64`, `arm`, `arm64` | x86_64 and arm64 built |
+| `arch` | `PKGBUILD`, `.SRCINFO`, packages | `x86_64` | Built |
+| `portable` | Raw binaries | `x86_64` | Built and glibc checked |
+| `portmaster` | Port ZIP | `x86_64`, `arm`, `arm64` | x86_64 built; hardware checks pending |
+| `windows` | ZIP with executables | `x86`, `x86_64`, `arm64` | x86_64 built; Windows checks pending |
+| `android` | Unsigned APK | `x86`, `x86_64`, `arm`, `arm64` | arm64 assembled; device checks pending |
+| `os` | Kernel and root filesystem | `x86_64` | QEMU boot smoke-tested |
 
-\* Best effort / optional.
+Ubuntu, Fedora, RHEL and openSUSE are listed in the build menu but their
+packaging targets are not yet ported. AppImage output and the optional
+Cardputer target are not implemented. The architecture list describes build
+options, and the verification column records builds already performed.
+
+`./build all` runs unit tests and builds Debian x86_64 and arm64, Arch
+x86_64, portable x86_64, Windows x86_64 and PortMaster x86_64. Build Android,
+the system image, fuzzing and measurements separately. Use `--arch all` on
+an individual target only when you want every architecture it dispatches.
 
 ## Packages
 
@@ -108,7 +124,7 @@ Hardware playback and screen-off checks remain open.
 
 ## Android
 
-Install and license the Android SDK yourself before building. The build
+Install and license the Android SDK yourself before building. Use the SDK Manager to install the required components and review their licenses. The build
 expects platform 35, build-tools 35.0.0 and NDK 27.2.12479018. The SDK is
 mounted read-only in the build container. No license is accepted by the build.
 
@@ -117,7 +133,7 @@ TC_ANDROID_SDK=/path/to/Android/Sdk ./build android --arch arm64
 ```
 
 The output is an unsigned APK in `dist/android/<arch>/`. Signing and device
-installation remain manual. Builds target Android 13 or newer.
+installation remain manual. The app requires Android 13 or newer.
 
 The file picker grants access to selected audio only. Import copies selected
 files into app-private storage and indexes those copies. The original files are
@@ -133,6 +149,27 @@ verification status and checklist.
 Android lifecycle reference
 [foreground service types](https://developer.android.com/develop/background-work/services/fgs/service-types#media-playback)
 and [background playback](https://developer.android.com/media/media3/session/background-playback).
+
+### Sign and install an APK
+
+Use your own signing key and keep the keystore outside the repository. If you
+already have a key for this app, use the same key for updates. The SDK's
+`apksigner` can sign the assembled APK.
+
+```sh
+SDK=/path/to/Android/Sdk
+"$SDK/build-tools/35.0.0/apksigner" sign \
+  --ks "$HOME/private/thoughtcrime.jks" \
+  --out "$HOME/thoughtcrime-signed.apk" \
+  dist/android/arm64/thoughtcrime-unsigned.apk
+"$SDK/build-tools/35.0.0/apksigner" verify "$HOME/thoughtcrime-signed.apk"
+```
+
+If you need a new key, create one with `keytool -genkeypair` and store it
+securely. Do not commit keys or passwords. With a device connected and
+authorized for USB debugging, you can install the signed APK using
+`"$SDK/platform-tools/adb" install "$HOME/thoughtcrime-signed.apk"`.
+Select the APK architecture that matches the device.
 
 ## System image
 

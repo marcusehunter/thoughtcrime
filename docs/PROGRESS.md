@@ -74,3 +74,7 @@
   playback to the desktop daemon, added persistent ratings and expiring
   blocks, and completed the Stage 10 QEMU framebuffer smoke test. Device
   playback and the remaining performance targets still need testing.
+
+- **2026-12-28:** Paused feature work and documented build, installation,
+  configuration and everyday use. Updated the API transport description to
+  reflect the Android JNI implementation. No new platform verification was run.

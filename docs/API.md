@@ -4,8 +4,9 @@
 Protocol version: `1`  
 Encoding: UTF-8 lines terminated by `\n` (optional `\r` stripped).  
 Fields: separated by a single tab (`\t`).  
-Transport: owner-only Unix domain socket (Linux/PortMaster/Android), named pipe
-(Windows), or in-memory queue (Cardputer).  
+Transport: owner-only Unix domain socket (Linux/PortMaster) or named pipe
+(Windows). Android currently uses an in-process JNI bridge. Cardputer is
+planned and has no implemented transport.
 Maximum line length: `4096` bytes. Malformed or oversized lines return `ERR`.
 
 ## Framing
@@ -92,6 +93,6 @@ Calm = -0.6, 0.4
 Sad = -0.5, -0.6
 Fierce = 0.8, -0.4
 
-[overrides]
-# scope:name = energy, brightness
 ```
+
+Named mood points are parsed into configuration. Per-track overrides are not currently supported. See [Configuration and usage](CONFIGURATION.md) for paths and setting ranges.
