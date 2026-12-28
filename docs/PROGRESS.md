@@ -78,3 +78,25 @@
 - **2026-12-28:** Paused feature work and documented build, installation,
   configuration and everyday use. Updated the API transport description to
   reflect the Android JNI implementation. No new platform verification was run.
+
+## Documentation handoff
+
+- Reworked `README.md` with the program names, Linux quick start and links to
+  the build, configuration, testing, API and design documents.
+- Updated `docs/BUILD.md` with available targets, verified architectures,
+  limitations, Podman prerequisites, output locations and Android signing
+  instructions. `./build all` covers the default desktop targets and tests.
+  Android, OS, fuzzing and measurements run separately.
+- Added `docs/CONFIGURATION.md` with scan and playback instructions, controls,
+  platform paths, configuration defaults and ranges, `prefd` examples and a
+  Linux reload example. Named mood points are parsed, while per-track overrides
+  and a named-point editor remain unimplemented.
+- Corrected `docs/API.md` to describe Android's in-process JNI bridge and the
+  absence of a Cardputer transport.
+- Checked local Markdown links and ran `git diff --check` successfully. This
+  documentation pass did not run builds or device tests. Previous verification
+  results and outstanding hardware checks above still apply.
+- Feature development is paused at the user's request. Future agents should
+  consult `docs/SPEC.md`, this log and `docs/TESTING.md` before continuing.
+  Keep changes in the local working tree, update this log after meaningful
+  changes, and leave commits and pushes to the user.
