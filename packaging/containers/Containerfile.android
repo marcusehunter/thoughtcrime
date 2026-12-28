@@ -1,12 +1,5 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-FROM docker.io/nixos/nix:2.24.11 AS nix
-FROM docker.io/library/debian:bookworm-slim
-COPY --from=nix /nix /nix
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    ca-certificates libstdc++6 zlib1g unzip \
-    && rm -rf /var/lib/apt/lists/*
-ENV PATH="/nix/var/nix/profiles/default/bin:/root/.nix-profile/bin:${PATH}" \
-    NIX_SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt \
-    NIX_REMOTE=local \
-    NIX_CONFIG="experimental-features = nix-command flakes"
+FROM docker.io/library/debian:trixie-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libstdc++6 zlib1g unzip && rm -rf /var/lib/apt/lists/*
+ENV NIX_CONFIG="experimental-features = nix-command flakes"
 WORKDIR /work

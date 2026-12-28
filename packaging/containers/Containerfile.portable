@@ -1,10 +1,3 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-FROM docker.io/library/debian:bullseye-slim
-# Bullseye-security is archived/removed on deb.debian.org; align with bullseye main snapshot.
-RUN sed -i '/bullseye-security/d; /bullseye-updates/d' /etc/apt/sources.list \
-    && apt-get update && apt-get install -y --no-install-recommends --allow-downgrades \
-        libc6=2.31-13+deb11u11 perl-base=5.32.1-4+deb11u3 \
-        build-essential cmake binutils libx11-dev libxext-dev libxrandr-dev \
-        libxcursor-dev libxfixes-dev libxi-dev libxss-dev libasound2-dev \
-    && rm -rf /var/lib/apt/lists/*
+FROM localhost/thoughtcrime-debian:13
 WORKDIR /work

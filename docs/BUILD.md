@@ -1,9 +1,10 @@
 <!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
 # Building Thoughtcrime
 
-All release and verification builds run inside **rootless Podman**. The host
-needs Bash and a working Podman installation. Dependencies are fetched first,
-then compilation runs with `--network none`. Android also requires a
+The default release and verification builds use **rootless Podman** with a
+Debian 13 base. Dependencies are fetched first, then compilation runs with
+`--network none`. `./build raw` compiles on the host and `./build nix` uses the
+Nix flake environment. Android also requires a
 user-installed and licensed SDK and NDK. QEMU is needed to boot the system
 image, and foreign-architecture containers may require binfmt emulation.
 
@@ -11,6 +12,9 @@ image, and foreign-architecture containers may require binfmt emulation.
 
 ```sh
 ./build                  # interactive menu
+./build deps             # install host build tools on Debian 13
+./build raw              # build executables directly on the host
+./build nix              # enter pinned Nix shell and build executables
 ./build --list           # list targets, formats, and architectures
 ./build doctor           # check Podman, caches, and host capabilities
 ./build debian --arch x86_64
@@ -203,3 +207,27 @@ campaigns. A clean short run does not establish exhaustive coverage.
 library in a Release container. It reports median and p95 latency. Results
 depend on the host CPU. Device memory, idle CPU and FLAC CPU on Cortex-A35
 require measurements on the corresponding hardware.
+
+## Known working tool versions
+
+The container build environment is Debian 13 (Trixie), from the
+`debian:trixie-slim` image. Package versions are resolved from the Debian 13
+repositories when the image is built, so they can advance over time. Core
+packages include GCC/G++, CMake, dpkg-dev and binutils. The UI build also uses
+SDL2 and the X11, Wayland and audio development packages declared in
+`packaging/containers/Containerfile.debian`.
+
+The Nix flake is pinned to nixpkgs 25.05. Use Nix with flake support. The
+container cross-build environments currently pin Nix 2.24.11. Android builds
+require SDK platform 35, build-tools 35.0.0 and NDK 27.2.12479018. The Android
+app minimum is API 33. The OS image uses Buildroot 2025.02.1. These are the
+versions represented by the current build scripts. No blanket claim is made
+that every target architecture has been built or tested.
+
+On a Debian 13 host, `./build deps` installs the native build prerequisites
+with apt. Review the package list in the script before running it. Then use
+`./build raw`; the four executables are copied to `dist/raw/host/bin/`. This
+mode does not create a distributable package and links against host libraries.
+The Nix mode needs Nix installed with flakes enabled and writes to the same
+output directory. Podman remains required for package, test, cross-platform
+and system-image targets.

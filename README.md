@@ -18,7 +18,9 @@ player and imports selected files into private app storage.
 ## Get started
 
 Build on Linux with Bash and rootless Podman. The first build downloads its
-dependencies. Compilation runs in a container with networking disabled.
+dependencies. Compilation runs in a Debian 13 container with networking
+disabled. For host-native compilation use `./build deps` then `./build raw`.
+`./build nix` uses the pinned Nix development environment.
 
 ```sh
 ./build --list

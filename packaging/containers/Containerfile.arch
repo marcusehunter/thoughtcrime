@@ -1,7 +1,5 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 FROM docker.io/library/archlinux:base-devel
-RUN pacman -Syu --noconfirm --needed cmake binutils alsa-lib \
-    libx11 libxext libxrandr libxcursor libxfixes libxi libxss \
-    && rm -rf /var/cache/pacman/pkg/*
+RUN pacman -Syu --noconfirm --needed cmake binutils alsa-lib libx11 libxext libxrandr libxcursor libxfixes libxi libxss && rm -rf /var/cache/pacman/pkg/*
 RUN useradd -m -s /bin/bash builder
 WORKDIR /work

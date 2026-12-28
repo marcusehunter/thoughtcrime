@@ -11,9 +11,8 @@ export SOURCE_DATE_EPOCH
 # Rootless containers have no nixbld group or nested Nix sandbox.
 NIX_CONFIG=$'experimental-features = nix-command flakes\nbuild-users-group =\nsandbox = false'
 
-IMG_DEBIAN="localhost/thoughtcrime-debian:12"
-IMG_PORTABLE="localhost/thoughtcrime-portable:11-ui"
-IMG_ARCH="localhost/thoughtcrime-arch:2"
+IMG_DEBIAN="localhost/thoughtcrime-debian:13"
+IMG_ARCH="localhost/thoughtcrime-arch:13"
 IMG_WINDOWS="localhost/thoughtcrime-windows:1"
 IMG_ANDROID="localhost/thoughtcrime-android:1"
 IMG_FUZZ="localhost/thoughtcrime-fuzz:1"
@@ -30,21 +29,21 @@ require_podman() {
 
 print_list() {
     cat <<'EOF'
-Target      Output                                  Built in             Archs
-debian      .deb (thoughtcrime + settings)          Debian 12            x86, x86_64, arm, arm64 [stage0: x86_64, arm64]
+Target      Output                                  Build environment    Archs
+debian      .deb (thoughtcrime + settings)          Debian 13            x86, x86_64, arm, arm64 [stage0: x86_64, arm64]
 ubuntu      .deb (thoughtcrime + settings)          Ubuntu               x86_64, arm, arm64 [unported]
 fedora      .rpm (thoughtcrime + settings)          Fedora               x86_64, arm64 [unported]
 rhel        .rpm (thoughtcrime + settings)          AlmaLinux            x86_64, arm64 [unported]
 opensuse    .rpm (thoughtcrime + settings)          openSUSE             x86*, x86_64, arm*, arm64 [unported]
 arch        PKGBUILD, .SRCINFO, .pkg.tar.zst        Arch Linux           x86*, x86_64, arm*, arm64 [stage0: x86_64]
-portable    AppImage, raw binaries (glibc <= 2.30)  Debian 11 snapshot   x86, x86_64, arm, arm64 [stage0: x86_64 raw]
-portmaster  Port .zip                               Debian 11            x86_64*, arm, arm64 [x86_64 built]
+portable    Raw binaries (glibc <= 2.30)            Debian 13            x86_64 [built]
+portmaster  Port .zip                               Debian 13            x86_64*, arm, arm64 [x86_64 built]
 windows     .zip with .exe                          Nix (MinGW)          x86, x86_64, arm64 [x86_64 built]
 android     unsigned .apk                           Nix + user SDK/NDK   x86, x86_64, arm, arm64 [arm64 built]
 cardputer   Firmware .bin                           Nix (esp-dev)        esp32s3 [unported: stage 11 optional]
-test        ASan/UBSan unit tests                   Debian 12            host
+test        ASan/UBSan unit tests                   Debian 13            host
 fuzz        Parser fuzzing                          Clang / libFuzzer   host
-measure     10,000-track search benchmark          Debian 12          host
+measure     10,000-track search benchmark          Debian 13          host
 os          QEMU system image                       Buildroot           x86_64 [boot smoke-tested]
 (* best effort / optional)
 EOF
@@ -61,7 +60,7 @@ doctor() {
     else
         printf 'binfmt qemu-aarch64: no (arm64 cross-compiles; runtime test needs qemu)\n'
     fi
-    for img in "$IMG_DEBIAN" "$IMG_PORTABLE" "$IMG_ARCH" "$IMG_WINDOWS" "$IMG_ANDROID" "$IMG_FUZZ" "$IMG_OS"; do
+    for img in "$IMG_DEBIAN" "$IMG_ARCH" "$IMG_WINDOWS" "$IMG_ANDROID" "$IMG_FUZZ" "$IMG_OS"; do
         if podman image exists "$img"; then
             printf 'image %s: cached\n' "$img"
         else
@@ -94,6 +93,38 @@ write_checksums() {
             sha256sum "${files[@]}" > SHA256SUMS
         fi
     )
+}
+
+
+install_host_deps() {
+    [ -r /etc/os-release ] || die "dependency installation supports Debian 13 hosts"
+    . /etc/os-release
+    [ "${ID:-}" = debian ] && [ "${VERSION_ID:-}" = 13 ] || die "use Debian 13 for ./build deps"
+    command -v apt-get >/dev/null 2>&1 || die "apt-get is required"
+    if [ "$(id -u)" -eq 0 ]; then
+        apt-get update
+        apt-get install -y --no-install-recommends build-essential cmake ninja-build git pkg-config libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev libasound2-dev libpulse-dev libwayland-dev libxkbcommon-dev
+    else
+        command -v sudo >/dev/null 2>&1 || die "run as root or install sudo"
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends build-essential cmake ninja-build git pkg-config libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev libasound2-dev libpulse-dev libwayland-dev libxkbcommon-dev
+    fi
+}
+
+raw_build() {
+    command -v cmake >/dev/null 2>&1 || die "run ./build deps first"
+    command -v ninja >/dev/null 2>&1 || die "Ninja is required. Run ./build deps first"
+    local out_dir="$DIST_DIR/raw/host"
+    cmake -S "$ROOT_DIR" -B "$out_dir/build" -G Ninja -DCMAKE_BUILD_TYPE=Release
+    cmake --build "$out_dir/build" --parallel
+    mkdir -p "$out_dir/bin"
+    for bin in mom moth tpd prefd; do [ ! -x "$out_dir/build/$bin" ] || cp "$out_dir/build/$bin" "$out_dir/bin/$bin"; done
+    write_checksums "$out_dir"
+}
+
+nix_build() {
+    command -v nix >/dev/null 2>&1 || die "install Nix with flakes enabled"
+    nix develop "$ROOT_DIR/nix#build" --command bash -c 'exec "$1" raw' _ "$ROOT_DIR/build"
 }
 
 run_tests() {
@@ -277,7 +308,7 @@ EOF
 build_portable() {
     local arch="$1"
     [ "$arch" = "x86_64" ] || die "portable/$arch not yet ported in Stage 0 (only x86_64)"
-    ensure_image "$IMG_PORTABLE" "Containerfile.portable"
+    ensure_image "$IMG_DEBIAN" "Containerfile.debian"
 
     local out_dir="${DIST_DIR}/portable/${arch}"
     rm -rf "$out_dir"
@@ -289,7 +320,7 @@ build_portable() {
         -e SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" \
         -v "$ROOT_DIR:/work:ro" \
         -v "$out_dir:/out:rw" \
-        "$IMG_PORTABLE" bash -euo pipefail -c '
+        "$IMG_DEBIAN" bash -euo pipefail -c '
             export TZ=UTC LC_ALL=C
             cmake -S /work -B /tmp/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
             cmake --build /tmp/build -j"$(nproc)"
@@ -558,6 +589,18 @@ main() {
     case "$1" in
         --list) print_list; exit 0 ;;
         doctor) doctor; exit 0 ;;
+        deps)
+            install_host_deps
+            exit 0
+            ;;
+        raw)
+            raw_build
+            exit 0
+            ;;
+        nix)
+            nix_build
+            exit 0
+            ;;
         all)
             dispatch_target test host
             dispatch_target debian x86_64
@@ -569,7 +612,7 @@ main() {
             exit 0
             ;;
         -h|--help)
-            echo "Usage: ./build [target [--arch x86|x86_64|arm|arm64|all] | all | test | --list | doctor]"
+            echo "Usage: ./build [target [--arch x86|x86_64|arm|arm64|all] | raw | nix | deps | all | test | --list | doctor]"
             exit 0
             ;;
     esac
