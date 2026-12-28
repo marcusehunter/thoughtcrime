@@ -32,7 +32,7 @@ int test_protocol_all(void) {
 
     /* Drive every command in docs/API.md. */
     tc_proto_handle(&s, "HELLO\t1", stub_reload, NULL, &res);
-    CHECK(strncmp(res.reply, "OK\t1\tmoart\t", 11) == 0, "HELLO 1");
+    CHECK(strncmp(res.reply, "OK\t1\tmoth\t", strlen("OK\t1\tmoth\t")) == 0, "HELLO 1");
     tc_proto_handle(&s, "HELLO\t99", stub_reload, NULL, &res);
     CHECK(strncmp(res.reply, "ERR\tBAD_VERSION", 15) == 0, "HELLO bad ver");
 
@@ -79,6 +79,12 @@ int test_protocol_all(void) {
     CHECK(s.lift_mode == 1, "LIFT lift");
     tc_proto_handle(&s, "FOCUS\t3.5", stub_reload, NULL, &res);
     CHECK(s.focus > 3.4f && s.focus < 3.6f, "FOCUS");
+    tc_proto_handle(&s, "FOCUS\tnan", stub_reload, NULL, &res);
+    CHECK(strncmp(res.reply, "ERR", 3) == 0 && s.focus > 3.4f, "reject NaN");
+    tc_proto_handle(&s, "PLAY\t4294967296", stub_reload, NULL, &res);
+    CHECK(strncmp(res.reply, "ERR", 3) == 0, "reject index overflow");
+    tc_proto_handle(&s, "SEEK\t18446744073709551616", stub_reload, NULL, &res);
+    CHECK(strncmp(res.reply, "ERR", 3) == 0, "reject integer overflow");
     tc_proto_handle(&s, "PRIVATE\ton", stub_reload, NULL, &res);
     CHECK(s.private_mode == 1, "PRIVATE on");
     tc_proto_handle(&s, "TOP", stub_reload, NULL, &res);
@@ -99,6 +105,10 @@ int test_protocol_all(void) {
     CHECK(strncmp(res.reply, "ERR\tBAD_CMD", 11) == 0, "unknown cmd error");
 
     /* State atomic persistence round-trip. */
+    tc_proto_handle(&s, "BLOCK\tartist\t42\ttoday", stub_reload, NULL, &res);
+    tc_proto_handle(&s, "BLOCK\tgenre\t77\tnever", stub_reload, NULL, &res);
+    CHECK(s.block_count == 2 && s.blocks[0].expires_at > 0 &&
+          s.blocks[1].expires_at == 0, "temporary and permanent blocks");
     CHECK(tc_dir_ensure("./_tc_proto_tmp") == TC_OK, "mkdir proto tmp");
     CHECK(tc_state_save_atomic(&s, "./_tc_proto_tmp/state") == TC_OK, "state save");
     tc_state_defaults(&s2);
@@ -106,11 +116,17 @@ int test_protocol_all(void) {
     CHECK(s2.volume == 42 && s2.shuffle == TC_SHUFFLE_ALBUM &&
           s2.repeat == TC_REPEAT_ALL && s2.private_mode == 1 &&
           s2.lift_mode == 1, "state restored accurately");
+    CHECK(s2.rating_count == 1 && s2.ratings[0].track_id == 100 &&
+          s2.ratings[0].stars == 5 && s2.block_count == 2,
+          "ratings and blocks restored");
+    CHECK(tc_state_prune_blocks(&s2, s.blocks[0].expires_at) == 1 &&
+          s2.block_count == 1 && s2.blocks[0].id == 77,
+          "temporary blocks expire and permanent blocks remain");
 
     /* Config absent -> OK with defaults; bad lines reported. */
     tc_config_defaults(&cfg);
-    CHECK(tc_config_load_moart(&cfg, "./_tc_proto_tmp/absent.conf", NULL, NULL, &warns) == TC_OK &&
-          warns == 0u, "absent moart.conf OK");
+    CHECK(tc_config_load_moth(&cfg, "./_tc_proto_tmp/absent.conf", NULL, NULL, &warns) == TC_OK &&
+          warns == 0u, "absent moth.conf OK");
     {
         FILE *fp = fopen("./_tc_proto_tmp/bad.conf", "w");
         CHECK(fp != NULL, "write bad.conf");
@@ -118,7 +134,7 @@ int test_protocol_all(void) {
             fputs("[audio]\nbad line\noutput_rate = 99\n", fp);
             fclose(fp);
         }
-        CHECK(tc_config_load_moart(&cfg, "./_tc_proto_tmp/bad.conf", NULL, NULL, &warns) == TC_OK &&
+        CHECK(tc_config_load_moth(&cfg, "./_tc_proto_tmp/bad.conf", NULL, NULL, &warns) == TC_OK &&
               warns == 2u, "bad.conf reports 2 warnings");
     }
 

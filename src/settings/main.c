@@ -38,7 +38,11 @@ int main(int argc, char **argv) {
         char err[128] = "";
         tc_status st;
         tc_ini_init(&doc);
-        (void)tc_ini_load(&doc, argv[2]);
+        if (tc_ini_load(&doc, argv[2]) != TC_OK) {
+            tc_ini_free(&doc);
+            fprintf(stderr, "%s: cannot read configuration\n", TC_SETTINGS_NAME);
+            return 1;
+        }
         st = tc_ini_set(&doc, argv[2], argv[3], argv[4], argv[5], err, sizeof(err));
         if (st != TC_OK) {
             tc_ini_free(&doc);

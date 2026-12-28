@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
-# Thoughtcrime Daemon API (`moart`)
+# Thoughtcrime Daemon API (`moth`)
 
 Protocol version: `1`  
 Encoding: UTF-8 lines terminated by `\n` (optional `\r` stripped).  
@@ -24,7 +24,7 @@ Error codes: `BAD_CMD`, `BAD_ARG`, `BAD_VERSION`, `NOT_FOUND`, `TOO_LONG`,
 
 | Command | Arguments | Response |
 | --- | --- | --- |
-| `HELLO` | `<version>` | `OK\t1\tmoart\t<app_version>` (or `ERR BAD_VERSION`) |
+| `HELLO` | `<version>` | `OK\t1\tmoth\t<app_version>` (or `ERR BAD_VERSION`) |
 | `STATUS` | *(none)* | `OK\t<state>\t<track_idx>\t<pos_ms>\t<vol>\t<shuffle>\t<repeat>\t<lift>\t<focus>\t<private>` |
 | `SUBSCRIBE` | `[events...]` | `OK` (enables `EV` pushes for this client) |
 | `PLAY` | `[track_idx]` | `OK` (starts or resumes playback) |
@@ -47,7 +47,7 @@ Error codes: `BAD_CMD`, `BAD_ARG`, `BAD_VERSION`, `NOT_FOUND`, `TOO_LONG`,
 | `PRIVATE` | `on\|off` | `OK\t<0\|1>` |
 | `TOP` | `[block]` | `OK`, zero or more `item` lines, `.` |
 | `WHY` | *(none)* | `OK`, factor lines, `.` |
-| `RELOAD` | *(none)* | `OK\t<warnings_count>` (reloads `moart.conf`, `moods.conf`, library) |
+| `RELOAD` | *(none)* | `OK\t<warnings_count>` (reloads `moth.conf`, `moods.conf`, library) |
 | `QUIT` | *(none)* | `OK` (closes daemon cleanly after saving `state`) |
 
 ## Events
@@ -68,7 +68,7 @@ Both files are optional UTF-8 INI files inside the config directory. Missing
 files use built-in defaults. Bad lines are logged/reported and skipped without
 preventing startup.
 
-### `moart.conf`
+### `moth.conf`
 
 ```ini
 [audio]

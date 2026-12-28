@@ -1,9 +1,35 @@
 /* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+#include "platform/tc_platform.h"
 #include "daemon/tc_state.h"
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <errno.h>
+
+static int parse_decimal(const char *text, uint64_t *out) {
+    char *end;
+    unsigned long long value;
+    if (!text || *text < '0' || *text > '9') return 0;
+    errno = 0;
+    value = strtoull(text, &end, 10);
+    if (errno == ERANGE || *end != '\0') return 0;
+    *out = (uint64_t)value;
+    return 1;
+}
+
+int tc_state_prune_blocks(tc_player_state *s, int64_t now) {
+    uint32_t i = 0;
+    int changed = 0;
+    if (!s || now <= 0) return 0;
+    while (i < s->block_count) {
+        if (s->blocks[i].expires_at && s->blocks[i].expires_at <= now) {
+            s->blocks[i] = s->blocks[--s->block_count];
+            changed = 1;
+        } else i++;
+    }
+    return changed;
+}
 
 void tc_state_defaults(tc_player_state *s) {
     if (s == NULL) return;
@@ -45,7 +71,7 @@ tc_status tc_state_load(tc_player_state *s, const char *path) {
     FILE *fp;
     char line[256];
     if (s == NULL || path == NULL) return TC_ERR_INVALID;
-    fp = fopen(path, "r");
+    fp = tc_file_open(path, "r");
     if (fp == NULL) return TC_OK; /* missing state uses defaults */
 
     while (fgets(line, sizeof(line), fp) != NULL) {
@@ -61,8 +87,8 @@ tc_status tc_state_load(tc_player_state *s, const char *path) {
             v[--vlen] = '\0';
         }
         if (strcmp(k, "volume") == 0) {
-            int vol = atoi(v);
-            if (vol >= 0 && vol <= 100) s->volume = vol;
+            uint64_t vol;
+            if (parse_decimal(v, &vol) && vol <= 100) s->volume = (int)vol;
         } else if (strcmp(k, "shuffle") == 0) {
             if (strcmp(v, "off") == 0) s->shuffle = TC_SHUFFLE_OFF;
             else if (strcmp(v, "album") == 0) s->shuffle = TC_SHUFFLE_ALBUM;
@@ -80,25 +106,60 @@ tc_status tc_state_load(tc_player_state *s, const char *path) {
         } else if (strcmp(k, "private") == 0) {
             s->private_mode = (strcmp(v, "1") == 0) ? 1 : 0;
         } else if (strcmp(k, "current_idx") == 0) {
-            s->current_idx = (uint32_t)strtoul(v, NULL, 10);
+            uint64_t index;
+            if (parse_decimal(v, &index) && index <= UINT32_MAX)
+                s->current_idx = (uint32_t)index;
         } else if (strcmp(k, "pos_ms") == 0) {
-            s->pos_ms = (uint64_t)strtoull(v, NULL, 10);
+            uint64_t pos;
+            if (parse_decimal(v, &pos)) s->pos_ms = pos;
+        } else if (strcmp(k, "rating") == 0 && s->rating_count < TC_RATINGS_MAX) {
+            char *comma = strchr(v, ',');
+            uint64_t id, stars;
+            if (!comma) continue;
+            *comma++ = '\0';
+            if (parse_decimal(v, &id) && parse_decimal(comma, &stars) &&
+                stars >= 1 && stars <= 5) {
+                s->ratings[s->rating_count].track_id = id;
+                s->ratings[s->rating_count++].stars = (uint8_t)stars;
+            }
+        } else if (strcmp(k, "block") == 0 && s->block_count < TC_BLOCKS_MAX) {
+            char *first = strchr(v, ','), *second;
+            uint64_t scope, id, expiry;
+            if (!first) continue;
+            *first++ = '\0';
+            second = strchr(first, ',');
+            if (!second) continue;
+            *second++ = '\0';
+            if (parse_decimal(v, &scope) && scope <= 2 &&
+                parse_decimal(first, &id) && parse_decimal(second, &expiry) &&
+                expiry <= INT64_MAX) {
+                tc_block_entry *b = &s->blocks[s->block_count++];
+                b->scope = (uint8_t)scope;
+                b->id = id;
+                b->expires_at = (int64_t)expiry;
+            }
         }
     }
     fclose(fp);
+    {
+        int64_t now = 0;
+        if (tc_wall_time_sec(&now) == TC_OK) (void)tc_state_prune_blocks(s, now);
+    }
     return TC_OK;
 }
 
 tc_status tc_state_save_atomic(const tc_player_state *s, const char *path) {
     char tmp[4096];
     FILE *fp;
+    int written, flushed, closed;
+    uint32_t i;
     if (s == NULL || path == NULL || path[0] == '\0') return TC_ERR_INVALID;
     if (snprintf(tmp, sizeof(tmp), "%s.tmp", path) >= (int)sizeof(tmp)) {
         return TC_ERR_OVERFLOW;
     }
-    fp = fopen(tmp, "w");
+    fp = tc_file_open(tmp, "w");
     if (fp == NULL) return TC_ERR_IO;
-    if (fprintf(fp,
+    written = fprintf(fp,
                 "volume=%d\n"
                 "shuffle=%s\n"
                 "repeat=%s\n"
@@ -114,9 +175,20 @@ tc_status tc_state_save_atomic(const tc_player_state *s, const char *path) {
                 (double)s->focus,
                 s->private_mode ? 1 : 0,
                 (unsigned int)s->current_idx,
-                (unsigned long long)s->pos_ms) < 0 ||
-        fflush(fp) != 0 || fclose(fp) != 0) {
-        (void)remove(tmp);
+                (unsigned long long)s->pos_ms);
+    for (i = 0; written >= 0 && i < s->rating_count && i < TC_RATINGS_MAX; i++)
+        written = fprintf(fp, "rating=%llu,%u\n",
+                          (unsigned long long)s->ratings[i].track_id,
+                          (unsigned int)s->ratings[i].stars);
+    for (i = 0; written >= 0 && i < s->block_count && i < TC_BLOCKS_MAX; i++)
+        written = fprintf(fp, "block=%u,%llu,%llu\n",
+                          (unsigned int)s->blocks[i].scope,
+                          (unsigned long long)s->blocks[i].id,
+                          (unsigned long long)s->blocks[i].expires_at);
+    flushed = fflush(fp);
+    closed = fclose(fp);
+    if (written < 0 || flushed != 0 || closed != 0) {
+        (void)tc_file_remove(tmp);
         return TC_ERR_IO;
     }
     return tc_file_replace_atomic(tmp, path);

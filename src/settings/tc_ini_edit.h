@@ -3,8 +3,8 @@
 #define TC_INI_EDIT_H
 
 /*
- * Comment- and unknown-key-preserving INI editor for thoughtcrime-settings.
- * Manages moart.conf, recdep.conf, and moods.conf.
+ * Comment- and unknown-key-preserving INI editor for prefd.
+ * Manages moth.conf, mom.conf, and moods.conf.
  *
  * - Load + save without edits is byte-for-byte identical.
  * - Preserves comments, blank lines, ordering, and unknown keys.

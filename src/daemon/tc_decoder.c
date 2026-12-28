@@ -1,4 +1,6 @@
 /* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+#include "scan/tc_codec_file.h"
+#include "platform/tc_platform.h"
 #include "daemon/tc_decoder.h"
 
 #include "common/tc_library.h"
@@ -99,12 +101,18 @@ tc_status tc_decoder_open(tc_decoder *dec, const char *path) {
         vorbis_info *vi;
         ogg_int64_t total;
         if (v == NULL) return TC_ERR_NO_MEMORY;
-        if (ov_fopen(path, &v->vf) != 0) {
+        FILE *input = tc_file_open(path, "rb");
+        if (input == NULL) {
+            free(v);
+            return TC_ERR_INVALID;
+        }
+        if (ov_open(input, &v->vf, NULL, 0) != 0) {
+            fclose(input);
             free(v);
             return TC_ERR_INVALID;
         }
         vi = ov_info(&v->vf, -1);
-        if (vi == NULL || vi->rate <= 0 || vi->channels <= 0) {
+        if (vi == NULL || vi->rate <= 0 || vi->channels <= 0 || vi->channels > 8) {
             ov_clear(&v->vf);
             free(v);
             return TC_ERR_INVALID;
@@ -123,13 +131,13 @@ tc_status tc_decoder_open(tc_decoder *dec, const char *path) {
         const OpusHead *head;
         ogg_int64_t total;
         if (o == NULL) return TC_ERR_NO_MEMORY;
-        o->of = op_open_file(path, &err);
+        o->of = tc_opus_open(path, &err);
         if (o->of == NULL) {
             free(o);
             return TC_ERR_INVALID;
         }
         head = op_head(o->of, -1);
-        if (head == NULL || head->channel_count <= 0) {
+        if (head == NULL || head->channel_count <= 0 || head->channel_count > 8) {
             op_free(o->of);
             free(o);
             return TC_ERR_INVALID;
@@ -154,7 +162,7 @@ tc_status tc_decoder_open(tc_decoder *dec, const char *path) {
             data = dec->map.data;
             size = dec->map.size;
         } else if (st == TC_ERR_UNSUPPORTED) {
-            FILE *fp = fopen(path, "rb");
+            FILE *fp = tc_file_open(path, "rb");
             long fsize;
             if (fp == NULL) return TC_ERR_NOT_FOUND;
             if (fseek(fp, 0, SEEK_END) != 0 || (fsize = ftell(fp)) < 0 ||
@@ -187,6 +195,12 @@ tc_status tc_decoder_open(tc_decoder *dec, const char *path) {
                 tc_decoder_close(dec);
                 return TC_ERR_INVALID;
             }
+            if (w->wav.channels == 0 || w->wav.channels > 8 || w->wav.sampleRate == 0) {
+                drwav_uninit(&w->wav);
+                free(w);
+                tc_decoder_close(dec);
+                return TC_ERR_INVALID;
+            }
             dec->sample_rate = w->wav.sampleRate;
             dec->channels = w->wav.channels;
             dec->total_frames = w->wav.totalPCMFrameCount;
@@ -199,6 +213,12 @@ tc_status tc_decoder_open(tc_decoder *dec, const char *path) {
             if (f == NULL) { tc_decoder_close(dec); return TC_ERR_NO_MEMORY; }
             f->flac = drflac_open_memory(data, size, NULL);
             if (f->flac == NULL) {
+                free(f);
+                tc_decoder_close(dec);
+                return TC_ERR_INVALID;
+            }
+            if (f->flac->channels == 0 || f->flac->channels > 8 || f->flac->sampleRate == 0) {
+                drflac_close(f->flac);
                 free(f);
                 tc_decoder_close(dec);
                 return TC_ERR_INVALID;
@@ -330,6 +350,11 @@ size_t tc_decoder_read_f32(tc_decoder *dec, float *out, size_t max_frames) {
                 long n = ov_read_float(&v->vf, &pcm, 1024, &v->bitstream);
                 if (n < 0) continue;
                 if (n == 0) break;
+                {
+                    vorbis_info *info = ov_info(&v->vf, v->bitstream);
+                    if (info == NULL || info->channels != (int)dec->channels ||
+                        info->rate != (long)dec->sample_rate) break;
+                }
                 if ((size_t)n > v->scratch_frames) {
                     float *next = (float *)realloc(
                         v->scratch, (size_t)n * dec->channels * sizeof(float));

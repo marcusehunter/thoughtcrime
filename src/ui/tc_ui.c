@@ -1,11 +1,20 @@
 /* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+#include "platform/tc_platform.h"
+#ifdef TC_FRAMEBUFFER_OUTPUT
+#include "platform/tc_framebuffer.h"
+#endif
+#ifdef TC_ANDROID_BRIDGE
+#include "platform/tc_android_bridge.h"
+#endif
 #include "ui/tc_ui.h"
 
 #include "common/tc_version.h"
 #include "ui/tc_theme.h"
 
 #include "lvgl.h"
+#ifndef TC_FRAMEBUFFER_OUTPUT
 #include <SDL.h>
+#endif
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -174,7 +183,7 @@ tc_status tc_ui_save_bmp(const char *path, const uint32_t *fb, int w, int h) {
     img_size = row_stride * (uint32_t)h;
     file_size = 54u + img_size;
 
-    fp = fopen(path, "wb");
+    fp = tc_file_open(path, "wb");
     if (fp == NULL) return TC_ERR_IO;
 
     memset(hdr, 0, sizeof(hdr));
@@ -305,11 +314,13 @@ static void build_lvgl_widgets(lv_obj_t *scr, const tc_ui_model *m,
                              tc_library_str(lib, tr.title_str),
                              tc_library_str(lib, tr.artist_str));
                     lv_label_set_text(row, line);
+                    if (vidx == m->selected_row)
+                        lv_obj_set_style_text_color(row, lv_color_hex(TC_COL_SEL_START), 0);
                 } else {
                     lv_label_set_text(row, "");
                 }
             } else if (i == 0 && (lib == NULL || m->visible_count == 0)) {
-                lv_label_set_text(row, "No tracks in library (run recdep --scan)");
+                lv_label_set_text(row, "No tracks in library (run mom --scan)");
                 lv_obj_set_style_text_color(row, lv_color_hex(TC_COL_TEXT_MUTED), 0);
             } else {
                 lv_label_set_text(row, "");
@@ -329,6 +340,38 @@ static void build_lvgl_widgets(lv_obj_t *scr, const tc_ui_model *m,
         lv_label_set_text(tr, "[|<] [>] [>|]  Thoughtcrime  Shuffle: Smart  [Why?]");
         lv_obj_set_style_text_color(tr, lv_color_hex(TC_COL_TEXT), 0);
     }
+}
+
+/* Forward transport keys to the local daemon when it is available. */
+static void send_transport(const tc_ui_opts *opts, const char *command) {
+#ifdef TC_ANDROID_BRIDGE
+    (void)opts;
+    tc_android_ui_command(command);
+#else
+    char runtime[1024], path[1280], reply[256];
+    const char *socket_path = opts->socket_path;
+    tc_client client;
+    if (socket_path == NULL) {
+        int n;
+        if (tc_runtime_dir(runtime, sizeof(runtime)) != TC_OK) return;
+        n = snprintf(path, sizeof(path), "%s/moth.sock", runtime);
+        if (n < 0 || (size_t)n >= sizeof(path)) return;
+        socket_path = path;
+    }
+    client.fd = -1;
+    if (tc_client_connect(&client, socket_path) == TC_OK) {
+        (void)tc_client_cmd(&client, command, reply, sizeof(reply));
+        tc_client_close(&client);
+    }
+#endif
+}
+
+static void play_selected(const tc_ui_opts *opts, const tc_ui_model *model) {
+    uint32_t index = tc_model_selected_track(model);
+    char command[48];
+    if (index == TC_UI_NO_FILTER) return;
+    snprintf(command, sizeof(command), "PLAY\t%u", (unsigned int)index);
+    send_transport(opts, command);
 }
 
 int tc_ui_run(const tc_ui_opts *opts) {
@@ -352,6 +395,16 @@ int tc_ui_run(const tc_ui_opts *opts) {
         has_lib = 1;
         (void)tc_model_refilter(&model, &lib);
     }
+#ifndef TC_ANDROID_BRIDGE
+    if (!has_lib && opts->library_path == NULL) {
+        char state_dir[1024];
+        if (tc_state_dir(state_dir, sizeof(state_dir)) == TC_OK &&
+            tc_library_open_current(state_dir, &lib) == TC_OK) {
+            has_lib = 1;
+            (void)tc_model_refilter(&model, &lib);
+        }
+    }
+#endif
 
     fb = (uint32_t *)calloc((size_t)w * (size_t)h, sizeof(uint32_t));
     lv_buf = (uint32_t *)calloc((size_t)w * 64u, sizeof(uint32_t));
@@ -383,7 +436,47 @@ int tc_ui_run(const tc_ui_opts *opts) {
             rc = 1;
         }
     } else if (!opts->headless) {
+#ifdef TC_FRAMEBUFFER_OUTPUT
+        tc_framebuffer *output = tc_framebuffer_open();
+        tc_fb_action action;
+        if (!output) {
+            fprintf(stderr, "tpd: cannot open framebuffer or input devices\n");
+            rc = 1;
+        } else {
+            int running = 1;
+            tc_framebuffer_present(output, fb, w, h);
+            while (running && tc_framebuffer_wait(output, &action)) {
+                switch (action) {
+                case TC_FB_SELECT: play_selected(opts, &model); break;
+                case TC_FB_TOGGLE: send_transport(opts, "TOGGLE"); break;
+                case TC_FB_NEXT: send_transport(opts, "NEXT"); break;
+                case TC_FB_PREV: send_transport(opts, "PREV"); break;
+                case TC_FB_STOP: send_transport(opts, "STOP"); break;
+                case TC_FB_TAB_NEXT: tc_model_tab_next(&model); break;
+                case TC_FB_TAB_PREV: tc_model_tab_prev(&model); break;
+                case TC_FB_UP: tc_model_move_selection(&model, -1); break;
+                case TC_FB_DOWN: tc_model_move_selection(&model, 1); break;
+                case TC_FB_MOOD: model.active_tab = TC_TAB_MOOD; break;
+                case TC_FB_EXIT: running = 0; break;
+                default: break;
+                }
+                if (running) {
+                    lv_obj_clean(lv_screen_active());
+                    build_lvgl_widgets(lv_screen_active(), &model, has_lib ? &lib : NULL);
+                    lv_refr_now(disp);
+                    tc_framebuffer_present(output, fb, w, h);
+                }
+            }
+            tc_framebuffer_close(output);
+        }
+#else
+        SDL_SetMainReady();
         if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) == 0) {
+            int controller_index;
+            for (controller_index = 0; controller_index < SDL_NumJoysticks(); controller_index++) {
+                if (SDL_IsGameController(controller_index))
+                    (void)SDL_GameControllerOpen(controller_index);
+            }
             SDL_Window *win = SDL_CreateWindow(
                 TC_APP_NAME, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
                 w, h, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
@@ -391,13 +484,36 @@ int tc_ui_run(const tc_ui_opts *opts) {
                 SDL_Renderer *ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_SOFTWARE);
                 SDL_Texture *tex = ren ? SDL_CreateTexture(
                     ren, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, w, h) : NULL;
-                int running = 1;
+                int running = 1, redraw = 1;
                 while (running) {
                     SDL_Event ev;
-                    while (SDL_PollEvent(&ev)) {
-                        if (ev.type == SDL_QUIT) running = 0;
+                    if (redraw && tex != NULL) {
+                        lv_obj_clean(lv_screen_active());
+                        build_lvgl_widgets(lv_screen_active(), &model, has_lib ? &lib : NULL);
+                        lv_refr_now(disp);
+                        SDL_UpdateTexture(tex, NULL, fb, w * (int)sizeof(uint32_t));
+                        SDL_RenderCopy(ren, tex, NULL, NULL);
+                        SDL_RenderPresent(ren);
+                        redraw = 0;
+                    }
+                    if (!SDL_WaitEvent(&ev)) { rc = 1; break; }
+                    do {
+                        if (ev.type == SDL_CONTROLLERDEVICEADDED) {
+                            if (SDL_IsGameController(ev.cdevice.which))
+                                (void)SDL_GameControllerOpen(ev.cdevice.which);
+                        } else if (ev.type == SDL_CONTROLLERDEVICEREMOVED) {
+                            SDL_GameController *controller =
+                                SDL_GameControllerFromInstanceID(ev.cdevice.which);
+                            if (controller != NULL) SDL_GameControllerClose(controller);
+                        } else if (ev.type == SDL_QUIT) running = 0;
                         else if (ev.type == SDL_KEYDOWN) {
+                            redraw = 1;
                             switch (ev.key.keysym.sym) {
+                            case SDLK_RETURN: play_selected(opts, &model); break;
+                            case SDLK_AUDIOPLAY: send_transport(opts, "TOGGLE"); break;
+                            case SDLK_AUDIONEXT: send_transport(opts, "NEXT"); break;
+                            case SDLK_AUDIOPREV: send_transport(opts, "PREV"); break;
+                            case SDLK_AUDIOSTOP: send_transport(opts, "STOP"); break;
                             case SDLK_ESCAPE: running = 0; break;
                             case SDLK_TAB: tc_model_tab_next(&model); break;
                             case SDLK_UP: tc_model_move_selection(&model, -1); break;
@@ -405,7 +521,10 @@ int tc_ui_run(const tc_ui_opts *opts) {
                             default: break;
                             }
                         } else if (ev.type == SDL_CONTROLLERBUTTONDOWN) {
+                            redraw = 1;
                             switch (ev.cbutton.button) {
+                            case SDL_CONTROLLER_BUTTON_A: play_selected(opts, &model); break;
+                            case SDL_CONTROLLER_BUTTON_START: send_transport(opts, "TOGGLE"); break;
                             case SDL_CONTROLLER_BUTTON_LEFTSHOULDER: tc_model_tab_prev(&model); break;
                             case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER: tc_model_tab_next(&model); break;
                             case SDL_CONTROLLER_BUTTON_DPAD_UP: tc_model_move_selection(&model, -1); break;
@@ -414,20 +533,23 @@ int tc_ui_run(const tc_ui_opts *opts) {
                             default: break;
                             }
                         }
-                    }
-                    if (tex != NULL) {
-                        SDL_UpdateTexture(tex, NULL, fb, w * (int)sizeof(uint32_t));
-                        SDL_RenderCopy(ren, tex, NULL, NULL);
-                        SDL_RenderPresent(ren);
-                    }
-                    SDL_Delay(33);
+                        if (ev.type == SDL_WINDOWEVENT &&
+                            ev.window.event == SDL_WINDOWEVENT_EXPOSED) redraw = 1;
+                    } while (SDL_PollEvent(&ev));
                 }
                 if (tex != NULL) SDL_DestroyTexture(tex);
                 if (ren != NULL) SDL_DestroyRenderer(ren);
                 SDL_DestroyWindow(win);
+            } else {
+                fprintf(stderr, "tpd: cannot create window: %s\n", SDL_GetError());
+                rc = 1;
             }
             SDL_Quit();
+        } else {
+            fprintf(stderr, "tpd: SDL initialization failed: %s\n", SDL_GetError());
+            rc = 1;
         }
+#endif
     }
 
     lv_deinit();

@@ -1,4 +1,6 @@
 /* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+#include "scan/tc_codec_file.h"
+#include "platform/tc_platform.h"
 #include "scan/tc_audio_scan.h"
 
 #include "common/tc_library.h"
@@ -336,11 +338,14 @@ static tc_status scan_vorbis(const uint8_t *data, size_t size,
     tc_analysis a;
     int bitstream = 0;
 
-    if (ov_fopen(path, &vf) != 0) {
+    FILE *input = tc_file_open(path, "rb");
+    if (input == NULL) return TC_ERR_INVALID;
+    if (ov_open(input, &vf, NULL, 0) != 0) {
+        fclose(input);
         return TC_ERR_INVALID;
     }
     vi = ov_info(&vf, -1);
-    if (vi == NULL || vi->rate <= 0 || vi->channels <= 0 ||
+    if (vi == NULL || vi->rate <= 0 || vi->channels <= 0 || vi->channels > 8 ||
         !analysis_init(&a, (uint32_t)vi->rate, (uint32_t)vi->channels)) {
         ov_clear(&vf);
         return TC_ERR_INVALID;
@@ -360,6 +365,13 @@ static tc_status scan_vorbis(const uint8_t *data, size_t size,
             continue;
         }
         if (samples == 0) break;
+        vi = ov_info(&vf, bitstream);
+        if (vi == NULL || vi->channels != (int)a.channels ||
+            vi->rate != (long)a.sample_rate) {
+            ebur128_destroy(&a.ebur);
+            ov_clear(&vf);
+            return TC_ERR_INVALID;
+        }
         {
             float inter[1024 * 8];
             long s;
@@ -383,7 +395,7 @@ static tc_status scan_vorbis(const uint8_t *data, size_t size,
 static tc_status scan_opus(const uint8_t *data, size_t size,
                            const char *path, tc_meta *meta) {
     int err = 0;
-    OggOpusFile *of = op_open_file(path, &err);
+    OggOpusFile *of = tc_opus_open(path, &err);
     const OpusHead *head;
     const OpusTags *tags;
     tc_analysis a;
@@ -430,6 +442,21 @@ static tc_status scan_opus(const uint8_t *data, size_t size,
     return TC_OK;
 }
 
+tc_status tc_scan_memory(const uint8_t *data, size_t size, uint8_t format, tc_meta *out_meta) {
+    tc_status st;
+    if (!data || !size || !out_meta) return TC_ERR_INVALID;
+    tc_meta_init(out_meta);
+    out_meta->format = format;
+    switch (format) {
+    case TC_FMT_FLAC: st = scan_flac(data, size, out_meta); break;
+    case TC_FMT_MP3: st = scan_mp3(data, size, out_meta); break;
+    case TC_FMT_WAV: st = scan_wav(data, size, out_meta); break;
+    default: return TC_ERR_UNSUPPORTED;
+    }
+    if (st == TC_OK) tc_meta_apply_defaults(out_meta);
+    return st;
+}
+
 tc_status tc_scan_file(const char *path, tc_meta *out_meta) {
     uint8_t fmt;
     tc_mmap map;
@@ -455,7 +482,7 @@ tc_status tc_scan_file(const char *path, tc_meta *out_meta) {
         size = map.size;
         used_mmap = 1;
     } else if (st == TC_ERR_UNSUPPORTED) {
-        FILE *fp = fopen(path, "rb");
+        FILE *fp = tc_file_open(path, "rb");
         long fsize;
         if (fp == NULL) return TC_ERR_NOT_FOUND;
         if (fseek(fp, 0, SEEK_END) != 0 || (fsize = ftell(fp)) < 0 ||

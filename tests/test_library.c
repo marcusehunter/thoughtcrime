@@ -128,6 +128,11 @@ int test_library_all(void) {
           "reject corrupt tclib");
     CHECK(tc_library_open_buffer(NULL, 0, &lib) == TC_ERR_INVALID,
           "reject NULL tclib");
+    {
+        float value = 0.0f;
+        CHECK(!tc_parse_float_value("nan", &value), "reject non-finite tag values");
+        CHECK(!tc_parse_float_value("1e1000", &value), "reject overflowing tag values");
+    }
 
     /* 3. Opus R128 tag conversion (-23 LUFS -> -18 LUFS). */
     tc_meta_init(&meta);

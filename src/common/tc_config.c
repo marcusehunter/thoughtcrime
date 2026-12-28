@@ -1,7 +1,12 @@
 /* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+#include "platform/tc_platform.h"
 #include "common/tc_config.h"
 
 #include <ctype.h>
+#include <errno.h>
+#include <float.h>
+#include <limits.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -47,36 +52,35 @@ static void warn_line(tc_config_warn_cb cb, void *ud, const char *file,
 
 static int parse_int_val(const char *s, int *out) {
     char *end = NULL;
-    long v = strtol(s, &end, 10);
-    if (end == s || *end != '\0') return 0;
+    long v;
+    errno = 0;
+    v = strtol(s, &end, 10);
+    if (errno == ERANGE || end == s || *end != '\0' || v < INT_MIN || v > INT_MAX) return 0;
     *out = (int)v;
     return 1;
 }
 
 static int parse_float_val(const char *s, float *out) {
     char *end = NULL;
-    double v = strtod(s, &end);
-    if (end == s || *end != '\0') return 0;
+    double v;
+    errno = 0;
+    v = strtod(s, &end);
+    if (errno == ERANGE || end == s || *end != '\0' ||
+        !isfinite(v) || v < -FLT_MAX || v > FLT_MAX) return 0;
     *out = (float)v;
     return 1;
 }
 
-tc_status tc_config_load_moart(tc_config *cfg, const char *path,
+tc_status tc_config_read_moth(tc_config *cfg, FILE *fp, const char *path,
                                tc_config_warn_cb warn_cb, void *userdata,
                                uint32_t *out_warnings) {
-    FILE *fp;
     char line[512];
     char section[64] = "";
     uint32_t line_no = 0;
     uint32_t warnings = 0;
 
     if (out_warnings != NULL) *out_warnings = 0;
-    if (cfg == NULL || path == NULL) return TC_ERR_INVALID;
-
-    fp = fopen(path, "r");
-    if (fp == NULL) {
-        return TC_OK; /* absent config is valid */
-    }
+    if (cfg == NULL || fp == NULL || path == NULL) return TC_ERR_INVALID;
 
     while (fgets(line, sizeof(line), fp) != NULL) {
         char *p, *eq, *k, *v;
@@ -163,27 +167,34 @@ tc_status tc_config_load_moart(tc_config *cfg, const char *path,
         }
     }
 
-    fclose(fp);
     if (out_warnings != NULL) *out_warnings = warnings;
     return TC_OK;
 }
 
-tc_status tc_config_load_moods(tc_config *cfg, const char *path,
+tc_status tc_config_load_moth(tc_config *cfg, const char *path,
                                tc_config_warn_cb warn_cb, void *userdata,
                                uint32_t *out_warnings) {
     FILE *fp;
+    tc_status result;
+    if (out_warnings != NULL) *out_warnings = 0;
+    if (cfg == NULL || path == NULL) return TC_ERR_INVALID;
+    fp = tc_file_open(path, "r");
+    if (fp == NULL) return TC_OK;
+    result = tc_config_read_moth(cfg, fp, path, warn_cb, userdata, out_warnings);
+    fclose(fp);
+    return result;
+}
+
+tc_status tc_config_read_moods(tc_config *cfg, FILE *fp, const char *path,
+                               tc_config_warn_cb warn_cb, void *userdata,
+                               uint32_t *out_warnings) {
     char line[512];
     char section[64] = "";
     uint32_t line_no = 0;
     uint32_t warnings = 0;
 
     if (out_warnings != NULL) *out_warnings = 0;
-    if (cfg == NULL || path == NULL) return TC_ERR_INVALID;
-
-    fp = fopen(path, "r");
-    if (fp == NULL) {
-        return TC_OK; /* absent config is valid */
-    }
+    if (cfg == NULL || fp == NULL || path == NULL) return TC_ERR_INVALID;
 
     while (fgets(line, sizeof(line), fp) != NULL) {
         char *p, *eq, *k, *v, *comma;
@@ -237,7 +248,20 @@ tc_status tc_config_load_moods(tc_config *cfg, const char *path,
         }
     }
 
-    fclose(fp);
     if (out_warnings != NULL) *out_warnings = warnings;
     return TC_OK;
+}
+
+tc_status tc_config_load_moods(tc_config *cfg, const char *path,
+                               tc_config_warn_cb warn_cb, void *userdata,
+                               uint32_t *out_warnings) {
+    FILE *fp;
+    tc_status result;
+    if (out_warnings != NULL) *out_warnings = 0;
+    if (cfg == NULL || path == NULL) return TC_ERR_INVALID;
+    fp = tc_file_open(path, "r");
+    if (fp == NULL) return TC_OK;
+    result = tc_config_read_moods(cfg, fp, path, warn_cb, userdata, out_warnings);
+    fclose(fp);
+    return result;
 }

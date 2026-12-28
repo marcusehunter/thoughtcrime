@@ -3,7 +3,7 @@
 #define TC_CONFIG_H
 
 /*
- * INI configuration parser for moart.conf and moods.conf.
+ * INI configuration parser for moth.conf and moods.conf.
  * Works when files are absent (uses defaults). Reports bad lines via callback
  * without failing startup. Pure ISO C11, bounded buffers.
  */
@@ -12,6 +12,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 
 #define TC_MOOD_POINTS_MAX 32
 
@@ -39,8 +40,16 @@ typedef void (*tc_config_warn_cb)(const char *file, uint32_t line_no,
 
 void tc_config_defaults(tc_config *cfg);
 
-/* Loads moart.conf (returns TC_OK if file absent). Counts bad lines in *out_warnings. */
-tc_status tc_config_load_moart(tc_config *cfg, const char *path,
+/* Loads moth.conf (returns TC_OK if file absent). Counts bad lines in *out_warnings. */
+/* Read from a caller-owned stream without closing it. */
+tc_status tc_config_read_moth(tc_config *cfg, FILE *fp, const char *path,
+                             tc_config_warn_cb warn_cb, void *userdata,
+                             uint32_t *out_warnings);
+tc_status tc_config_read_moods(tc_config *cfg, FILE *fp, const char *path,
+                              tc_config_warn_cb warn_cb, void *userdata,
+                              uint32_t *out_warnings);
+
+tc_status tc_config_load_moth(tc_config *cfg, const char *path,
                                tc_config_warn_cb warn_cb, void *userdata,
                                uint32_t *out_warnings);
 

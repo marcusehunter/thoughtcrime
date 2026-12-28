@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+#include "platform/tc_platform.h"
 #include "common/tc_smart.h"
 
 #include <math.h>
@@ -629,7 +630,7 @@ int tc_smart_block_confident(const tc_smart_ctx *ctx, int block) {
 tc_status tc_event_log_append(const char *path, const tc_event *ev) {
     FILE *fp;
     if (path == NULL || ev == NULL) return TC_ERR_INVALID;
-    fp = fopen(path, "a");
+    fp = tc_file_open(path, "a");
     if (fp == NULL) return TC_ERR_IO;
     if (fprintf(fp, "%lld\t%u\t%d\t%u\t%u\t%d\t%d\t%.3f\t%.3f\t%.3f\t%.3f\n",
                 (long long)ev->time_sec,
@@ -656,7 +657,7 @@ tc_status tc_event_log_rebuild(tc_smart_ctx *ctx, const char *path,
     char line[256];
     if (ctx == NULL || path == NULL || tracks == NULL) return TC_ERR_INVALID;
     tc_smart_reset(ctx);
-    fp = fopen(path, "r");
+    fp = tc_file_open(path, "r");
     if (fp == NULL) return TC_OK; /* empty history */
 
     while (fgets(line, sizeof(line), fp) != NULL) {

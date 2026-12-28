@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+#include "platform/tc_platform.h"
 #include "settings/tc_ini_edit.h"
 
 #include <stdio.h>
@@ -88,8 +89,11 @@ tc_status tc_ini_load(tc_ini_doc *doc, const char *path) {
     tc_ini_free(doc);
     snprintf(doc->path, sizeof(doc->path), "%s", path);
 
-    fp = fopen(path, "rb");
-    if (fp == NULL) return TC_OK; /* absent file starts empty */
+    fp = tc_file_open(path, "rb");
+    if (fp == NULL) {
+        int exists = tc_path_exists(path);
+        return exists == 0 ? TC_OK : TC_ERR_IO;
+    }
 
     while (fgets(buf, sizeof(buf), fp) != NULL) {
         char copy[1024];
@@ -132,6 +136,10 @@ tc_status tc_ini_load(tc_ini_doc *doc, const char *path) {
             return TC_ERR_NO_MEMORY;
         }
     }
+    if (ferror(fp)) {
+        fclose(fp);
+        return TC_ERR_IO;
+    }
     fclose(fp);
     return TC_OK;
 }
@@ -145,19 +153,23 @@ tc_status tc_ini_save_atomic(const tc_ini_doc *doc, const char *path) {
     if (snprintf(tmp, sizeof(tmp), "%s.tmp", path) >= (int)sizeof(tmp)) {
         return TC_ERR_OVERFLOW;
     }
-    fp = fopen(tmp, "wb");
+    fp = tc_file_open(tmp, "wb");
     if (fp == NULL) return TC_ERR_IO;
     for (i = 0; i < doc->count; i++) {
         size_t len = strlen(doc->lines[i].raw);
         if (len > 0 && fwrite(doc->lines[i].raw, 1, len, fp) != len) {
             fclose(fp);
-            (void)remove(tmp);
+            (void)tc_file_remove(tmp);
             return TC_ERR_IO;
         }
     }
-    if (fflush(fp) != 0 || fclose(fp) != 0) {
-        (void)remove(tmp);
-        return TC_ERR_IO;
+    {
+        int flush_error = fflush(fp);
+        int close_error = fclose(fp);
+        if (flush_error != 0 || close_error != 0) {
+            (void)tc_file_remove(tmp);
+            return TC_ERR_IO;
+        }
     }
     return tc_file_replace_atomic(tmp, path);
 }
@@ -185,7 +197,7 @@ int tc_ini_validate(const char *filename, const char *section,
         return 0;
     }
 
-    if (filename != NULL && strstr(filename, "moart.conf") != NULL) {
+    if (filename != NULL && (strstr(filename, "moth.conf") != NULL || strstr(filename, "moart.conf") != NULL)) {
         if (strcmp(section, "audio") == 0) {
             if (strcmp(key, "output_rate") == 0) {
                 if (!parse_int_strict(value, &iv) || iv < 8000 || iv > 384000) {

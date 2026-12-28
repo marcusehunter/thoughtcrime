@@ -1,21 +1,76 @@
 <!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
 # Thoughtcrime Progress
 
-- **Stage:** 7 (`thoughtcrime-settings`) — complete
+- **Stage:** 10 (OS stub and hardening), implemented and smoke-tested.
 - **Done:**
-  - Implemented `src/settings/tc_ini_edit.{h,c}` (comment-, blank-line-, and unknown-key-preserving INI editor for `moart.conf`, `recdep.conf`, `moods.conf`; byte-for-byte load+save round-trip; strict validation refusing bad values with reasons; refuses `volume`/`shuffle`/`repeat` so they stay in player state; atomic save).
-  - Updated `src/settings/main.c` (`--get`, `--set`, `--version`, `--help`).
-  - Added `tests/test_settings.c`.
-  - Verified `./build test` (**1/1 passed**, 3.14s, ASan/UBSan/LSan, `--network none`).
-- **Next:** Stage 8 (Windows and PortMaster). Show short plan and wait for "go".
+  - Stage 8 renames and Windows/PortMaster sources are in the working tree.
+  - Stage 9 Android foreground service, media session, audio focus,
+    app-private import and JNI playback bridge are implemented. An unsigned
+    arm64 APK was assembled and its archive checked.
+  - Connected desktop protocol commands to the audio engine and shared the
+    library selection and smart playback helpers with Android.
+  - Added parser fuzzing, a 10,000-track search benchmark and a pinned
+    Buildroot QEMU external tree with framebuffer and evdev output.
+  - Rootless Podman works. The Android SDK is available at
+    `~/.local/share/thoughtcrime-android-sdk`.
+- **Verification:**
+  - ASan/UBSan unit tests passed, including virtual-device playback and
+    rating/block persistence and expiry.
+  - A seeded 60-second parser fuzz run completed 171,391 inputs without a
+    reported sanitizer error. A further 21-second run after persistence
+    changes completed 47,436 inputs. A 32-second run covering the MP3,
+    WAV and FLAC scan paths completed 2,038 inputs. Longer campaigns remain
+    necessary.
+  - Arch, Windows and PortMaster x86_64 builds succeeded. The Windows archive
+    passed its system-DLL dependency check. The unsigned Android arm64 APK
+    includes license texts. All generated package checksums passed.
+  - The portable x86_64 binaries passed the glibc symbol check. Their highest
+    required symbol was GLIBC_2.29. Arch and portable builds include X11
+    support.
+  - The latest Release search benchmark measured 0.50 ms median and
+    0.83 ms p95 with 10,000 generated tracks on this host.
+  - A five-second idle sample in the Debian container with a synthetic
+    10,000-track library measured 848 KiB private memory for `moth`,
+    8,880 KiB for `tpd`, and 0.0% CPU for both. This sample used Xvfb
+    and a headless daemon on x86_64.
+  - The Buildroot x86_64 image built offline and passed checksum checks.
+    QEMU booted `moth` and `tpd`. The framebuffer was inspected through
+    QEMU screenshots, and a simulated Tab key changed the selected tab.
 - **Open problems:**
-  - Interactive `tpd` Settings button check (when `thoughtcrime-settings` is installed) and `RELOAD` trigger on live `moart` not yet exercised inside a desktop session.
-  - Real encoded `.flac`, `.mp3`, `.ogg`, `.opus` fixtures not yet decoded/gapless-tested end-to-end.
-  - `debian/arm64` runtime test blocked (no `qemu-aarch64` binfmt on host).
-- **Changes to the spec:**
-  - All builds and tests run in rootless Podman so the host system stays untouched.
+  - Windows and PortMaster hardware checks remain unverified.
+    Windows global media keys and a real 640×480 PortMaster screenshot
+    remain outstanding.
+  - Android device playback, media controls, import, block expiry and
+    other ABIs remain unverified.
+  - Android currently uses the in-process JNI command bridge. The
+    app-private Unix socket specified for external protocol clients remains
+    unimplemented.
+  - FLAC CPU on Cortex-A35 remains unmeasured. Repeat memory and idle
+    measurements on target hardware. See [Testing](TESTING.md).
+- **Next:** Review the hardware checklist. Stage 11 is optional and has not
+  been started. Changes are written directly to the working tree.
+- **Spec changes:** Use `mom` (Ministry of Music), `moth` (Ministry of
+  Truth, Heightened), and `prefd`. The daemon reads legacy `moart.conf` if
+  `moth.conf` is absent. Android builds require a user-installed SDK and
+  NDK. Licenses, signing and publishing remain manual.
 
 ## Log
 
 - **2026-12-27:** Completed Stages 0–6 (`b429dd8`, `1678579`, `9055e43`, `2725174`, `0e68c70`, `bc7c5fe`, `6013447`).
 - **2026-12-27:** Completed Stage 7. Added `src/settings/tc_ini_edit.{h,c}`, updated `src/settings/main.c`, and added `tests/test_settings.c`. Verified `./build test` (3.14s, ASan/UBSan, `--network none`).
+
+- **2026-12-28:** Began Stage 8 and prepared the cumulative patch. Rootless
+  Podman failed at namespace setup before the test build. Review found that
+  the earlier daemon does not connect playback state to the audio engine.
+  No platform build or hardware result is claimed.
+
+- **2026-12-28:** Continued directly in the working tree at the user's request.
+  Removed the previously generated patch. Began Stage 9 and added Android
+  service, JNI and build sources. Podman still fails at namespace setup.
+  No platform build or device result is claimed.
+
+- **2026-12-28:** Restored Podman access and verified the x86_64 Arch,
+  Windows and PortMaster builds and the arm64 Android APK. Connected
+  playback to the desktop daemon, added persistent ratings and expiring
+  blocks, and completed the Stage 10 QEMU framebuffer smoke test. Device
+  playback and the remaining performance targets still need testing.

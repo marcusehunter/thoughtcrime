@@ -15,20 +15,20 @@ Never touch the host system for builds/tests; fetch first, compile with `--netwo
 ## Layout
 - `src/platform/` — ONLY place for POSIX.1-2008 / OS APIs (`tc_platform.{h,c}`)
 - `src/common/` — pure C11 shared code: `tc_version.h`, `tc_text.{h,c}`, `tc_library.{h,c}`, `tc_config.{h,c}`, `tc_smart.{h,c}`
-- `src/scan/` — `recdep` scanner: `tc_id3.{h,c}`, `tc_mood.{h,c}`, `tc_audio_scan.{h,c}`, `tc_scanner.{h,c}`, `tc_third_party_impl.c`, `main.c`
-- `src/daemon/` — `moart` daemon & audio engine: `tc_ring.{h,c}`, `tc_decoder.{h,c}`, `tc_audio_engine.{h,c}`, `tc_audio_output_ma.c`, `tc_state.{h,c}`, `tc_protocol.{h,c}`, `main.c`
+- `src/scan/` — `mom` scanner: `tc_id3.{h,c}`, `tc_mood.{h,c}`, `tc_audio_scan.{h,c}`, `tc_scanner.{h,c}`, `tc_third_party_impl.c`, `main.c`
+- `src/daemon/` — `moth` daemon & audio engine: `tc_ring.{h,c}`, `tc_decoder.{h,c}`, `tc_audio_engine.{h,c}`, `tc_audio_output_ma.c`, `tc_state.{h,c}`, `tc_protocol.{h,c}`, `main.c`
 - `src/ui/` — `tpd` (LVGL 9.6.1 + SDL2): `lv_conf.h`, `tc_theme.{h,c}`, `tc_model.{h,c}`, `tc_client.{h,c}`, `tc_ui.{h,c}`, `main.c`
-- `src/settings/` — `thoughtcrime-settings` (Stage 7)
+- `src/settings/` — `prefd` (Stage 7)
 - `tests/` — C11 test runner (`test_runner.c`, `test_platform.c`, `test_library.c`, `test_audio_engine.c`, `test_protocol.c`, `test_smart.c`, `test_ui_model.c`)
 - `tools/` — `thoughtcrime-sim.c`
 - `third_party/` — pinned static sources (`dr_libs`, `libebur128`, `libogg`, `libvorbis`, `opus`, `opusfile`, `miniaudio`, `lvgl`, `sdl2`), `PINS.md`, and `licenses/`
-- `packaging/` — `containers/`, `common/` (desktop, icon, `moart.service`), `arch/` (`PKGBUILD`, `.SRCINFO`)
+- `packaging/` — `containers/`, `common/` (desktop, icon, `moth.service`), `arch/` (`PKGBUILD`, `.SRCINFO`)
 - `docs/` — `SPEC.md` (source of truth), `PROGRESS.md`, `BUILD.md`, `LIBRARY_FORMAT.md`, `API.md`
 
 ## Rules
 - ISO C11, no C++ (only Java is thin Android layer). Project code builds with `-std=c11 -pedantic -Wall -Wextra -Werror`.
 - License: PolyForm Noncommercial 1.0.0 (`LICENSE.md`, `NOTICE`). Add SPDX header to every file we write. Third-party code keeps its own license in `third_party/licenses/`.
-- Light: no polling loops, no allocation/locks in audio callback, no tag parsing/analysis in `moart`/`tpd`, no LVGL object per track.
+- Light: no polling loops, no allocation/locks in audio callback, no tag parsing/analysis in `moth`/`tpd`, no LVGL object per track.
 - Never modify user's music. Treat tags, config, and socket input as untrusted. Write state files atomically.
 - Cardputer-safe core: library, shuffle, and protocol must work without mmap, separate processes, or large heap.
 - Reproducible builds: `SOURCE_DATE_EPOCH`, `-ffile-prefix-map`, sorted lists.

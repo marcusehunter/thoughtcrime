@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+config BR2_PACKAGE_THOUGHTCRIME
+	bool "thoughtcrime"
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	depends on BR2_INSTALL_LIBSTDCPP
+	select BR2_PACKAGE_ALSA_LIB
+	select BR2_PACKAGE_MESA3D
+	help
+	  Thoughtcrime player and scanner.

@@ -77,6 +77,13 @@ void tc_engine_free(tc_audio_engine *e) {
     memset(e, 0, sizeof(*e));
 }
 
+void tc_engine_cancel_next(tc_audio_engine *e) {
+    if (e == NULL) return;
+    if (e->next_open) tc_decoder_close(&e->next);
+    e->next_open = 0;
+    e->next_requested = 0;
+}
+
 void tc_engine_set_next_callback(tc_audio_engine *e, tc_next_track_fn cb,
                                  void *userdata) {
     if (e == NULL) return;

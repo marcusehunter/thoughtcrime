@@ -4,10 +4,10 @@
 Thoughtcrime is a lightweight C11 music player split into three core programs
 and an optional settings editor:
 
-- `recdep` — Records Department (ahead-of-time library scanner)
-- `moart` — Ministry of Acoustic Reasoning Truth (background audio daemon)
+- `mom` — Ministry of Music (ahead-of-time library scanner)
+- `moth` — Ministry of Truth, Heightened (background audio daemon)
 - `tpd` — Thought Police Department (player window)
-- `thoughtcrime-settings` — optional text-config editor package
+- `prefd` — optional text-config editor package
 
 See [docs/SPEC.md](docs/SPEC.md) for the design and [docs/BUILD.md](docs/BUILD.md)
 for building with Podman.

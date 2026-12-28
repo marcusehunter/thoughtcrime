@@ -2,6 +2,16 @@
 
 27 Dec 2026 · @Markie
 
+## Naming update
+
+The current executable names are `mom` (Ministry of Music), `moth`
+(Ministry of Truth, Heightened), `tpd`, and `prefd` (settings editor).
+Historical names in the original plan below refer to these programs.
+The daemon reads an existing `moart.conf` when `moth.conf` is absent.
+Stop the old daemon before starting the renamed one and rename the old
+systemd user unit and configuration as appropriate. The socket and lock
+names have changed to `moth.sock` and `moth.lock`.
+
 ## How to use this
 
 Save this document in the project as the spec, then give Antigravity the one prompt at the end. The music player is called **Thoughtcrime**.

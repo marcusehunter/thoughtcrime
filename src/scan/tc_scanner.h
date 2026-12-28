@@ -3,7 +3,7 @@
 #define TC_SCANNER_H
 
 /*
- * Directory scanner and atomic library publisher for recdep.
+ * Directory scanner and atomic library publisher for mom.
  * Skips unchanged files using the previously published "current" library.
  * Publishes library-N.tclib atomically, then atomically updates "current".
  */
@@ -19,6 +19,12 @@ typedef struct tc_scan_stats {
     uint32_t total_tracks;
     uint32_t generation;
 } tc_scan_stats;
+
+/* Progress is reported on the scanning thread, after each audio file. */
+typedef void (*tc_scan_progress_fn)(const tc_scan_stats *stats, void *userdata);
+tc_status tc_scan_directory_progress(const char *music_dir, const char *state_dir,
+                                     tc_scan_stats *out_stats,
+                                     tc_scan_progress_fn progress, void *userdata);
 
 tc_status tc_scan_directory(const char *music_dir, const char *state_dir,
                             tc_scan_stats *out_stats);

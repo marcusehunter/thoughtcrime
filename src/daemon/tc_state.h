@@ -42,7 +42,7 @@ typedef struct tc_rating_entry {
 typedef struct tc_block_entry {
     uint8_t scope; /* 0=track, 1=artist, 2=genre */
     uint64_t id;
-    uint8_t until_tomorrow; /* 1=today, 0=never */
+    int64_t expires_at; /* Unix seconds, zero means never */
 } tc_block_entry;
 
 typedef struct tc_player_state {
@@ -70,6 +70,7 @@ typedef struct tc_player_state {
 } tc_player_state;
 
 void tc_state_defaults(tc_player_state *s);
+int tc_state_prune_blocks(tc_player_state *s, int64_t now);
 tc_status tc_state_load(tc_player_state *s, const char *path);
 tc_status tc_state_save_atomic(const tc_player_state *s, const char *path);
 

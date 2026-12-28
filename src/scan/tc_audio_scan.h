@@ -13,6 +13,8 @@
 
 /* Scans path into *out_meta. Returns TC_OK on valid audio file, else error. */
 tc_status tc_scan_file(const char *path, tc_meta *out_meta);
+/* Scan an in-memory MP3, WAV or FLAC file. */
+tc_status tc_scan_memory(const uint8_t *data, size_t size, uint8_t format, tc_meta *out_meta);
 
 /* Returns TC_FMT_* for a filename extension (case-insensitive), or TC_FMT_UNKNOWN. */
 uint8_t tc_detect_format_ext(const char *path);

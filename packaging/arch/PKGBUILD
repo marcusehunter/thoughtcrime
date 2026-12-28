@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 pkgbase=thoughtcrime
-pkgname=('thoughtcrime' 'thoughtcrime-settings')
+pkgname=('thoughtcrime' 'prefd')
 pkgver=0.1.0
 pkgrel=1
-pkgdesc='Lightweight C11 music player (recdep, moart, tpd)'
+pkgdesc='Lightweight C11 music player (mom, moth, tpd)'
 arch=('x86_64' 'aarch64' 'i686' 'armv7h')
 url='https://example.invalid/thoughtcrime'
 license=('custom:PolyForm-Noncommercial-1.0.0')
-depends=('glibc')
+depends=('glibc' 'alsa-lib' 'libx11' 'libxext' 'libxrandr' 'libxcursor' 'libxfixes' 'libxi' 'libxss')
 makedepends=('cmake' 'gcc' 'make')
 source=()
 sha256sums=()
@@ -22,15 +22,15 @@ build() {
 
 package_thoughtcrime() {
     local srcdir_root="${TC_SRC_DIR:-$startdir/../..}"
-    install -Dm755 "$srcdir/build/recdep" "$pkgdir/usr/bin/recdep"
-    install -Dm755 "$srcdir/build/moart"  "$pkgdir/usr/bin/moart"
+    install -Dm755 "$srcdir/build/mom" "$pkgdir/usr/bin/mom"
+    install -Dm755 "$srcdir/build/moth"  "$pkgdir/usr/bin/moth"
     install -Dm755 "$srcdir/build/tpd"    "$pkgdir/usr/bin/tpd"
     install -Dm644 "$srcdir_root/packaging/common/thoughtcrime.desktop" \
         "$pkgdir/usr/share/applications/thoughtcrime.desktop"
     install -Dm644 "$srcdir_root/packaging/common/thoughtcrime.svg" \
         "$pkgdir/usr/share/icons/hicolor/scalable/apps/thoughtcrime.svg"
-    install -Dm644 "$srcdir_root/packaging/common/moart.service" \
-        "$pkgdir/usr/lib/systemd/user/moart.service"
+    install -Dm644 "$srcdir_root/packaging/common/moth.service" \
+        "$pkgdir/usr/lib/systemd/user/moth.service"
     install -Dm644 "$srcdir_root/LICENSE.md" \
         "$pkgdir/usr/share/licenses/thoughtcrime/LICENSE.md"
     install -Dm644 "$srcdir_root/NOTICE" \
@@ -39,15 +39,16 @@ package_thoughtcrime() {
         "$pkgdir/usr/share/licenses/thoughtcrime/"
 }
 
-package_thoughtcrime-settings() {
+package_prefd() {
     pkgdesc='Optional settings editor for Thoughtcrime'
+    depends=('glibc')
     local srcdir_root="${TC_SRC_DIR:-$startdir/../..}"
-    install -Dm755 "$srcdir/build/thoughtcrime-settings" \
-        "$pkgdir/usr/bin/thoughtcrime-settings"
-    install -Dm644 "$srcdir_root/packaging/common/thoughtcrime-settings.desktop" \
-        "$pkgdir/usr/share/applications/thoughtcrime-settings.desktop"
+    install -Dm755 "$srcdir/build/prefd" \
+        "$pkgdir/usr/bin/prefd"
+    install -Dm644 "$srcdir_root/packaging/common/prefd.desktop" \
+        "$pkgdir/usr/share/applications/prefd.desktop"
     install -Dm644 "$srcdir_root/LICENSE.md" \
-        "$pkgdir/usr/share/licenses/thoughtcrime-settings/LICENSE.md"
+        "$pkgdir/usr/share/licenses/prefd/LICENSE.md"
     install -Dm644 "$srcdir_root/NOTICE" \
-        "$pkgdir/usr/share/licenses/thoughtcrime-settings/NOTICE"
+        "$pkgdir/usr/share/licenses/prefd/NOTICE"
 }

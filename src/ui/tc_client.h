@@ -3,7 +3,7 @@
 #define TC_CLIENT_H
 
 /*
- * Thin moart protocol v1 client for tpd.
+ * Thin moth protocol v1 client for tpd.
  */
 
 #include "platform/tc_platform.h"

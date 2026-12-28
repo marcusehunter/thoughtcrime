@@ -7,7 +7,7 @@ No struct-layout assumptions: readers and writers serialize every field explicit
 
 ## Publication
 
-`recdep` never overwrites an active library file (safe on Windows where mapped
+`mom` never overwrites an active library file (safe on Windows where mapped
 files cannot be replaced):
 
 1. Write the new library to `library-<N>.tclib.tmp` (in the state directory).
@@ -134,6 +134,6 @@ Grouped by **album artist** (falling back to track artist, then `"Unknown"`).
 - For Opus, `R128_TRACK_GAIN` / `R128_ALBUM_GAIN` (Q7.8 dB relative to `-23 LUFS`)
   are converted to `-18 LUFS` by adding `+5.0 dB` plus the Opus header output
   gain (`output_gain / 256.0` dB).
-- When gain tags are absent, `recdep` measures integrated loudness using
+- When gain tags are absent, `mom` measures integrated loudness using
   `libebur128` and stores `(-18.0 - integrated_lufs)` dB and linear sample peak.
 - Audio files are never modified.

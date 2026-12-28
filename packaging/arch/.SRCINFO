@@ -1,5 +1,5 @@
 pkgbase = thoughtcrime
-	pkgdesc = Lightweight C11 music player (recdep, moart, tpd)
+	pkgdesc = Lightweight C11 music player (mom, moth, tpd)
 	pkgver = 0.1.0
 	pkgrel = 1
 	url = https://example.invalid/thoughtcrime
@@ -12,8 +12,17 @@ pkgbase = thoughtcrime
 	makedepends = gcc
 	makedepends = make
 	depends = glibc
+	depends = alsa-lib
+	depends = libx11
+	depends = libxext
+	depends = libxrandr
+	depends = libxcursor
+	depends = libxfixes
+	depends = libxi
+	depends = libxss
 
 pkgname = thoughtcrime
 
-pkgname = thoughtcrime-settings
+pkgname = prefd
 	pkgdesc = Optional settings editor for Thoughtcrime
+	depends = glibc

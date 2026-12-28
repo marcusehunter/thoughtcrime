@@ -2,6 +2,9 @@
 #include "tc_id3.h"
 
 #include <ctype.h>
+#include <errno.h>
+#include <float.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -56,8 +59,9 @@ int tc_parse_float_value(const char *s, float *out_val) {
     double v;
     if (s == NULL || out_val == NULL) return 0;
     while (*s == ' ' || *s == '\t') s++;
+    errno = 0;
     v = strtod(s, &end);
-    if (end == s) return 0;
+    if (errno == ERANGE || end == s || !isfinite(v) || v < -FLT_MAX || v > FLT_MAX) return 0;
     *out_val = (float)v;
     return 1;
 }

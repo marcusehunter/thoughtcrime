@@ -82,6 +82,8 @@ tc_status tc_engine_init(tc_audio_engine *e, uint32_t out_rate,
                          uint32_t out_channels, uint32_t ring_ms);
 void tc_engine_free(tc_audio_engine *e);
 
+/* Discards a pre-opened track after queue or preference changes. Producer only. */
+void tc_engine_cancel_next(tc_audio_engine *e);
 void tc_engine_set_next_callback(tc_audio_engine *e, tc_next_track_fn cb,
                                  void *userdata);
 void tc_engine_set_rg(tc_audio_engine *e, tc_rg_mode mode, float preamp_db,

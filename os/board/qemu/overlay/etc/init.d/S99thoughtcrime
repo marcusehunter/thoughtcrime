@@ -1,0 +1,22 @@
+#!/bin/sh
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+case "$1" in
+    start)
+        mkdir -p /root/.config /root/.local/state /run/user/0
+        chmod 700 /run/user/0
+        export HOME=/root XDG_RUNTIME_DIR=/run/user/0
+        moth >/var/log/moth.log 2>&1 &
+        echo $! >/run/moth.pid
+        tpd >/var/log/tpd.log 2>&1 &
+        echo $! >/run/tpd.pid
+        ;;
+    stop)
+        for name in tpd moth; do
+            if [ -f "/run/$name.pid" ]; then
+                kill "$(cat "/run/$name.pid")" 2>/dev/null || true
+                rm -f "/run/$name.pid"
+            fi
+        done
+        ;;
+    *) exit 1 ;;
+esac

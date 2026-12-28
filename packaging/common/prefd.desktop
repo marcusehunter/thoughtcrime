@@ -1,8 +1,9 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 [Desktop Entry]
 Type=Application
 Name=Thoughtcrime Settings
 Comment=Edit Thoughtcrime configuration files
-Exec=thoughtcrime-settings
+Exec=prefd
 Icon=thoughtcrime
 Categories=AudioVideo;Audio;Settings;
 Terminal=false

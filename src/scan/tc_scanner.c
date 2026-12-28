@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+#include "platform/tc_platform.h"
 #include "scan/tc_scanner.h"
 
 #include "common/tc_library.h"
@@ -23,6 +24,8 @@ typedef struct tc_scan_ctx {
     uint32_t count;
     uint32_t cap;
     tc_scan_stats stats;
+    tc_scan_progress_fn progress;
+    void *progress_userdata;
 } tc_scan_ctx;
 
 static int read_current_gen(const char *state_dir, char *out_file,
@@ -39,7 +42,7 @@ static int read_current_gen(const char *state_dir, char *out_file,
         (int)sizeof(cur_path)) {
         return 0;
     }
-    fp = fopen(cur_path, "r");
+    fp = tc_file_open(cur_path, "r");
     if (fp == NULL) return 0;
     if (fgets(line, sizeof(line), fp) == NULL) {
         fclose(fp);
@@ -121,6 +124,7 @@ static void on_walk_file(const char *path, uint64_t size, int64_t mtime_sec,
     }
     if (strlen(path) >= sizeof(pt->path)) {
         ctx->stats.skipped_errors++;
+        if (ctx->progress != NULL) ctx->progress(&ctx->stats, ctx->progress_userdata);
         return;
     }
 
@@ -131,6 +135,7 @@ static void on_walk_file(const char *path, uint64_t size, int64_t mtime_sec,
         ctx->stats.scanned++;
     } else {
         ctx->stats.skipped_errors++;
+        if (ctx->progress != NULL) ctx->progress(&ctx->stats, ctx->progress_userdata);
         return;
     }
 
@@ -150,6 +155,7 @@ static void on_walk_file(const char *path, uint64_t size, int64_t mtime_sec,
     snprintf(pt->path, sizeof(pt->path), "%s", path);
     pt->file_size = size;
     pt->file_mtime_sec = mtime_sec;
+    if (ctx->progress != NULL) ctx->progress(&ctx->stats, ctx->progress_userdata);
 }
 
 static uint32_t find_or_add_genre(tc_library_builder *b, const char *name) {
@@ -232,8 +238,9 @@ static uint32_t find_or_add_album(tc_library_builder *b, const char *title,
     return id;
 }
 
-tc_status tc_scan_directory(const char *music_dir, const char *state_dir,
-                            tc_scan_stats *out_stats) {
+tc_status tc_scan_directory_progress(const char *music_dir, const char *state_dir,
+                                     tc_scan_stats *out_stats,
+                                     tc_scan_progress_fn progress, void *userdata) {
     tc_library prev;
     tc_library_builder b;
     tc_scan_ctx ctx;
@@ -255,6 +262,8 @@ tc_status tc_scan_directory(const char *music_dir, const char *state_dir,
     if (st != TC_OK) return st;
 
     memset(&ctx, 0, sizeof(ctx));
+    ctx.progress = progress;
+    ctx.progress_userdata = userdata;
     memset(&prev, 0, sizeof(prev));
     if (read_current_gen(state_dir, cur_file, sizeof(cur_file), &prev_gen)) {
         if (snprintf(prev_path, sizeof(prev_path), "%s/%s", state_dir,
@@ -347,7 +356,7 @@ tc_status tc_scan_directory(const char *music_dir, const char *state_dir,
         return st;
     }
 
-    fp = fopen(cur_tmp, "w");
+    fp = tc_file_open(cur_tmp, "w");
     if (fp == NULL) {
         free(ctx.tracks);
         return TC_ERR_IO;
@@ -362,4 +371,9 @@ tc_status tc_scan_directory(const char *music_dir, const char *state_dir,
     if (out_stats != NULL) *out_stats = ctx.stats;
     free(ctx.tracks);
     return st;
+}
+
+tc_status tc_scan_directory(const char *music_dir, const char *state_dir,
+                            tc_scan_stats *out_stats) {
+    return tc_scan_directory_progress(music_dir, state_dir, out_stats, NULL, NULL);
 }

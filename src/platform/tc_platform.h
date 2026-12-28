@@ -15,6 +15,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 
 typedef enum tc_status {
     TC_OK = 0,
@@ -34,6 +35,8 @@ const char *tc_status_str(tc_status status);
 
 /* Wall-clock time in Unix seconds and monotonic clock in nanoseconds. */
 tc_status tc_wall_time_sec(int64_t *out_sec);
+/* Next local 04:00, used for temporary listening blocks. */
+tc_status tc_next_day_sec(int64_t now, int64_t *out_sec);
 tc_status tc_monotonic_ns(uint64_t *out_ns);
 
 /*
@@ -44,6 +47,12 @@ tc_status tc_file_replace_atomic(const char *src_path, const char *dst_path);
 
 /* Ensures directory dir_path exists (creating parent components as needed). */
 tc_status tc_dir_ensure(const char *dir_path);
+
+/* Open and remove UTF-8 paths on every platform. */
+FILE *tc_file_open(const char *path, const char *mode);
+int tc_file_remove(const char *path);
+int tc_file_seek(FILE *file, int64_t offset, int origin);
+int64_t tc_file_tell(FILE *file);
 
 /* Returns 1 if path exists, 0 if not found, or negative tc_status on error. */
 int tc_path_exists(const char *path);

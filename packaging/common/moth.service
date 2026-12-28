@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+[Unit]
+Description=Thoughtcrime Ministry of Truth, Heightened (moth)
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/moth
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 #include "daemon/tc_audio_engine.h"
+#include "daemon/tc_playback.h"
 #include "daemon/tc_ring.h"
+#include "scan/tc_scanner.h"
 #include "platform/tc_platform.h"
 
 #include <math.h>
@@ -178,6 +180,52 @@ int test_audio_engine_all(void) {
 
         free(joined);
         tc_engine_free(&eng);
+        /* Exercise the daemon's protocol-to-audio integration with a virtual device. */
+        {
+            tc_playback playback;
+            tc_config config;
+            tc_scan_stats stats;
+            tc_player_state before;
+            tc_proto_result result;
+            const char *dir = "./_tc_playback_tmp";
+            CHECK(tc_dir_ensure(dir) == TC_OK, "create playback state directory");
+            CHECK(tc_scan_directory("./_tc_audio_tmp", dir, &stats) == TC_OK,
+                  "scan playback fixtures");
+            tc_config_defaults(&config);
+            if (tc_playback_init(&playback, &config, dir, "./_tc_playback_tmp/state", 1) == TC_OK) {
+                tc_state_defaults(&playback.state);
+                before = playback.state;
+                tc_proto_handle(&playback.state, "PLAY\t0", NULL, NULL, &result);
+                tc_playback_apply(&playback, &before, "PLAY\t0", &result);
+                CHECK(strcmp(result.reply, "OK\n") == 0 && playback.device != NULL,
+                      "play through virtual device");
+                before = playback.state;
+                tc_proto_handle(&playback.state, "PAUSE", NULL, NULL, &result);
+                tc_playback_apply(&playback, &before, "PAUSE", &result);
+                before = playback.state;
+                tc_proto_handle(&playback.state, "NEXT", NULL, NULL, &result);
+                tc_playback_apply(&playback, &before, "NEXT", &result);
+                before = playback.state;
+                tc_proto_handle(&playback.state, "PLAY", NULL, NULL, &result);
+                tc_playback_apply(&playback, &before, "PLAY", &result);
+                CHECK(playback.opened_idx == 1 && playback.state.play_state == TC_PLAY_PLAYING,
+                      "resume after selecting next track");
+                before = playback.state;
+                tc_proto_handle(&playback.state, "SEEK\t100", NULL, NULL, &result);
+                tc_playback_apply(&playback, &before, "SEEK\t100", &result);
+                CHECK(strcmp(result.reply, "OK\t100\n") == 0, "seek through virtual device");
+                before = playback.state;
+                tc_proto_handle(&playback.state, "STOP", NULL, NULL, &result);
+                tc_playback_apply(&playback, &before, "STOP", &result);
+                CHECK(playback.device == NULL, "stop virtual device");
+                tc_playback_close(&playback);
+            } else {
+                CHECK(0, "initialize playback");
+            }
+            (void)remove("./_tc_playback_tmp/current");
+            (void)remove("./_tc_playback_tmp/library-1.tclib");
+            (void)remove(dir);
+        }
         (void)remove(p1);
         (void)remove(p2);
     }

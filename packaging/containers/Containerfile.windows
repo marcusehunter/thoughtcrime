@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+FROM docker.io/nixos/nix:2.24.11
+ENV NIX_CONFIG="experimental-features = nix-command flakes"
+WORKDIR /work

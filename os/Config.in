@@ -1,0 +1,2 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+source "$BR2_EXTERNAL_THOUGHTCRIME_PATH/package/thoughtcrime/Config.in"

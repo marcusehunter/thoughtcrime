@@ -1,0 +1,19 @@
+{
+  "$comment": "SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0",
+  "version": 2,
+  "name": "thoughtcrime.zip",
+  "items": ["Thoughtcrime.sh", "thoughtcrime"],
+  "items_opt": null,
+  "attr": {
+    "title": "Thoughtcrime",
+    "desc": "A lightweight music player",
+    "inst": "Place music in the port's music directory, then launch.",
+    "genres": ["other"],
+    "porter": [],
+    "image": {},
+    "rtr": true,
+    "runtime": null,
+    "reqs": [],
+    "arch": ["aarch64", "armhf"]
+  }
+}

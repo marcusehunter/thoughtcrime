@@ -1,7 +1,10 @@
 /* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+#include "platform/tc_platform.h"
 #include "tc_library.h"
 
 #include <stdio.h>
+#include <errno.h>
+#include <limits.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -81,7 +84,7 @@ tc_status tc_library_open_buffer(const uint8_t *data, size_t size,
         return TC_ERR_INVALID;
     }
     memset(out, 0, sizeof(*out));
-    if (size < TC_LIB_HEADER_SIZE) {
+    if (size < TC_LIB_HEADER_SIZE || size > UINT32_MAX) {
         return TC_ERR_INVALID;
     }
     if (memcmp(data, TC_MAGIC, sizeof(TC_MAGIC)) != 0) {
@@ -124,6 +127,29 @@ tc_status tc_library_open_buffer(const uint8_t *data, size_t size,
     return TC_OK;
 }
 
+tc_status tc_library_open_current(const char *dir, tc_library *out) {
+    char current[1280], name[256], path[1536], *end;
+    unsigned long generation;
+    size_t len;
+    FILE *fp;
+    if (!dir || !out) return TC_ERR_INVALID;
+    if (snprintf(current, sizeof(current), "%s/current", dir) >= (int)sizeof(current))
+        return TC_ERR_OVERFLOW;
+    fp = tc_file_open(current, "r");
+    if (!fp) return TC_ERR_NOT_FOUND;
+    if (!fgets(name, sizeof(name), fp)) { fclose(fp); return TC_ERR_INVALID; }
+    fclose(fp);
+    len = strlen(name);
+    while (len && (name[len - 1] == '\n' || name[len - 1] == '\r')) name[--len] = 0;
+    if (strncmp(name, "library-", 8) || name[8] < '0' || name[8] > '9') return TC_ERR_INVALID;
+    errno = 0;
+    generation = strtoul(name + 8, &end, 10);
+    if (errno == ERANGE || generation > UINT_MAX || strcmp(end, ".tclib")) return TC_ERR_INVALID;
+    if (snprintf(path, sizeof(path), "%s/library-%u.tclib", dir, (unsigned int)generation) >=
+        (int)sizeof(path)) return TC_ERR_OVERFLOW;
+    return tc_library_open_file(path, out);
+}
+
 tc_status tc_library_open_file(const char *path, tc_library *out) {
     tc_mmap map;
     tc_status st;
@@ -151,7 +177,7 @@ tc_status tc_library_open_file(const char *path, tc_library *out) {
 
     /* Non-mmap fallback (e.g. Cardputer or constrained targets). */
     {
-        FILE *fp = fopen(path, "rb");
+        FILE *fp = tc_file_open(path, "rb");
         long fsize;
         uint8_t *heap;
         if (fp == NULL) {
@@ -469,7 +495,7 @@ tc_status tc_lib_builder_write_file(const tc_library_builder *b,
     strings_off = tracks_off + b->track_count * TC_LIB_TRACK_SIZE;
     total_size = (uint64_t)strings_off + (uint64_t)b->strings_size;
 
-    fp = fopen(path, "wb");
+    fp = tc_file_open(path, "wb");
     if (fp == NULL) {
         return TC_ERR_IO;
     }

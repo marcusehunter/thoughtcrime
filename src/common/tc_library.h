@@ -107,6 +107,8 @@ tc_status tc_library_open_buffer(const uint8_t *data, size_t size,
 
 /* Opens a .tclib file using mmap when available, else heap fallback. */
 tc_status tc_library_open_file(const char *path, tc_library *out);
+/* Open the generation named by the scanner's current file in a state directory. */
+tc_status tc_library_open_current(const char *dir, tc_library *out);
 
 void tc_library_close(tc_library *lib);
 
@@ -122,7 +124,7 @@ tc_status tc_library_get_album(const tc_library *lib, uint32_t idx,
 tc_status tc_library_get_track(const tc_library *lib, uint32_t idx,
                                tc_track_rec *out);
 
-/* Builder used by recdep and tests to serialize a valid .tclib file. */
+/* Builder used by mom and tests to serialize a valid .tclib file. */
 typedef struct tc_library_builder {
     tc_genre_rec *genres;
     uint32_t genre_count, genre_cap;

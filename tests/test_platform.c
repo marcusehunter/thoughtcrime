@@ -62,6 +62,52 @@ int test_platform_all(void) {
     tc_mmap_close(&map);
     CHECK(map.data == NULL && map.size == 0, "mmap closed");
 
+    {
+        const char *socket_path = "./_tc_test_tmp/nested/test.sock";
+        int listener = -1, client = -1, accepted = -1;
+        int ready = 0, fd;
+        char message[16];
+        CHECK(tc_ipc_listen(socket_path, &listener) == TC_OK, "IPC listen");
+        if (listener >= 0) {
+            client = tc_ipc_connect(socket_path);
+            CHECK(client >= 0, "IPC connect");
+            if (client >= 0) {
+                fd = listener;
+                CHECK(tc_ipc_wait_readable(&fd, &ready, 1, 1000) > 0 && ready,
+                      "IPC listener ready");
+                if (ready) accepted = tc_ipc_accept(listener);
+                CHECK(accepted >= 0, "IPC accept");
+                if (accepted >= 0) {
+                    CHECK(tc_ipc_write_all(client, "HELLO", 5) == 0, "IPC write");
+                    fd = accepted;
+                    ready = 0;
+                    CHECK(tc_ipc_wait_readable(&fd, &ready, 1, 1000) > 0 && ready,
+                          "IPC connection ready");
+                    if (ready) {
+                        int n = tc_ipc_read(accepted, message, sizeof(message));
+                        CHECK(n == 5 && memcmp(message, "HELLO", 5) == 0, "IPC read");
+                    }
+                    tc_ipc_close(accepted);
+                }
+                tc_ipc_close(client);
+            }
+            tc_ipc_close(listener);
+            tc_ipc_unlink(socket_path);
+        }
+    }
+    {
+        const char *unicode_path = "./_tc_test_tmp/nested/caf\xc3\xa9.txt";
+        fp = tc_file_open(unicode_path, "wb");
+        CHECK(fp != NULL, "open UTF-8 path");
+        if (fp != NULL) {
+            CHECK(fwrite("abc", 1, 3, fp) == 3, "write UTF-8 path");
+            CHECK(tc_file_seek(fp, 1, SEEK_SET) == 0 && tc_file_tell(fp) == 1,
+                  "64-bit file positioning");
+            fclose(fp);
+            CHECK(tc_file_remove(unicode_path) == 0, "remove UTF-8 path");
+        }
+    }
+
     CHECK(remove(dst) == 0, "cleanup dst");
     CHECK(remove(dir) == 0, "cleanup nested");
     CHECK(remove("./_tc_test_tmp") == 0, "cleanup tmp");

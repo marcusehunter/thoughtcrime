@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 #define _POSIX_C_SOURCE 200809L
+#define _FILE_OFFSET_BITS 64
 
 #include "tc_platform.h"
 
@@ -80,6 +81,20 @@ tc_status tc_wall_time_sec(int64_t *out_sec) {
         return errno_to_status(errno);
     }
     *out_sec = (int64_t)ts.tv_sec;
+    return TC_OK;
+}
+
+tc_status tc_next_day_sec(int64_t now, int64_t *out_sec) {
+    time_t t = (time_t)now, next;
+    struct tm local;
+    if (!out_sec || (int64_t)t != now || !localtime_r(&t, &local)) return TC_ERR_INVALID;
+    if (local.tm_hour >= 4) local.tm_mday++;
+    local.tm_hour = 4;
+    local.tm_min = local.tm_sec = 0;
+    local.tm_isdst = -1;
+    next = mktime(&local);
+    if (next == (time_t)-1 || (int64_t)next <= now) return TC_ERR_IO;
+    *out_sec = (int64_t)next;
     return TC_OK;
 }
 
@@ -405,8 +420,8 @@ tc_status tc_lock_acquire(const char *path, int *out_fd) {
 }
 
 void tc_lock_release(int fd, const char *path) {
+    (void)path; /* Keep the inode stable across successive owners. */
     if (fd >= 0) close(fd);
-    if (path != NULL) (void)unlink(path);
 }
 
 tc_status tc_ipc_listen(const char *path, int *out_fd) {
@@ -473,7 +488,11 @@ int tc_ipc_write_all(int fd, const char *buf, size_t len) {
     size_t sent = 0;
     if (fd < 0 || buf == NULL) return -1;
     while (sent < len) {
+#ifdef MSG_NOSIGNAL
+        ssize_t n = send(fd, buf + sent, len - sent, MSG_NOSIGNAL);
+#else
         ssize_t n = write(fd, buf + sent, len - sent);
+#endif
         if (n <= 0) {
             if (n < 0 && errno == EINTR) continue;
             return -1;
@@ -505,4 +524,24 @@ int tc_ipc_wait_readable(const int *fds, int *ready, int count, int timeout_ms) 
 
 void tc_ipc_unlink(const char *path) {
     if (path != NULL) (void)unlink(path);
+}
+
+FILE *tc_file_open(const char *path, const char *mode) {
+    if (path == NULL || mode == NULL) return NULL;
+    return fopen(path, mode);
+}
+
+int tc_file_remove(const char *path) {
+    if (path == NULL) return -1;
+    return remove(path);
+}
+
+int tc_file_seek(FILE *file, int64_t offset, int origin) {
+    if (file == NULL) return -1;
+    return fseeko(file, (off_t)offset, origin);
+}
+
+int64_t tc_file_tell(FILE *file) {
+    if (file == NULL) return -1;
+    return (int64_t)ftello(file);
 }

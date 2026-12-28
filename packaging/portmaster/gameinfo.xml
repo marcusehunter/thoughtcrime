@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<gameList>
+  <game>
+    <path>./Thoughtcrime.sh</path>
+    <name>Thoughtcrime</name>
+    <desc>A lightweight music player.</desc>
+    <developer>Thoughtcrime Contributors</developer>
+    <genre>Music</genre>
+  </game>
+</gameList>

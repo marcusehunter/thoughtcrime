@@ -3,6 +3,9 @@
 
 #include "common/tc_version.h"
 
+#include <errno.h>
+#include <float.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -29,8 +32,10 @@ static int parse_long_strict(const char *s, long *out) {
     char *end = NULL;
     long v;
     if (s == NULL || s[0] == '\0') return 0;
+    if ((*s < '0' || *s > '9') && *s != '-') return 0;
+    errno = 0;
     v = strtol(s, &end, 10);
-    if (end == s || *end != '\0') return 0;
+    if (errno == ERANGE || end == s || *end != '\0') return 0;
     *out = v;
     return 1;
 }
@@ -38,9 +43,10 @@ static int parse_long_strict(const char *s, long *out) {
 static int parse_u64_strict(const char *s, uint64_t *out) {
     char *end = NULL;
     unsigned long long v;
-    if (s == NULL || s[0] == '\0' || s[0] == '-') return 0;
+    if (s == NULL || s[0] < '0' || s[0] > '9') return 0;
+    errno = 0;
     v = strtoull(s, &end, 10);
-    if (end == s || *end != '\0') return 0;
+    if (errno == ERANGE || end == s || *end != '\0') return 0;
     *out = (uint64_t)v;
     return 1;
 }
@@ -49,8 +55,10 @@ static int parse_float_strict(const char *s, float *out) {
     char *end = NULL;
     double v;
     if (s == NULL || s[0] == '\0') return 0;
+    errno = 0;
     v = strtod(s, &end);
-    if (end == s || *end != '\0') return 0;
+    if (errno == ERANGE || end == s || *end != '\0' ||
+        !isfinite(v) || v < -FLT_MAX || v > FLT_MAX) return 0;
     *out = (float)v;
     return 1;
 }
@@ -93,7 +101,7 @@ void tc_proto_handle(tc_player_state *s, const char *line,
             return;
         }
         snprintf(out->reply, sizeof(out->reply), "OK\t%d\t%s\t%s\n",
-                 TC_PROTO_VERSION, TC_MOART_NAME, TC_VERSION);
+                 TC_PROTO_VERSION, TC_MOTH_NAME, TC_VERSION);
     } else if (strcmp(cmd, "STATUS") == 0) {
         snprintf(out->reply, sizeof(out->reply),
                  "OK\t%s\t%u\t%llu\t%d\t%s\t%s\t%s\t%.2f\t%d\n",
@@ -112,7 +120,7 @@ void tc_proto_handle(tc_player_state *s, const char *line,
     } else if (strcmp(cmd, "PLAY") == 0) {
         if (nf >= 2) {
             uint64_t idx = 0;
-            if (!parse_u64_strict(f[1], &idx)) {
+            if (!parse_u64_strict(f[1], &idx) || idx > UINT32_MAX) {
                 set_err(out, "BAD_ARG", "invalid track index");
                 return;
             }
@@ -207,17 +215,19 @@ void tc_proto_handle(tc_player_state *s, const char *line,
         if (nf < 2) { set_err(out, "BAD_ARG", "expected add|clear|list"); return; }
         if (strcmp(f[1], "add") == 0 && nf >= 3) {
             uint64_t idx = 0;
-            if (!parse_u64_strict(f[2], &idx)) {
+            if (!parse_u64_strict(f[2], &idx) || idx > UINT32_MAX) {
                 set_err(out, "BAD_ARG", "invalid queue index");
                 return;
             }
             if (s->queue_count < TC_QUEUE_MAX) {
                 s->queue[s->queue_count++] = (uint32_t)idx;
+                out->state_dirty = 1;
             }
             snprintf(out->reply, sizeof(out->reply), "OK\t%u\n",
                      (unsigned int)s->queue_count);
         } else if (strcmp(f[1], "clear") == 0) {
             s->queue_count = 0;
+            out->state_dirty = 1;
             snprintf(out->reply, sizeof(out->reply), "OK\n");
         } else if (strcmp(f[1], "list") == 0) {
             size_t pos = (size_t)snprintf(out->reply, sizeof(out->reply), "OK\n");
@@ -242,6 +252,7 @@ void tc_proto_handle(tc_player_state *s, const char *line,
         for (i = 0; i < s->rating_count; i++) {
             if (s->ratings[i].track_id == tid) {
                 s->ratings[i].stars = (uint8_t)stars;
+                out->state_dirty = 1;
                 snprintf(out->reply, sizeof(out->reply), "OK\n");
                 return;
             }
@@ -250,7 +261,8 @@ void tc_proto_handle(tc_player_state *s, const char *line,
             s->ratings[s->rating_count].track_id = tid;
             s->ratings[s->rating_count].stars = (uint8_t)stars;
             s->rating_count++;
-        }
+            out->state_dirty = 1;
+        } else { set_err(out, "FULL", "rating list is full"); return; }
         snprintf(out->reply, sizeof(out->reply), "OK\n");
     } else if (strcmp(cmd, "BLOCK") == 0) {
         uint8_t scope = 0, until = 0;
@@ -266,11 +278,27 @@ void tc_proto_handle(tc_player_state *s, const char *line,
         if (strcmp(f[3], "today") == 0) until = 1;
         else if (strcmp(f[3], "never") == 0) until = 0;
         else { set_err(out, "BAD_ARG", "expected today|never"); return; }
-        if (s->block_count < TC_BLOCKS_MAX) {
-            s->blocks[s->block_count].scope = scope;
-            s->blocks[s->block_count].id = id;
-            s->blocks[s->block_count].until_tomorrow = until;
-            s->block_count++;
+        {
+            int64_t expiry = 0, now = 0;
+            uint32_t i;
+            if (until && (tc_wall_time_sec(&now) != TC_OK ||
+                          tc_next_day_sec(now, &expiry) != TC_OK)) {
+                set_err(out, "IO", "cannot determine next day");
+                return;
+            }
+            (void)tc_state_prune_blocks(s, now);
+            for (i = 0; i < s->block_count; i++) {
+                if (s->blocks[i].scope == scope && s->blocks[i].id == id) break;
+            }
+            if (i == TC_BLOCKS_MAX) {
+                set_err(out, "FULL", "block list is full");
+                return;
+            }
+            if (i == s->block_count) s->block_count++;
+            s->blocks[i].scope = scope;
+            s->blocks[i].id = id;
+            s->blocks[i].expires_at = expiry;
+            out->state_dirty = 1;
         }
         snprintf(out->reply, sizeof(out->reply), "OK\n");
     } else if (strcmp(cmd, "UNBLOCK") == 0) {
@@ -289,6 +317,7 @@ void tc_proto_handle(tc_player_state *s, const char *line,
             if (s->blocks[i].scope == scope && s->blocks[i].id == id) {
                 s->blocks[i] = s->blocks[s->block_count - 1u];
                 s->block_count--;
+                out->state_dirty = 1;
                 break;
             }
         }
@@ -296,6 +325,7 @@ void tc_proto_handle(tc_player_state *s, const char *line,
     } else if (strcmp(cmd, "MOOD") == 0) {
         if (nf >= 2 && strcmp(f[1], "clear") == 0) {
             s->mood_set = 0;
+            out->state_dirty = 1;
             snprintf(out->reply, sizeof(out->reply), "OK\n");
         } else {
             float e = 0.0f, b = 0.0f;
@@ -308,6 +338,7 @@ void tc_proto_handle(tc_player_state *s, const char *line,
             s->mood_set = 1;
             s->mood_energy = e;
             s->mood_brightness = b;
+            out->state_dirty = 1;
             snprintf(out->event, sizeof(out->event), "EV\tMOOD\t%.2f\t%.2f\n",
                      (double)e, (double)b);
             snprintf(out->reply, sizeof(out->reply), "OK\n");
