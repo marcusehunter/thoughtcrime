@@ -16,12 +16,14 @@ source "$controlfolder/control.txt" || exit 1
 get_controls
 GAMEDIR="/$directory/ports/thoughtcrime"
 cd "$GAMEDIR" || exit 1
-mkdir -p config state runtime music
+mkdir -p config state music
 export XDG_CONFIG_HOME="$GAMEDIR/config"
 export XDG_STATE_HOME="$GAMEDIR/state"
-export XDG_RUNTIME_DIR="$GAMEDIR/runtime"
+# The ports partition is often FAT, which cannot hold a socket.
+export XDG_RUNTIME_DIR=/tmp/thoughtcrime
+mkdir -p "$XDG_RUNTIME_DIR"
+chmod 700 "$XDG_RUNTIME_DIR"
 export SDL_GAMECONTROLLERCONFIG="${sdl_controllerconfig:-}"
-export LD_LIBRARY_PATH="$GAMEDIR/libs.${DEVICE_ARCH:-aarch64}:${LD_LIBRARY_PATH:-}"
 exec >>"$GAMEDIR/launch.log" 2>&1
 arch=${DEVICE_ARCH:-aarch64}
 case "$arch" in
@@ -43,7 +45,7 @@ if [ ! -f "$XDG_STATE_HOME/thoughtcrime/current" ]; then
     echo "Scanning music in $GAMEDIR/music"
     "${GAMEDIR}/mom.$arch" --scan "$GAMEDIR/music" || exit 1
 fi
-"${GAMEDIR}/moth.$arch" &
+"${GAMEDIR}/moth.$arch" --no-tray &
 daemon_pid=$!
 pm_platform_helper "$GAMEDIR/tpd.$arch"
 "${GAMEDIR}/tpd.$arch" --size 640x480

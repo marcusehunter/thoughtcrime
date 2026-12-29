@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# The one build image: Debian 13, with Nix for the pinned cross toolchains in
+# nix/flake.nix. Every ./build target except `raw` and `nix` runs in it.
+# Pin the base by digest with TC_BASE_IMAGE=docker.io/library/debian@sha256:...
+ARG BASE=docker.io/library/debian:trixie-slim
+FROM ${BASE}
+
+# Cross-built packages link against (or dlopen) libraries of the target
+# architecture, so those -dev packages come from Debian multiarch.
+# makepkg is its own binary package in newer pacman-package-manager releases.
+RUN set -e \
+    && for arch in arm64 armhf i386; do dpkg --add-architecture $arch; done \
+    && apt-get update \
+    && libs= \
+    && for arch in amd64 arm64 armhf i386; do \
+        for lib in libx11 libxext libxrandr libxcursor libxfixes libxi libxss \
+            libasound2 libpulse libwayland libxkbcommon libdrm libgbm libegl \
+            libgles; do libs="$libs $lib-dev:$arch"; done; \
+    done \
+    && makepkg= \
+    && if apt-cache show makepkg >/dev/null 2>&1; then makepkg=makepkg; fi \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates nix-bin \
+        build-essential cmake ninja-build pkg-config binutils dpkg-dev python3 \
+        gcc-aarch64-linux-gnu g++-aarch64-linux-gnu libc6-dev-arm64-cross \
+        gcc-i686-linux-gnu g++-i686-linux-gnu libc6-dev-i386-cross \
+        gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf libc6-dev-armhf-cross \
+        $libs \
+        clang libclang-rt-dev \
+        pacman-package-manager $makepkg libarchive-tools zstd fakeroot \
+        wget xz-utils bzip2 cpio rsync bc file git patch unzip perl gawk \
+        flex bison libssl-dev libelf-dev libncurses-dev qemu-system-x86 \
+        xvfb \
+    && rm -rf /var/lib/apt/lists/*
+
+# makepkg refuses to run as root.
+RUN useradd -m -s /bin/bash builder
+
+WORKDIR /work

@@ -1,5 +1,0 @@
-# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-FROM localhost/thoughtcrime-debian:13
-RUN apt-get update && apt-get install -y --no-install-recommends clang libclang-rt-dev \
-    && rm -rf /var/lib/apt/lists/*
-WORKDIR /work

@@ -60,4 +60,5 @@ paths, controls, rescanning and settings.
 
 Original Thoughtcrime code is licensed under **PolyForm Noncommercial 1.0.0**.
 See [LICENSE.md](LICENSE.md) and [NOTICE](NOTICE). Third-party libraries retain
-their own licenses in [third_party/licenses](third_party/licenses/).
+their own licenses in [third_party/licenses](third_party/licenses/). The embedded
+fonts are exempt too; see [third_party/licenses-exempt](third_party/licenses-exempt/EXEMPT.md).

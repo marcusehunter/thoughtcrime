@@ -1,58 +1,50 @@
 <!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
 # Thoughtcrime Progress
 
-- **Stage:** 10 (OS stub and hardening), implemented and smoke-tested.
-- **Done:**
-  - Stage 8 renames and Windows/PortMaster sources are in the working tree.
-  - Stage 9 Android foreground service, media session, audio focus,
-    app-private import and JNI playback bridge are implemented. An unsigned
-    arm64 APK was assembled and its archive checked.
-  - Connected desktop protocol commands to the audio engine and shared the
-    library selection and smart playback helpers with Android.
-  - Added parser fuzzing, a 10,000-track search benchmark and a pinned
-    Buildroot QEMU external tree with framebuffer and evdev output.
-  - Rootless Podman works. The Android SDK is available at
-    `~/.local/share/thoughtcrime-android-sdk`.
-- **Verification:**
-  - ASan/UBSan unit tests passed, including virtual-device playback and
-    rating/block persistence and expiry.
-  - A seeded 60-second parser fuzz run completed 171,391 inputs without a
-    reported sanitizer error. A further 21-second run after persistence
-    changes completed 47,436 inputs. A 32-second run covering the MP3,
-    WAV and FLAC scan paths completed 2,038 inputs. Longer campaigns remain
-    necessary.
-  - Arch, Windows and PortMaster x86_64 builds succeeded. The Windows archive
-    passed its system-DLL dependency check. The unsigned Android arm64 APK
-    includes license texts. All generated package checksums passed.
-  - The portable x86_64 binaries passed the glibc symbol check. Their highest
-    required symbol was GLIBC_2.29. Arch and portable builds include X11
-    support.
-  - The latest Release search benchmark measured 0.50 ms median and
-    0.83 ms p95 with 10,000 generated tracks on this host.
-  - A five-second idle sample in the Debian container with a synthetic
-    10,000-track library measured 848 KiB private memory for `moth`,
-    8,880 KiB for `tpd`, and 0.0% CPU for both. This sample used Xvfb
-    and a headless daemon on x86_64.
-  - The Buildroot x86_64 image built offline and passed checksum checks.
-    QEMU booted `moth` and `tpd`. The framebuffer was inspected through
-    QEMU screenshots, and a simulated Tab key changed the selected tab.
+- **Stage:** 10, plus a review pass (2026-12-29): rename, background daemon,
+  usable player window, one build image. Stage 11 (Cardputer) not started.
+- **Done this pass:**
+  - Ministry of Music renamed to Ministry of Metadata.
+  - `tpd` starts `moth` detached; `moth` has a tray icon, `--detach`,
+    `--stop` and clean signal handling; the player or the user can stop it.
+  - `tpd` could only draw the library before; it is now a usable player.
+  - Fixed: NEXT ignored shuffle, TOP and WHY were stubs, album shuffle ran in
+    file order, seeking reported position 0.
+  - All container targets use one Debian 13 + Nix image. Fixed: portable and
+    PortMaster builds did not target an old glibc; PortMaster lacked headers
+    for its only video driver; ARM and 32-bit x86 Debian packages had no ALSA
+    or X11.
+- **Verification (2026-12-29):** Debian 13 and the Nix cache were unreachable,
+  so the Containerfile was built on an Ubuntu 24.04 stand-in.
+  - In it: ASan/UBSan tests, all four Debian packages, the Arch packages, a
+    61-second fuzz run (24,499 inputs) and the search benchmark (0.33 ms
+    median, 10,000 tracks) succeeded.
+  - Portable and PortMaster compile steps ran in it with zig 0.13 from PyPI;
+    highest glibc symbol 2.29. Tests passed on x86_64, and under QEMU on arm64
+    and arm. The portable player started its daemon under Xvfb.
+  - The tray was tested over a private D-Bus with a test watcher, not on a
+    real desktop.
+  - Windows x86_64 cross-compiled with Ubuntu's MinGW; nothing was run.
 - **Open problems:**
-  - Windows and PortMaster hardware checks remain unverified.
-    Windows global media keys and a real 640×480 PortMaster screenshot
-    remain outstanding.
-  - Android device playback, media controls, import, block expiry and
-    other ABIs remain unverified.
-  - Android currently uses the in-process JNI command bridge. The
-    app-private Unix socket specified for external protocol clients remains
-    unimplemented.
-  - FLAC CPU on Cortex-A35 remains unmeasured. Repeat memory and idle
-    measurements on target hardware. See [Testing](TESTING.md).
-- **Next:** Review the hardware checklist. Stage 11 is optional and has not
-  been started. Changes are written directly to the working tree.
-- **Spec changes:** Use `mom` (Ministry of Metadata), `moth` (Ministry of
-  Truth, Heightened), and `prefd`. The daemon reads legacy `moart.conf` if
-  `moth.conf` is absent. Android builds require a user-installed SDK and
-  NDK. Licenses, signing and publishing remain manual.
+  - Not run since the container change: `./build portable`, `portmaster`,
+    `windows` and `android` through their Nix shells, and `os`.
+  - No check on Windows, Android or handheld hardware, or a real Debian 13.
+  - No CJK glyphs in the player font.
+  - Per-item mood override and mood journeys are not implemented. The queue
+    cannot remove a single entry. TOP gives one item per category per time
+    block.
+  - Android still uses the in-process JNI bridge, not the specified socket.
+  - FLAC CPU on Cortex-A35 is unmeasured.
+- **Next:** run every `./build` target on a real host, then the hardware
+  checklist in [Testing](TESTING.md). Choose quality-of-life items. Stage 11
+  is optional; ask first.
+- **Changes to the spec:** `mom` (Ministry of Metadata), `moth` (Ministry of
+  Truth, Heightened) and `prefd`; `moart.conf` is read if `moth.conf` is
+  absent. One Debian 13 + Nix image instead of per-distribution containers.
+  zig cc with glibc 2.30 instead of a Debian 11 snapshot. A DejaVu fallback
+  font covers Greek and Cyrillic. The licences of the embedded fonts are in
+  `third_party/licenses-exempt/`, exempt from PolyForm. Android needs a
+  user-installed SDK and NDK. Licenses, signing and publishing stay manual.
 
 ## Log
 

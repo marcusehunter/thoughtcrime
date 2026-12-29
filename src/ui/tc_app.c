@@ -476,7 +476,6 @@ static void back(tc_app *a) {
     } else if (a->model.active_tab != TC_TAB_LIBRARY) {
         set_tab(a, TC_TAB_LIBRARY);
     } else if (a->model.layout != TC_LAYOUT_DESKTOP &&
-               a->model.active_pane != TC_PANE_TRACK &&
                a->model.active_pane != TC_PANE_GENRE) {
         tc_model_pane_prev(&a->model);
     } else {

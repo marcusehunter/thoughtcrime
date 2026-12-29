@@ -2,7 +2,8 @@
 # Pinned Third-Party Libraries
 
 All third-party code keeps its own license and is exempt from PolyForm
-Noncommercial 1.0.0. License texts live in `third_party/licenses/`.
+Noncommercial 1.0.0. License texts live in `third_party/licenses/`, and those of the embedded fonts in
+`third_party/licenses-exempt/`.
 
 | Library | Version / Commit | License | Source |
 | --- | --- | --- | --- |
@@ -16,3 +17,5 @@ Noncommercial 1.0.0. License texts live in `third_party/licenses/`.
 | `lvgl` | `v9.6.1` | MIT | `github.com/lvgl/lvgl` |
 | `sdl2` | `release-2.32.4` | zlib | `github.com/libsdl-org/SDL` |
 | DejaVu Sans (`fonts/tc_font_ext.c`, generated with `lv_font_conv` 1.5.3) | `2.37` | Bitstream Vera (permissive), DejaVu changes public domain | `dejavu-fonts.github.io` |
+| Montserrat Medium, in LVGL's built-in font | as shipped with `lvgl` `v9.6.1` | SIL OFL 1.1 | `github.com/JulietaUla/Montserrat` |
+| Font Awesome Free icons, in LVGL's built-in fonts | 5, as shipped with `lvgl` `v9.6.1` | SIL OFL 1.1 | `fontawesome.com` |

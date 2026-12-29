@@ -1,12 +1,14 @@
 <!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
 # Building Thoughtcrime
 
-The default release and verification builds use **rootless Podman** with a
-Debian 13 base. Dependencies are fetched first, then compilation runs with
-`--network none`. `./build raw` compiles on the host and `./build nix` uses the
-Nix flake environment. Android also requires a
-user-installed and licensed SDK and NDK. QEMU is needed to boot the system
-image, and foreign-architecture containers may require binfmt emulation.
+Release and test builds run in **rootless Podman**, all in one image:
+Debian 13 with Nix (`packaging/containers/Containerfile`). Native Linux
+packages use Debian's own compilers; portable, PortMaster, Windows and Android
+builds use the toolchains pinned in `nix/flake.nix`. Dependencies are fetched
+first, then compilation runs with `--network none`. `./build raw` compiles on
+the host and `./build nix` uses the Nix flake directly. Android also requires
+a user-installed and licensed SDK and NDK. QEMU is needed to boot the system
+image. No target needs a foreign-architecture container or binfmt.
 
 ## Quick start
 
@@ -45,15 +47,22 @@ Use `./build test` for the sanitizer test suite. To verify release files, run
 
 ## Targets
 
-| Target | Output | Available architectures | Verification |
+| Target | Output | Available architectures | Last verification (2026-12-29) |
 | --- | --- | --- | --- |
-| `debian` | Split `.deb` packages | `x86`, `x86_64`, `arm`, `arm64` | x86_64 and arm64 built |
-| `arch` | `PKGBUILD`, `.SRCINFO`, packages | `x86_64` | Built |
-| `portable` | Raw binaries | `x86_64` | Built and glibc checked |
-| `portmaster` | Port ZIP | `x86_64`, `arm`, `arm64` | x86_64 built; hardware checks pending |
-| `windows` | ZIP with executables | `x86`, `x86_64`, `arm64` | x86_64 built; Windows checks pending |
-| `android` | Unsigned APK | `x86`, `x86_64`, `arm`, `arm64` | arm64 assembled; device checks pending |
-| `os` | Kernel and root filesystem | `x86_64` | QEMU boot smoke-tested |
+| `debian` | Split `.deb` packages | `x86`, `x86_64`, `arm`, `arm64` | All four built on the stand-in image (below) |
+| `arch` | `PKGBUILD`, `.SRCINFO`, packages | `x86_64` | Built with Debian-style `makepkg` on the stand-in |
+| `portable` | Raw binaries | `x86_64` | Compile script run; glibc, tests and UI checked |
+| `portmaster` | Port ZIP | `x86_64`, `arm`, `arm64` | Compile script run; tests run (ARM under QEMU); no hardware |
+| `windows` | ZIP with executables | `x86`, `x86_64`, `arm64` | x86_64 cross-compiled with MinGW outside Nix; never run |
+| `android` | Unsigned APK | `x86`, `x86_64`, `arm`, `arm64` | Not rebuilt since the container change |
+| `os` | Kernel and root filesystem | `x86_64` | Not rebuilt since the container change |
+
+**The stand-in.** The 2026-12-29 checks could not download `debian:trixie-slim`
+or reach the Nix binary cache. `./build test`, `debian`, `arch`, `fuzz` and
+`measure` ran in the Containerfile built on Ubuntu 24.04
+(`TC_BASE_IMAGE`). The compile steps of `portable` and `portmaster` ran in
+that image with zig 0.13 from PyPI. Run each target once on a real Debian 13
+base before relying on it.
 
 Ubuntu, Fedora, RHEL and openSUSE are listed in the build menu but their
 packaging targets are not yet ported. AppImage output and the optional
@@ -70,7 +79,8 @@ an individual target only when you want every architecture it dispatches.
 Each Linux package target splits Thoughtcrime into two packages:
 
 - `thoughtcrime`: `mom`, `moth`, `tpd`, desktop entry, icon, systemd user
-  unit (`moth.service`), `LICENSE.md`, `NOTICE`, and `third_party/licenses/`.
+  unit (`moth.service`), `LICENSE.md`, `NOTICE`, and the texts in `third_party/licenses/` and
+  `third_party/licenses-exempt/`.
 - `prefd`: `prefd`, desktop entry,
   `LICENSE.md`, and `NOTICE`.
 
@@ -86,16 +96,30 @@ that embeds non-deterministic metadata is reported here.
 
 ## Offline compilation and caches
 
-- Persistent container images are reused by Podman.
-- Nix cross-builds use a persistent Podman volume (`thoughtcrime-nix-store`)
-  and the pinned nixpkgs revision in `packaging/windows/flake.nix`.
-- `./build` fetches base images/inputs first, then compiles inside
+- The image is tagged with a hash of the Containerfile and base image, so it
+  is reused until one of them changes.
+- `TC_BASE_IMAGE=docker.io/library/debian@sha256:...` pins the base by digest.
+  The default, `debian:trixie-slim`, moves as Debian releases updates.
+- Nix toolchains live in the Podman volumes `thoughtcrime-nix13` and
+  `thoughtcrime-flake-cache`. The nixpkgs revision is pinned in
+  `nix/flake.nix`. Older `thoughtcrime-*` images and volumes can be removed.
+- `./build` fetches base images and inputs first, then compiles inside
   `podman run --network none`.
 
-## Portable glibc check
+## Portable binaries
 
-`portable` builds inspect dynamic ELF binaries with `readelf -V` and fail if
-any required `GLIBC_*` symbol version is newer than `2.30`.
+`portable` and `portmaster` compile with `zig cc` against glibc 2.30
+(`packaging/zig-build.sh`), so the build host's newer C library does not
+matter. `packaging/check-elf.sh` fails the build if a program needs a newer
+glibc, or any library besides the C library. Sound and video libraries are
+loaded only when present.
+
+## Debian cross packages
+
+The `x86`, `arm` and `arm64` packages use Debian's cross compilers and the
+multiarch `-dev` packages of the target. The build fails if SDL ends up without
+ALSA, PulseAudio, X11, Wayland or KMSDRM. Opus intrinsics are off for `armhf`,
+which does not assume NEON.
 
 ## Running unit tests
 
@@ -112,8 +136,7 @@ Windows builds use Nix MinGW-w64 cross shells. The ARM64 shell selects UCRT.
 Fetching runs before the network-disabled build. The MinGW build disables
 Opus's stack-protector and fortify options to avoid linking GCC's
 GPL-licensed libssp. The archive check rejects unexpected runtime DLLs.
-PortMaster builds run a native Debian image for each
-architecture. Foreign images require working binfmt emulation.
+PortMaster builds cross-compile with zig; no foreign container is used.
 
 The PortMaster package is a draft. The PortMaster submission guide requires a
 640×480 screenshot, which still needs to be captured from a working build.
@@ -210,19 +233,12 @@ require measurements on the corresponding hardware.
 
 ## Known working tool versions
 
-The container build environment is Debian 13 (Trixie), from the
-`debian:trixie-slim` image. Package versions are resolved from the Debian 13
-repositories when the image is built, so they can advance over time. Core
-packages include GCC/G++, CMake, dpkg-dev and binutils. The UI build also uses
-SDL2 and the X11, Wayland and audio development packages declared in
-`packaging/containers/Containerfile.debian`.
-
-The Nix flake is pinned to nixpkgs 25.05. Use Nix with flake support. The
-container cross-build environments currently pin Nix 2.24.11. Android builds
-require SDK platform 35, build-tools 35.0.0 and NDK 27.2.12479018. The Android
-app minimum is API 33. The OS image uses Buildroot 2025.02.1. These are the
-versions represented by the current build scripts. No blanket claim is made
-that every target architecture has been built or tested.
+The image installs its packages (GCC, CMake, dpkg-dev, Nix, makepkg, clang and
+the X11, Wayland and audio development files) from Debian 13 when it is built,
+so their versions can advance over time. The Nix flake pins nixpkgs revision
+`50ab793786d9`, which provides zig 0.13 and the MinGW toolchains. Android
+builds require SDK platform 35, build-tools 35.0.0 and NDK 27.2.12479018. The
+Android app minimum is API 33. The OS image uses Buildroot 2025.02.1.
 
 On a Debian 13 host, `./build deps` installs the native build prerequisites
 with apt. Review the package list in the script before running it. Then use

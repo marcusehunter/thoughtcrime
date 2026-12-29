@@ -12,6 +12,19 @@ Stop the old daemon before starting the renamed one and rename the old
 systemd user unit and configuration as appropriate. The socket and lock
 names have changed to `moth.sock` and `moth.lock`.
 
+## Changes since this plan
+
+These override the text below.
+
+- All container targets use one image, Debian 13 with Nix, instead of one
+  container per distribution. Arch packages are made with Debian's `makepkg`.
+  Portable and PortMaster builds use `zig cc` against glibc 2.30 instead of a
+  Debian 11 snapshot.
+- The embedded fonts' licences are in `third_party/licenses-exempt/` and are
+  exempt from PolyForm.
+- The player starts the daemon when needed. The daemon runs detached, has a
+  tray icon, and stops when the player or the user asks it to.
+
 ## How to use this
 
 Save this document in the project as the spec, then give Antigravity the one prompt at the end. The music player is called **Thoughtcrime**.

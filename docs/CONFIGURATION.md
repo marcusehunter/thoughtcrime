@@ -48,20 +48,42 @@ Use `moth --help`, `tpd --help` and `mom --help` for the available options.
 `--headless` is intended for non-interactive testing. The daemon's headless
 mode uses a null audio output.
 
+## Running the player and daemon
+
+Start `tpd`. If no daemon is running it starts `moth` from the same directory
+(or from `PATH`), detached, so closing the window leaves the music playing.
+Stop the daemon with the player's "Quit daemon" button or Ctrl+Q, with the
+tray icon's "Quit daemon", or with `moth --stop`. To have the daemon exit
+when the last player window closes, set `stop_with_player = 1` under
+`[daemon]` in `moth.conf`. `tray = 0` hides the tray icon. The other daemon
+options are listed in [API.md](API.md).
+
 ## Player controls
 
 | Action | Keyboard | Controller |
 | --- | --- | --- |
-| Move selection | Up or Down | D-pad Up or Down |
-| Play selection | Enter | A |
-| Change tab | Tab | Left or right shoulder |
-| Toggle playback | Media play key | Start |
-| Skip or go back | Media next or previous key | |
-| Close player | Escape | |
+| Move | Arrow keys, Page Up, Page Down | D-pad |
+| Play or choose | Enter | A |
+| Back or close menu | Escape, Backspace | B |
+| Change tab | Tab, Shift+Tab | Shoulder buttons |
+| Open the Mood tab | | Back / Select |
+| Play or pause | Space, media play | Start |
+| Next, previous | N, P, media keys | |
+| Seek back, forward | [ and ] | |
+| Volume | - and = | |
+| Search | / or Ctrl+F | |
+| Add to queue | Q | X |
+| Rate | R | Y |
+| Track menu | M, menu key | |
+| Why this track | W | |
+| Shuffle, repeat mode | S, E | Left, right stick click |
+| Lift | L | |
+| Stop the daemon and close | Ctrl+Q | |
 
-The player also handles the media stop key. Media keys are handled while the
-player window has focus. Controller mappings depend on the device and SDL
-configuration.
+With a mouse, double-click a track to play it, right-click it for its menu,
+click or drag the seek and volume bars, and click the Mood pad to set a mood.
+Media keys work while the player window has focus; the Linux tray menu works
+from anywhere. Controller mappings depend on the device and SDL configuration.
 
 ## File locations
 
@@ -187,9 +209,10 @@ daemon's log for the affected lines.
 ### Windows
 
 Extract the release archive to a writable location. Run `mom.exe` with
-`--scan` and your music directory, then start `moth.exe` and `tpd.exe` from
-separate terminals. Use quoted paths for directories containing spaces.
-The player uses a local named pipe. Global media keys are not implemented.
+`--scan` and your music directory, then start `tpd.exe`, which starts
+`moth.exe` from the same directory. Use quoted paths for directories
+containing spaces. The player uses a local named pipe. Global media keys are
+not implemented.
 
 ### PortMaster
 

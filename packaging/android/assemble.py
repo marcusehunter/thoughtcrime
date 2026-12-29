@@ -19,7 +19,8 @@ with zipfile.ZipFile(base) as source, zipfile.ZipFile(output, "w") as target:
     entries += [(f"assets/licenses/{name}", root / name)
                 for name in ("LICENSE.md", "NOTICE")]
     entries += [(f"assets/licenses/{path.name}", path)
-                for path in sorted((root / "third_party/licenses").iterdir())
+                for folder in ("licenses", "licenses-exempt")
+                for path in sorted((root / "third_party" / folder).iterdir())
                 if path.is_file()]
     for name, path in sorted(entries):
         info = zipfile.ZipInfo(name, stamp)

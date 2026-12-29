@@ -6,3 +6,7 @@ See LICENSE.md for the full, unchanged license text.
 
 Third-party libraries keep their own licenses and are exempt from PolyForm
 Noncommercial 1.0.0. Their license texts are stored in third_party/licenses/.
+
+The embedded fonts (DejaVu Sans, Montserrat and Font Awesome Free) are also
+exempt from PolyForm Noncommercial 1.0.0. Their license texts are stored in
+third_party/licenses-exempt/.

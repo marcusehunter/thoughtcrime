@@ -18,6 +18,6 @@ define THOUGHTCRIME_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 $(@D)/LICENSE.md $(TARGET_DIR)/usr/share/licenses/thoughtcrime/LICENSE.md
 	$(INSTALL) -D -m 0644 $(@D)/NOTICE $(TARGET_DIR)/usr/share/licenses/thoughtcrime/NOTICE
 	mkdir -p $(TARGET_DIR)/usr/share/licenses/thoughtcrime/third_party
-	cp -a $(@D)/third_party/licenses/. $(TARGET_DIR)/usr/share/licenses/thoughtcrime/third_party/
+	cp -a $(@D)/third_party/licenses/. $(@D)/third_party/licenses-exempt/. $(TARGET_DIR)/usr/share/licenses/thoughtcrime/third_party/
 endef
 $(eval $(cmake-package))

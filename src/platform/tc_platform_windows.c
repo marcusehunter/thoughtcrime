@@ -711,12 +711,19 @@ static void tray_run(struct tc_tray *t, int item) {
         argv[1] = NULL;
         (void)tc_spawn_detached(argv, NULL);
     } else {
-        /* A private client: the slot table belongs to the daemon thread. */
+        /* A private client: the slot table belongs to the daemon thread.
+         * CallNamedPipe would need a message pipe; ours carries bytes. */
         char reply[512];
-        DWORD got = 0;
-        (void)CallNamedPipeW(t->pipe, (void *)tray_commands[item],
-                             (DWORD)strlen(tray_commands[item]), reply,
-                             sizeof(reply), &got, 2000);
+        DWORD n = 0;
+        HANDLE h;
+        if (!WaitNamedPipeW(t->pipe, 2000)) return;
+        h = CreateFileW(t->pipe, GENERIC_READ | GENERIC_WRITE, 0, NULL,
+                        OPEN_EXISTING, 0, NULL);
+        if (h == INVALID_HANDLE_VALUE) return;
+        if (WriteFile(h, tray_commands[item],
+                      (DWORD)strlen(tray_commands[item]), &n, NULL))
+            (void)ReadFile(h, reply, sizeof(reply), &n, NULL);
+        CloseHandle(h);
     }
 }
 
