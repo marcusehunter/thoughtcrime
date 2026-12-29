@@ -32,7 +32,7 @@ int main(int argc, char **argv) {
         }
         if (strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "-h") == 0) {
             puts("Usage: " TC_MOM_NAME " [--scan <music_dir> [--out <state_dir>] | --version | --help]");
-            puts(TC_APP_NAME " Ministry of Music (library scanner).");
+            puts(TC_APP_NAME " Ministry of Metadata (library scanner).");
             return 0;
         }
         if (strcmp(argv[i], "--scan") == 0 && i + 1 < argc) {

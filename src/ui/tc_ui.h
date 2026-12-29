@@ -15,8 +15,6 @@
  */
 
 #include "common/tc_library.h"
-#include "ui/tc_client.h"
-#include "ui/tc_model.h"
 
 typedef struct tc_ui_opts {
     int width;
@@ -26,11 +24,6 @@ typedef struct tc_ui_opts {
     const char *screenshot_path;
     int headless;
 } tc_ui_opts;
-
-/* Renders a full Thoughtcrime frame to an XRGB8888 pixel buffer. */
-void tc_ui_render_software(const tc_ui_model *m, const tc_library *lib,
-                           const char *now_playing, uint32_t *fb,
-                           int fb_w, int fb_h);
 
 /* Saves an XRGB8888 pixel buffer as an uncompressed 24-bit BMP. */
 tc_status tc_ui_save_bmp(const char *path, const uint32_t *fb, int w, int h);

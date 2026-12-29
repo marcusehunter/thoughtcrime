@@ -8,6 +8,8 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
+#include <signal.h>
+#include <sys/wait.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -544,4 +546,100 @@ int tc_file_seek(FILE *file, int64_t offset, int origin) {
 int64_t tc_file_tell(FILE *file) {
     if (file == NULL) return -1;
     return (int64_t)ftello(file);
+}
+
+void tc_sleep_ms(unsigned int ms) {
+    struct timespec ts;
+    ts.tv_sec = (time_t)(ms / 1000u);
+    ts.tv_nsec = (long)(ms % 1000u) * 1000000L;
+    while (nanosleep(&ts, &ts) != 0 && errno == EINTR) {}
+}
+
+void tc_sibling_program(const char *name, char *out, size_t cap) {
+    char self[1024];
+    ssize_t n = readlink("/proc/self/exe", self, sizeof(self) - 1u);
+    (void)snprintf(out, cap, "%s", name);
+    if (n > 0) {
+        char *slash, *suffix, path[1280];
+        int len;
+        self[n] = '\0';
+        slash = strrchr(self, '/');
+        if (slash == NULL) return;
+        *slash = '\0';
+        suffix = strchr(slash + 1, '.'); /* PortMaster: tpd.aarch64 */
+        len = snprintf(path, sizeof(path), "%s/%s%s%s", self, name,
+                       suffix ? "." : "", suffix ? suffix + 1 : "");
+        if (len > 0 && (size_t)len < sizeof(path) && access(path, X_OK) == 0)
+            (void)snprintf(out, cap, "%s", path);
+    }
+}
+
+tc_status tc_spawn_detached(const char *const argv[], const char *log_path) {
+    int report[2], err = 0;
+    ssize_t n;
+    pid_t pid;
+    if (argv == NULL || argv[0] == NULL || pipe(report) != 0) return TC_ERR_IO;
+    (void)fcntl(report[1], F_SETFD, FD_CLOEXEC);
+    pid = fork();
+    if (pid < 0) {
+        close(report[0]);
+        close(report[1]);
+        return TC_ERR_IO;
+    }
+    if (pid == 0) {
+        /* Double fork: the program is adopted by init and has no terminal. */
+        int fd, null_fd, log_fd = -1;
+        long max_fd;
+        if (setsid() < 0) _exit(1);
+        pid = fork();
+        if (pid != 0) _exit(pid < 0 ? 1 : 0);
+        null_fd = open("/dev/null", O_RDWR);
+        if (log_path) log_fd = open(log_path, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+        if (null_fd >= 0) {
+            (void)dup2(null_fd, 0);
+            (void)dup2(null_fd, 1);
+            (void)dup2(log_fd >= 0 ? log_fd : null_fd, 2);
+        }
+        max_fd = sysconf(_SC_OPEN_MAX);
+        if (max_fd < 0 || max_fd > 1024) max_fd = 1024;
+        for (fd = 3; fd < (int)max_fd; fd++)
+            if (fd != report[1]) close(fd);
+        execvp(argv[0], (char *const *)argv);
+        err = errno;
+        n = write(report[1], &err, sizeof(err));
+        _exit(n < 0 ? 126 : 127);
+    }
+    close(report[1]);
+    while (waitpid(pid, NULL, 0) < 0 && errno == EINTR) {}
+    do { n = read(report[0], &err, sizeof(err)); } while (n < 0 && errno == EINTR);
+    close(report[0]);
+    return n == 0 ? TC_OK : errno_to_status(err);
+}
+
+static int quit_pipe[2] = { -1, -1 };
+
+static void on_quit_signal(int sig) {
+    int saved = errno;
+    ssize_t n = write(quit_pipe[1], "q", 1);
+    (void)sig;
+    (void)n;
+    errno = saved;
+}
+
+int tc_quit_signal_fd(void) {
+    struct sigaction sa;
+    if (quit_pipe[0] >= 0) return quit_pipe[0];
+    if (pipe(quit_pipe) != 0) return -1;
+    (void)fcntl(quit_pipe[0], F_SETFD, FD_CLOEXEC);
+    (void)fcntl(quit_pipe[1], F_SETFD, FD_CLOEXEC);
+    (void)fcntl(quit_pipe[1], F_SETFL, O_NONBLOCK);
+    memset(&sa, 0, sizeof(sa));
+    sigemptyset(&sa.sa_mask);
+    sa.sa_handler = on_quit_signal;
+    (void)sigaction(SIGINT, &sa, NULL);
+    (void)sigaction(SIGTERM, &sa, NULL);
+    (void)sigaction(SIGHUP, &sa, NULL);
+    sa.sa_handler = SIG_IGN;
+    (void)sigaction(SIGPIPE, &sa, NULL);
+    return quit_pipe[0];
 }

@@ -18,6 +18,13 @@
         }                                                                \
     } while (0)
 
+/* One protocol line, as the daemon executes it. */
+static void run(tc_playback *p, const char *line, tc_proto_result *result) {
+    tc_player_state before = p->state;
+    tc_proto_handle(&p->state, line, NULL, NULL, result);
+    tc_playback_apply(p, &before, line, result);
+}
+
 static void write_u16_le(uint8_t *p, uint16_t v) {
     p[0] = (uint8_t)(v & 0xFFu);
     p[1] = (uint8_t)((v >> 8) & 0xFFu);
@@ -214,15 +221,47 @@ int test_audio_engine_all(void) {
                 tc_proto_handle(&playback.state, "SEEK\t100", NULL, NULL, &result);
                 tc_playback_apply(&playback, &before, "SEEK\t100", &result);
                 CHECK(strcmp(result.reply, "OK\t100\n") == 0, "seek through virtual device");
+                CHECK(atomic_load(&playback.engine.rendered_frames) - playback.position_frames >=
+                      playback.engine.out_rate / 10u, "position continues from the seek");
                 before = playback.state;
                 tc_proto_handle(&playback.state, "STOP", NULL, NULL, &result);
                 tc_playback_apply(&playback, &before, "STOP", &result);
                 CHECK(playback.device == NULL, "stop virtual device");
+
+                /* NEXT and PREV follow the play order, not index +/- 1. */
+                run(&playback, "SHUFFLE\toff", &result);
+                run(&playback, "PLAY\t0", &result);
+                run(&playback, "NEXT", &result);
+                CHECK(strcmp(result.reply, "OK\t1\n") == 0, "next in order");
+                run(&playback, "NEXT", &result);
+                CHECK(strncmp(result.reply, "ERR\tNOT_FOUND", 13) == 0 &&
+                      playback.state.current_idx == 1, "next at end without repeat");
+                run(&playback, "PREV", &result);
+                CHECK(strcmp(result.reply, "OK\t0\n") == 0, "previous from history");
+                run(&playback, "SHUFFLE\tsmart", &result);
+                run(&playback, "NEXT", &result);
+                CHECK(playback.state.current_idx != 0 &&
+                      (playback.source == TC_SRC_SMART ||
+                       playback.source == TC_SRC_CONTROL), "next uses smart shuffle");
+                run(&playback, "WHY", &result);
+                CHECK(strstr(result.reply, "weight\t") != NULL, "why has factors");
+                run(&playback, "TOP\t0", &result);
+                CHECK(strncmp(result.reply, "OK\nblock\t0\n", 11) == 0, "top block");
+                run(&playback, "TOP", &result);
+                CHECK(strncmp(result.reply, "OK\nblock\t", 9) == 0, "top now");
+                run(&playback, "TOP\t12", &result);
+                CHECK(strncmp(result.reply, "ERR\tBAD_ARG", 11) == 0, "top bad block");
+                run(&playback, "PREV", &result);
+                CHECK(strcmp(result.reply, "OK\t0\n") == 0, "previous after shuffle");
+                run(&playback, "SHUFFLE\talbum", &result);
+                run(&playback, "NEXT", &result);
+                CHECK(strcmp(result.reply, "OK\t1\n") == 0, "album shuffle continues the album");
                 tc_playback_close(&playback);
             } else {
                 CHECK(0, "initialize playback");
             }
             (void)remove("./_tc_playback_tmp/current");
+            (void)remove("./_tc_playback_tmp/events.log");
             (void)remove("./_tc_playback_tmp/library-1.tclib");
             (void)remove(dir);
         }

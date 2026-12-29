@@ -15,6 +15,7 @@
 typedef struct tc_client {
     int fd;
     int subscribed;
+    int is_player; /* said HELLO as a player window */
     char buf[TC_PROTO_LINE_MAX];
     size_t len;
     int overflow;
@@ -31,6 +32,8 @@ typedef struct tc_daemon {
     char lock_path[1280];
     int listen_fd;
     int lock_fd;
+    int running;
+    tc_tray *tray;
     tc_client clients[MAX_CLIENTS];
 } tc_daemon;
 
@@ -74,40 +77,135 @@ static void broadcast_event(tc_daemon *d, const char *ev) {
     }
 }
 
+/* Runs one protocol line, from a client or the tray. */
+static void execute(tc_daemon *d, const char *line, tc_proto_result *res) {
+    tc_player_state before = d->state;
+    tc_proto_handle(&d->state, line, reload_configs, d, res);
+    d->playback.state = d->state;
+    if (res->reload) {
+        d->playback.state.play_state = TC_PLAY_STOPPED;
+        d->playback.state.pos_ms = 0;
+        tc_playback_apply(&d->playback, &before, "STOP", res);
+        d->playback.config = d->cfg;
+        tc_engine_set_rg(&d->playback.engine, (tc_rg_mode)d->cfg.rg_mode,
+                         d->cfg.preamp_db, d->cfg.clip_prevent);
+        (void)tc_playback_load_library(&d->playback);
+    } else {
+        tc_playback_apply(&d->playback, &before, line, res);
+    }
+    d->state = d->playback.state;
+    if (res->state_dirty) (void)tc_state_save_atomic(&d->state, d->state_path);
+    if (res->event[0] != '\0') broadcast_event(d, res->event);
+    if (res->quit) d->running = 0;
+}
+
+static void open_player(const tc_daemon *d) {
+    char tpd[1280];
+    const char *argv[4];
+    tc_sibling_program(TC_TPD_NAME, tpd, sizeof(tpd));
+    argv[0] = tpd;
+    argv[1] = "--socket";
+    argv[2] = d->socket_path;
+    argv[3] = NULL;
+    if (tc_spawn_detached(argv, NULL) != TC_OK)
+        fprintf(stderr, "%s: cannot start %s\n", TC_MOTH_NAME, TC_TPD_NAME);
+}
+
+static void run_tray(tc_daemon *d) {
+    const char *command;
+    while (d->running && (command = tc_tray_dispatch(d->tray)) != NULL) {
+        if (command[0] == '@') {
+            open_player(d);
+        } else {
+            tc_proto_result res;
+            execute(d, command, &res);
+        }
+    }
+}
+
 static void drop_client(tc_client *c) {
     if (c->fd >= 0) tc_ipc_close(c->fd);
     memset(c, 0, sizeof(*c));
     c->fd = -1;
 }
 
+static void close_client(tc_daemon *d, tc_client *c) {
+    int was_player = c->is_player;
+    int i;
+    drop_client(c);
+    if (!was_player || !d->cfg.stop_with_player) return;
+    for (i = 0; i < MAX_CLIENTS; i++)
+        if (d->clients[i].fd >= 0 && d->clients[i].is_player) return;
+    d->running = 0;
+}
+
+static void read_client(tc_daemon *d, tc_client *c) {
+    char tmp[1024];
+    int n = tc_ipc_read(c->fd, tmp, sizeof(tmp));
+    int j;
+    if (n <= 0) {
+        close_client(d, c);
+        return;
+    }
+    for (j = 0; j < n && d->running; j++) {
+        char ch = tmp[j];
+        tc_proto_result res;
+        if (ch != '\n') {
+            if (c->len + 1u < sizeof(c->buf)) c->buf[c->len++] = ch;
+            else c->overflow = 1;
+            continue;
+        }
+        if (c->overflow) {
+            static const char *err = "ERR\tTOO_LONG\tline exceeds 4096 bytes\n";
+            (void)tc_ipc_write_all(c->fd, err, strlen(err));
+            c->overflow = 0;
+            c->len = 0;
+            continue;
+        }
+        if (c->len > 0 && c->buf[c->len - 1u] == '\r') c->len--;
+        c->buf[c->len] = '\0';
+        c->len = 0;
+        execute(d, c->buf, &res);
+        if (res.subscribe) c->subscribed = 1;
+        if (strncmp(c->buf, "HELLO\t", 6) == 0 && strstr(c->buf, "\tplayer") != NULL)
+            c->is_player = 1;
+        (void)tc_ipc_write_all(c->fd, res.reply, strlen(res.reply));
+    }
+}
+
 static int run_server(tc_daemon *d) {
-    int running = 1;
+    int signal_fd = tc_quit_signal_fd();
     int i;
 
     for (i = 0; i < MAX_CLIENTS; i++) d->clients[i].fd = -1;
 
-    while (running) {
-        int fds[MAX_CLIENTS + 1];
-        int ready[MAX_CLIENTS + 1];
-        int map_idx[MAX_CLIENTS + 1];
+    while (d->running) {
+        int fds[MAX_CLIENTS + 3];
+        int ready[MAX_CLIENTS + 3];
+        int map_idx[MAX_CLIENTS + 3]; /* client slot, or one of the below */
+        enum { LISTEN = -1, SIGNAL = -2, TRAY = -3 };
         int nfds = 0;
-        int rc;
 
         fds[nfds] = d->listen_fd;
-        map_idx[nfds] = -1;
-        nfds++;
+        map_idx[nfds++] = LISTEN;
+        if (signal_fd >= 0) {
+            fds[nfds] = signal_fd;
+            map_idx[nfds++] = SIGNAL;
+        }
+        if (tc_tray_fd(d->tray) >= 0) {
+            fds[nfds] = tc_tray_fd(d->tray);
+            map_idx[nfds++] = TRAY;
+        }
         for (i = 0; i < MAX_CLIENTS; i++) {
             if (d->clients[i].fd >= 0) {
                 fds[nfds] = d->clients[i].fd;
-                map_idx[nfds] = i;
-                nfds++;
+                map_idx[nfds++] = i;
             }
         }
 
         /* Wake for the decoder only while audio is playing. */
-        rc = tc_ipc_wait_readable(fds, ready, nfds,
-            d->state.play_state == TC_PLAY_PLAYING ? 20 : -1);
-        if (rc < 0) break;
+        if (tc_ipc_wait_readable(fds, ready, nfds,
+                d->state.play_state == TC_PLAY_PLAYING ? 20 : -1) < 0) break;
         if (tc_playback_tick(&d->playback)) {
             char ev[128];
             d->state = d->playback.state;
@@ -118,84 +216,48 @@ static int run_server(tc_daemon *d) {
             d->state = d->playback.state;
         }
 
-        for (i = 0; i < nfds; i++) {
+        for (i = 0; i < nfds && d->running; i++) {
             if (!ready[i]) continue;
-            if (map_idx[i] == -1) {
+            if (map_idx[i] == SIGNAL) {
+                d->running = 0;
+            } else if (map_idx[i] == TRAY) {
+                run_tray(d);
+            } else if (map_idx[i] == LISTEN) {
                 int cfd = tc_ipc_accept(d->listen_fd);
-                if (cfd >= 0) {
-                    int slot;
-                    for (slot = 0; slot < MAX_CLIENTS; slot++) {
-                        if (d->clients[slot].fd < 0) {
-                            d->clients[slot].fd = cfd;
-                            d->clients[slot].subscribed = 0;
-                            d->clients[slot].len = 0;
-                            d->clients[slot].overflow = 0;
-                            break;
-                        }
-                    }
-                    if (slot == MAX_CLIENTS) tc_ipc_close(cfd);
-                }
-            } else {
-                tc_client *c = &d->clients[map_idx[i]];
-                char tmp[1024];
-                int n = tc_ipc_read(c->fd, tmp, sizeof(tmp));
-                int j;
-                if (n <= 0) {
-                    drop_client(c);
+                int slot;
+                if (cfd < 0) continue;
+                for (slot = 0; slot < MAX_CLIENTS; slot++)
+                    if (d->clients[slot].fd < 0) break;
+                if (slot == MAX_CLIENTS) {
+                    tc_ipc_close(cfd);
                     continue;
                 }
-                for (j = 0; j < n; j++) {
-                    char ch = tmp[j];
-                    if (ch == '\n') {
-                        tc_proto_result res;
-                        tc_player_state before;
-                        if (c->overflow) {
-                            static const char *err =
-                                "ERR\tTOO_LONG\tline exceeds 4096 bytes\n";
-                            (void)tc_ipc_write_all(c->fd, err, strlen(err));
-                            c->overflow = 0;
-                            c->len = 0;
-                            continue;
-                        }
-                        c->buf[c->len] = '\0';
-                        before = d->state;
-                        tc_proto_handle(&d->state, c->buf, reload_configs, d, &res);
-                        d->playback.state = d->state;
-                        if (res.reload) {
-                            d->playback.state.play_state = TC_PLAY_STOPPED;
-                            d->playback.state.pos_ms = 0;
-                            tc_playback_apply(&d->playback, &before, "STOP", &res);
-                            d->playback.config = d->cfg;
-                            tc_engine_set_rg(&d->playback.engine, (tc_rg_mode)d->cfg.rg_mode,
-                                             d->cfg.preamp_db, d->cfg.clip_prevent);
-                            (void)tc_playback_load_library(&d->playback);
-                        } else tc_playback_apply(&d->playback, &before, c->buf, &res);
-                        d->state = d->playback.state;
-                        c->len = 0;
-                        if (res.subscribe) c->subscribed = 1;
-                        (void)tc_ipc_write_all(c->fd, res.reply, strlen(res.reply));
-                        if (res.state_dirty) {
-                            (void)tc_state_save_atomic(&d->state, d->state_path);
-                        }
-                        if (res.event[0] != '\0') {
-                            broadcast_event(d, res.event);
-                        }
-                        if (res.quit) {
-                            running = 0;
-                            break;
-                        }
-                    } else if (c->len + 1u < sizeof(c->buf)) {
-                        c->buf[c->len++] = ch;
-                    } else {
-                        c->overflow = 1;
-                    }
-                }
+                memset(&d->clients[slot], 0, sizeof(d->clients[slot]));
+                d->clients[slot].fd = cfd;
+            } else if (d->clients[map_idx[i]].fd >= 0) {
+                read_client(d, &d->clients[map_idx[i]]);
             }
         }
     }
 
+    (void)tc_state_save_atomic(&d->state, d->state_path);
     for (i = 0; i < MAX_CLIENTS; i++) drop_client(&d->clients[i]);
     return 0;
+}
+
+/* Asks a running daemon to quit. */
+static int stop_daemon(const char *socket_path) {
+    char reply[64];
+    int fd = tc_ipc_connect(socket_path);
+    int ok;
+    if (fd < 0) {
+        fprintf(stderr, "%s: not running\n", TC_MOTH_NAME);
+        return 1;
+    }
+    ok = tc_ipc_write_all(fd, "QUIT\n", 5) == 0 &&
+         tc_ipc_read(fd, reply, sizeof(reply)) > 2 && strncmp(reply, "OK", 2) == 0;
+    tc_ipc_close(fd);
+    return ok ? 0 : 1;
 }
 
 int main(int argc, char **argv) {
@@ -206,6 +268,7 @@ int main(int argc, char **argv) {
     char def_dir[1024];
     int i;
     int headless = 0;
+    int detach = 0, stop = 0, no_tray = 0;
     tc_status st;
 
     memset(&d, 0, sizeof(d));
@@ -218,7 +281,7 @@ int main(int argc, char **argv) {
             return 0;
         }
         if (strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "-h") == 0) {
-            puts("Usage: " TC_MOTH_NAME " [--socket <path>] [--state <dir>] [--config <dir>] [--headless]");
+            puts("Usage: " TC_MOTH_NAME " [--socket <path>] [--state <dir>] [--config <dir>] [--headless] [--no-tray] [--detach] [--stop]");
             puts(TC_APP_NAME " Ministry of Truth, Heightened (daemon).");
             return 0;
         }
@@ -230,6 +293,12 @@ int main(int argc, char **argv) {
             cfg_arg = argv[++i];
         } else if (strcmp(argv[i], "--headless") == 0) {
             headless = 1;
+        } else if (strcmp(argv[i], "--detach") == 0) {
+            detach = 1;
+        } else if (strcmp(argv[i], "--stop") == 0) {
+            stop = 1;
+        } else if (strcmp(argv[i], "--no-tray") == 0) {
+            no_tray = 1;
         } else {
             fprintf(stderr, "%s: unknown option: %s\n", TC_MOTH_NAME, argv[i]);
             return 1;
@@ -258,6 +327,21 @@ int main(int argc, char **argv) {
     }
     snprintf(d.state_path, sizeof(d.state_path), "%s/state", d.state_dir);
     snprintf(d.lock_path, sizeof(d.lock_path), "%s/moth.lock", d.state_dir);
+
+    if (stop) return stop_daemon(d.socket_path);
+    if (detach) {
+        /* Start again without --detach, in its own session. */
+        const char *child[16];
+        char self[1280], log_path[1280];
+        int n = 0;
+        tc_sibling_program(TC_MOTH_NAME, self, sizeof(self));
+        child[n++] = self;
+        for (i = 1; i < argc && n < 15; i++)
+            if (strcmp(argv[i], "--detach") != 0) child[n++] = argv[i];
+        child[n] = NULL;
+        snprintf(log_path, sizeof(log_path), "%s/moth.log", d.state_dir);
+        return tc_spawn_detached(child, log_path) == TC_OK ? 0 : 1;
+    }
 
     st = tc_lock_acquire(d.lock_path, &d.lock_fd);
     if (st == TC_ERR_EXISTS) {
@@ -292,7 +376,11 @@ int main(int argc, char **argv) {
         return 1;
     }
 
+    if (d.cfg.tray && !no_tray && !headless) d.tray = tc_tray_open(d.socket_path);
+    d.running = 1;
+    run_tray(&d); /* drain what arrived while registering */
     (void)run_server(&d);
+    tc_tray_close(d.tray);
     tc_playback_close(&d.playback);
 
     tc_ipc_close(d.listen_fd);

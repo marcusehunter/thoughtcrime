@@ -198,7 +198,13 @@ int tc_ini_validate(const char *filename, const char *section,
     }
 
     if (filename != NULL && (strstr(filename, "moth.conf") != NULL || strstr(filename, "moart.conf") != NULL)) {
-        if (strcmp(section, "audio") == 0) {
+        if (strcmp(section, "daemon") == 0 &&
+            (strcmp(key, "tray") == 0 || strcmp(key, "stop_with_player") == 0)) {
+            if (!parse_int_strict(value, &iv) || (iv != 0 && iv != 1)) {
+                set_reason(err_buf, err_cap, "tray and stop_with_player must be 0 or 1");
+                return 0;
+            }
+        } else if (strcmp(section, "audio") == 0) {
             if (strcmp(key, "output_rate") == 0) {
                 if (!parse_int_strict(value, &iv) || iv < 8000 || iv > 384000) {
                     set_reason(err_buf, err_cap, "output_rate must be integer 8000..384000");

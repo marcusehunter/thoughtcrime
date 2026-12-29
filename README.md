@@ -6,7 +6,7 @@ audio playback and the player window into small programs.
 
 | Program | Purpose |
 | --- | --- |
-| `mom` | Ministry of Music scans your music into a local library. |
+| `mom` | Ministry of Metadata scans your music into a local library. |
 | `moth` | Ministry of Truth, Heightened runs playback in the background. |
 | `tpd` | Thought Police Department displays the player window. |
 | `prefd` | Optional command-line editor for configuration files. |

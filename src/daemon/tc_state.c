@@ -28,6 +28,10 @@ int tc_state_prune_blocks(tc_player_state *s, int64_t now) {
             changed = 1;
         } else i++;
     }
+    if (s->mood_set && s->mood_at && now - s->mood_at >= TC_MOOD_SECONDS) {
+        s->mood_set = 0;
+        return 1;
+    }
     return changed;
 }
 

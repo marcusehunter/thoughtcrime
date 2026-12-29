@@ -30,6 +30,8 @@ typedef struct tc_config {
     int clip_prevent;
     int default_shuffle; /* 0=off, 1=album, 2=plain, 3=smart */
     float focus;
+    int tray;             /* show the tray icon */
+    int stop_with_player; /* quit when the last player window closes */
 
     tc_mood_point mood_points[TC_MOOD_POINTS_MAX];
     uint32_t mood_point_count;

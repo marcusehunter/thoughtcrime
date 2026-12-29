@@ -153,9 +153,14 @@ endif()
 # --- Thoughtcrime core libraries ---
 if(WIN32)
     add_library(tc_platform STATIC src/platform/tc_platform_windows.c)
-    target_link_libraries(tc_platform PUBLIC advapi32)
+    target_link_libraries(tc_platform PUBLIC advapi32 shell32 user32)
+elseif(ANDROID)
+    add_library(tc_platform STATIC src/platform/tc_platform_posix.c
+        src/platform/tc_tray_none.c)
 else()
-    add_library(tc_platform STATIC src/platform/tc_platform_posix.c)
+    add_library(tc_platform STATIC src/platform/tc_platform_posix.c
+        src/platform/tc_tray_linux.c)
+    target_link_libraries(tc_platform PUBLIC ${CMAKE_DL_LIBS})
 endif()
 target_link_libraries(tc_platform PUBLIC tc_options)
 
@@ -210,9 +215,13 @@ add_library(tc_ui_model STATIC
 )
 target_link_libraries(tc_ui_model PUBLIC tc_common)
 
+# Vendored font data is third-party code: no warnings.
+set_source_files_properties(third_party/fonts/tc_font_ext.c PROPERTIES
+    COMPILE_OPTIONS "-w" COMPILE_DEFINITIONS LV_LVGL_H_INCLUDE_SIMPLE)
 if(NOT ANDROID)
-add_executable(tpd src/ui/main.c src/ui/tc_ui.c)
+add_executable(tpd src/ui/main.c src/ui/tc_ui.c src/ui/tc_app.c)
 if(TC_BUILD_UI)
+    target_sources(tpd PRIVATE third_party/fonts/tc_font_ext.c)
     if(TC_FRAMEBUFFER_OUTPUT)
         target_sources(tpd PRIVATE src/platform/tc_framebuffer.c)
         target_compile_definitions(tpd PRIVATE TC_FRAMEBUFFER_OUTPUT=1)
@@ -233,7 +242,8 @@ elseif(TC_BUILD_UI)
     add_library(thoughtcrime_core SHARED src/platform/tc_android_jni.c)
     target_link_libraries(thoughtcrime_core PRIVATE tc_audio)
     set_source_files_properties(src/ui/main.c PROPERTIES COMPILE_DEFINITIONS "main=SDL_main")
-    add_library(thoughtcrime_ui SHARED src/ui/main.c src/ui/tc_ui.c)
+    add_library(thoughtcrime_ui SHARED src/ui/main.c src/ui/tc_ui.c src/ui/tc_app.c
+        third_party/fonts/tc_font_ext.c)
     target_link_libraries(thoughtcrime_ui PRIVATE thoughtcrime_core tc_ui_model lvgl SDL2)
     target_include_directories(thoughtcrime_ui SYSTEM PRIVATE
         ${CMAKE_SOURCE_DIR}/third_party/lvgl ${CMAKE_SOURCE_DIR}/third_party/sdl2/include)
@@ -287,6 +297,8 @@ add_executable(tc_tests
     tests/test_ui_model.c
     tests/test_views.c
     tests/test_settings.c
+    tests/test_app.c
+    src/ui/tc_app.c
 )
 target_link_libraries(tc_tests PRIVATE tc_audio tc_ui_model tc_settings_lib)
 add_test(NAME unit_tests COMMAND tc_tests)

@@ -11,6 +11,7 @@ extern int test_smart_all(void);
 extern int test_ui_model_all(void);
 extern int test_views_all(void);
 extern int test_settings_all(void);
+extern int test_app_all(void);
 
 int main(void) {
     int failures = 0;
@@ -23,6 +24,7 @@ int main(void) {
     failures += test_ui_model_all();
     failures += test_views_all();
     failures += test_settings_all();
+    failures += test_app_all();
 
     if (failures > 0) {
         fprintf(stderr, "FAILED: %d test(s)\n", failures);

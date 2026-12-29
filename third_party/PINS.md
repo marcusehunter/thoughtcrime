@@ -15,3 +15,4 @@ Noncommercial 1.0.0. License texts live in `third_party/licenses/`.
 | `miniaudio` | `0.11.21` | MIT-0 / Public Domain | `github.com/mackron/miniaudio` |
 | `lvgl` | `v9.6.1` | MIT | `github.com/lvgl/lvgl` |
 | `sdl2` | `release-2.32.4` | zlib | `github.com/libsdl-org/SDL` |
+| DejaVu Sans (`fonts/tc_font_ext.c`, generated with `lv_font_conv` 1.5.3) | `2.37` | Bitstream Vera (permissive), DejaVu changes public domain | `dejavu-fonts.github.io` |

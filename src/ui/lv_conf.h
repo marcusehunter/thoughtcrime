@@ -16,7 +16,6 @@
 #define LV_USE_ASSERT_MALLOC 1
 
 /* Built-in fonts including wide Unicode fallback. */
-#define LV_FONT_MONTSERRAT_12 1
 #define LV_FONT_MONTSERRAT_14 1
 #define LV_FONT_DEJAVU_16_PERSIAN_HEBREW 1
 #define LV_FONT_DEFAULT &lv_font_montserrat_14

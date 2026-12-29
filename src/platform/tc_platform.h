@@ -108,4 +108,25 @@ int tc_ipc_write_all(int fd, const char *buf, size_t len);
 int tc_ipc_wait_readable(const int *fds, int *ready, int count, int timeout_ms);
 void tc_ipc_unlink(const char *path);
 
+/* Process and desktop integration (not used on Cardputer). */
+void tc_sleep_ms(unsigned int ms);
+/* Full path of a program installed beside this one (same suffix), else name. */
+void tc_sibling_program(const char *name, char *out, size_t cap);
+/* Starts argv[0] detached from this process; stderr goes to log_path if set. */
+tc_status tc_spawn_detached(const char *const argv[], const char *log_path);
+/* Descriptor that becomes readable on SIGINT/SIGTERM/SIGHUP, or -1. */
+int tc_quit_signal_fd(void);
+
+/*
+ * Tray icon. Menu actions arrive as protocol command lines, or "@open".
+ * Linux: StatusNotifierItem through the system libdbus, loaded at run time;
+ * tc_tray_fd is polled by the caller, which then drains tc_tray_dispatch.
+ * Windows: runs its own thread and talks to ipc_path itself (fd is -1).
+ */
+typedef struct tc_tray tc_tray;
+tc_tray *tc_tray_open(const char *ipc_path); /* NULL if there is no tray */
+int tc_tray_fd(const tc_tray *tray);
+const char *tc_tray_dispatch(tc_tray *tray); /* NULL when drained */
+void tc_tray_close(tc_tray *tray);
+
 #endif /* TC_PLATFORM_H */

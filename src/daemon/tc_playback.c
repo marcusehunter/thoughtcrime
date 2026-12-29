@@ -95,6 +95,8 @@ int tc_playback_load_library(tc_playback *p) {
     tc_playback_free_smart(p);
     if (p->has_library) tc_library_close(&p->library);
     p->has_library = 0;
+    p->history_count = 0; /* indices may mean other tracks now */
+    p->has_why = p->chosen = 0;
     if (tc_library_open_current(p->dir, &p->library) != TC_OK) return 0;
     p->has_library = 1;
     tc_playback_init_smart(p);
@@ -120,60 +122,210 @@ static int tc_playback_track_spec(tc_playback *p, uint32_t index, tc_track_spec 
     return 1;
 }
 
-int tc_playback_next_track(void *userdata, tc_track_spec *spec) {
-    tc_playback *p = (tc_playback *)userdata;
-    uint32_t index;
+static int blocked(const tc_playback *p, uint32_t i) {
+    return p->meta != NULL && p->meta[i].blocked;
+}
+
+/* Position of a track within its album: disc, track number, then index. */
+static uint64_t album_key(const tc_track_rec *t, uint32_t index) {
+    return ((uint64_t)t->disc_num << 48) | ((uint64_t)t->track_num << 32) | index;
+}
+
+/* The unblocked track of album that comes next after key, or -1. */
+static int64_t next_on_album(const tc_playback *p, uint32_t album,
+                             uint64_t key, int from_start) {
+    uint64_t best = UINT64_MAX;
+    int64_t found = -1;
+    uint32_t i;
+    for (i = 0; i < p->library.track_count; i++) {
+        tc_track_rec t;
+        uint64_t k;
+        if (blocked(p, i) || tc_library_get_track(&p->library, i, &t) != TC_OK ||
+            t.album_id != album) continue;
+        k = album_key(&t, i);
+        if ((from_start || k > key) && k < best) {
+            best = k;
+            found = i;
+        }
+    }
+    return found;
+}
+
+/* Album shuffle: finish this album in order, then start a random other one. */
+static int64_t album_step(tc_playback *p) {
+    tc_track_rec cur, t;
+    uint32_t i, count = 0, choice;
+    uint64_t x = p->random_state;
+    int64_t next;
+    if (tc_library_get_track(&p->library, p->state.current_idx, &cur) != TC_OK)
+        return -1;
+    next = next_on_album(p, cur.album_id,
+                         album_key(&cur, p->state.current_idx), 0);
+    if (next >= 0) return next;
+    for (i = 0; i < p->library.track_count; i++)
+        if (!blocked(p, i) && tc_library_get_track(&p->library, i, &t) == TC_OK &&
+            t.album_id != cur.album_id) count++;
+    if (!count) /* a single album: again only with repeat all */
+        return p->state.repeat == TC_REPEAT_ALL
+                   ? next_on_album(p, cur.album_id, 0, 1) : -1;
+    x ^= x << 13; x ^= x >> 7; x ^= x << 17;
+    p->random_state = x;
+    choice = (uint32_t)(x % count);
+    for (i = 0; i < p->library.track_count; i++)
+        if (!blocked(p, i) && tc_library_get_track(&p->library, i, &t) == TC_OK &&
+            t.album_id != cur.album_id && choice-- == 0)
+            return next_on_album(p, t.album_id, 0, 1);
+    return -1;
+}
+
+/*
+ * Chooses what follows the current track. An explicit skip (NEXT) moves on
+ * even when the current track is set to repeat.
+ */
+static int choose_next(tc_playback *p, int skip, uint32_t *out,
+                       tc_ev_source *source) {
+    uint32_t index, i, count = 0;
+    uint32_t tracks = p->library.track_count;
+    uint32_t current = p->state.current_idx;
     int64_t now = 0;
-    if (!p->has_library || p->library.track_count == 0) return 0;
+    if (!p->has_library || tracks == 0) return 0;
     if (tc_wall_time_sec(&now) == TC_OK && tc_state_prune_blocks(&p->state, now))
         tc_playback_refresh_preferences(p);
-    p->prepared_source = TC_SRC_ORDER;
+    *source = TC_SRC_ORDER;
     if (p->state.queue_count) {
         index = p->state.queue[0];
-        p->prepared_source = TC_SRC_QUEUE;
-    } else if (p->state.repeat == TC_REPEAT_ONE) {
-        index = p->state.current_idx;
+        *source = TC_SRC_QUEUE;
+    } else if (p->state.repeat == TC_REPEAT_ONE && !skip) {
+        index = current;
     } else if (p->state.shuffle == TC_SHUFFLE_SMART && p->has_smart) {
-        int control = 0;
-        int64_t now = 0;
-        uint32_t i;
-        int eligible = 0;
-        for (i = 0; i < p->library.track_count; i++) if (!p->meta[i].blocked) eligible = 1;
-        if (!eligible) return 0;
-        (void)tc_wall_time_sec(&now);
-        index = tc_smart_pick(&p->smart, p->meta, p->library.track_count, now,
-            p->state.mood_set, p->state.mood_energy, p->state.mood_brightness,
-            p->state.lift_mode, p->state.focus, &control);
-        p->prepared_source = control ? TC_SRC_CONTROL : TC_SRC_SMART;
+        int control = 0, attempt = 0;
+        for (i = 0; i < tracks; i++) if (!blocked(p, i)) count++;
+        if (!count) return 0;
+        do {
+            index = tc_smart_pick(&p->smart, p->meta, tracks, now,
+                p->state.mood_set, p->state.mood_energy, p->state.mood_brightness,
+                p->state.lift_mode, p->state.focus, &control);
+        } while (skip && index == current && count > 1 && ++attempt < 8);
+        *source = control ? TC_SRC_CONTROL : TC_SRC_SMART;
+        p->prepared_why = p->smart.last_why;
     } else if (p->state.shuffle == TC_SHUFFLE_PLAIN) {
-        uint32_t i, count = 0, choice;
+        uint32_t choice;
         uint64_t x = p->random_state;
-        for (i = 0; i < p->library.track_count; i++)
-            if ((!p->meta || !p->meta[i].blocked) &&
-                (i != p->state.current_idx || p->library.track_count == 1)) count++;
+        for (i = 0; i < tracks; i++)
+            if (!blocked(p, i) && (i != current || tracks == 1)) count++;
         if (!count) return 0;
         x ^= x << 13; x ^= x >> 7; x ^= x << 17;
         p->random_state = x;
         choice = (uint32_t)(x % count);
         index = 0;
-        for (i = 0; i < p->library.track_count; i++) {
-            if ((p->meta && p->meta[i].blocked) ||
-                (i == p->state.current_idx && p->library.track_count != 1)) continue;
+        for (i = 0; i < tracks; i++) {
+            if (blocked(p, i) || (i == current && tracks != 1)) continue;
             if (choice-- == 0) { index = i; break; }
         }
+    } else if (p->state.shuffle == TC_SHUFFLE_ALBUM) {
+        int64_t found = album_step(p);
+        if (found < 0) return 0;
+        index = (uint32_t)found;
     } else {
-        index = p->state.current_idx + 1u;
-        while (index < p->library.track_count && p->meta && p->meta[index].blocked) index++;
+        index = current + 1u;
+        while (index < tracks && blocked(p, index)) index++;
     }
-    if (index >= p->library.track_count) {
+    if (index >= tracks) {
         if (p->state.repeat != TC_REPEAT_ALL) return 0;
         index = 0;
-        while (index < p->library.track_count && p->meta && p->meta[index].blocked) index++;
-        if (index >= p->library.track_count) return 0;
+        while (index < tracks && blocked(p, index)) index++;
+        if (index >= tracks) return 0;
     }
-    if (!tc_playback_track_spec(p, index, spec)) return 0;
-    p->prepared_idx = index;
+    *out = index;
     return 1;
+}
+
+int tc_playback_next_track(void *userdata, tc_track_spec *spec) {
+    tc_playback *p = (tc_playback *)userdata;
+    uint32_t index;
+    tc_ev_source source;
+    if (!choose_next(p, 0, &index, &source) ||
+        !tc_playback_track_spec(p, index, spec)) return 0;
+    p->prepared_idx = index;
+    p->prepared_source = source;
+    return 1;
+}
+
+static void remember(tc_playback *p, uint32_t index) {
+    if (p->history_count == TC_HISTORY_MAX) {
+        memmove(p->history, p->history + 1,
+                (TC_HISTORY_MAX - 1u) * sizeof(p->history[0]));
+        p->history_count--;
+    }
+    p->history[p->history_count++] = index;
+}
+
+static void set_source(tc_playback *p, tc_ev_source source) {
+    p->source = source;
+    p->has_why = source == TC_SRC_SMART || source == TC_SRC_CONTROL;
+    if (p->has_why) p->why = p->prepared_why;
+}
+
+/* Replaces the protocol's plain index step for NEXT and PREV. */
+static int step(tc_playback *p, const tc_player_state *before, int forward,
+                tc_proto_result *result) {
+    uint32_t index = before->current_idx;
+    tc_ev_source source = TC_SRC_MANUAL;
+    if (!p->has_library) return 1;
+    if (forward && before->queue_count) {
+        index = p->state.current_idx;
+        source = TC_SRC_QUEUE;
+    } else if (forward) {
+        p->state.current_idx = before->current_idx;
+        if (!choose_next(p, 1, &index, &source)) {
+            p->state = *before;
+            snprintf(result->reply, sizeof(result->reply), "ERR\tNOT_FOUND\tNo next track\n");
+            result->event[0] = 0;
+            result->state_dirty = 0;
+            return 0;
+        }
+    } else if (p->history_count) {
+        index = p->history[--p->history_count];
+    } else if (p->state.shuffle == TC_SHUFFLE_OFF && index > 0) {
+        uint32_t i = index;
+        while (i > 0) {
+            if (!blocked(p, --i)) { index = i; break; }
+        }
+    }
+    p->state.current_idx = index;
+    p->chosen = 1;
+    p->chosen_idx = index;
+    p->chosen_source = source;
+    snprintf(result->reply, sizeof(result->reply), "OK\t%u\n", (unsigned int)index);
+    return 1;
+}
+
+static void report(tc_playback *p, const char *line, tc_proto_result *result) {
+    if (!p->has_smart) return;
+    if (line[0] == 'W') {
+        if (p->has_why && p->why.track_idx == p->state.current_idx) {
+            tc_why_info next = p->smart.last_why;
+            p->smart.last_why = p->why;
+            tc_smart_format_why(&p->smart, result->reply, sizeof(result->reply));
+            p->smart.last_why = next;
+        }
+    } else {
+        int block = 0, other = 0;
+        double weight = 0.0, other_weight = 0.0;
+        int64_t now = 0;
+        if (line[3] == '\t') {
+            char *end = NULL;
+            long v = strtol(line + 4, &end, 10);
+            if (end == line + 4 || *end != '\0' || v < 0 || v >= TC_TIME_BLOCKS)
+                v = -1;
+            block = (int)v;
+        } else {
+            (void)tc_wall_time_sec(&now);
+            tc_smart_time_split(now, &block, &weight, &other, &other_weight);
+            if (other_weight > weight) block = other;
+        }
+        tc_smart_format_top(&p->smart, block, result->reply, sizeof(result->reply));
+    }
 }
 
 int tc_playback_open_track(tc_playback *p) {
@@ -183,7 +335,9 @@ int tc_playback_open_track(tc_playback *p) {
     p->transitions = p->engine.transition_count;
     p->opened_idx = p->state.current_idx;
     p->position_frames = 0;
-    p->source = TC_SRC_MANUAL;
+    set_source(p, p->chosen && p->chosen_idx == p->state.current_idx
+                      ? p->chosen_source : TC_SRC_MANUAL);
+    p->chosen = 0;
     tc_engine_set_volume(&p->engine, (float)p->state.volume / 100.0f);
     tc_engine_set_paused(&p->engine, 0);
     return 1;
@@ -236,6 +390,14 @@ void tc_playback_apply(tc_playback *p, const tc_player_state *before,
     tc_ev_source old_source;
     if (!p || !p->initialized || !before || !line || !result ||
         strncmp(result->reply, "OK", 2) != 0) return;
+    if (!strcmp(line, "WHY") || !strcmp(line, "TOP") || !strncmp(line, "TOP\t", 4)) {
+        report(p, line, result);
+        return;
+    }
+    /* Queries must not disturb playback or the prepared next track. */
+    if (!result->state_dirty && !result->reload) return;
+    if ((!strcmp(line, "NEXT") || !strcmp(line, "PREV")) &&
+        !step(p, before, line[0] == 'N', result)) return;
     change = before->current_idx != p->state.current_idx ||
              strncmp(line, "PLAY\t", 5) == 0 ||
              strcmp(line, "NEXT") == 0 || strcmp(line, "PREV") == 0;
@@ -279,7 +441,9 @@ void tc_playback_apply(tc_playback *p, const tc_player_state *before,
         uint64_t rate = p->engine.cur.sample_rate;
         if (rate && ms <= UINT64_MAX / rate &&
             tc_engine_seek_frame(&p->engine, ms * rate / 1000u) == TC_OK) {
-            p->position_frames = atomic_load_explicit(&p->engine.rendered_frames, memory_order_relaxed);
+            /* The frame at which this track would have started; may wrap. */
+            p->position_frames = atomic_load_explicit(&p->engine.rendered_frames, memory_order_relaxed) -
+                                 ms * p->engine.out_rate / 1000u;
         } else {
             p->state.pos_ms = before->pos_ms;
             snprintf(result->reply, sizeof(result->reply), "ERR\tBAD_ARG\tCannot seek\n");
@@ -298,6 +462,11 @@ void tc_playback_apply(tc_playback *p, const tc_player_state *before,
         p->state = after;
         p->source = source;
     }
+    if (change && strcmp(line, "PREV") != 0 && p->has_library &&
+        before->play_state != TC_PLAY_STOPPED &&
+        before->current_idx != p->state.current_idx &&
+        strncmp(result->reply, "OK", 2) == 0)
+        remember(p, before->current_idx);
     if (!strncmp(line, "MOOD\t", 5) || !strncmp(line, "LIFT\t", 5) ||
         !strncmp(line, "FOCUS\t", 6) || !strncmp(line, "SHUFFLE\t", 8) ||
         !strncmp(line, "REPEAT\t", 7) || !strncmp(line, "QUEUE\t", 6) ||
@@ -322,15 +491,16 @@ int tc_playback_tick(tc_playback *p) {
                     (p->state.queue_count - 1u) * sizeof(p->state.queue[0]));
             p->state.queue_count--;
         }
+        if (p->state.current_idx != p->prepared_idx)
+            remember(p, p->state.current_idx);
         p->state.current_idx = p->prepared_idx;
         p->opened_idx = p->prepared_idx;
-        p->source = p->prepared_source;
+        set_source(p, p->prepared_source);
         p->position_frames = rendered;
         p->state.pos_ms = 0;
         return 1;
     }
-    if (rendered >= p->position_frames)
-        p->state.pos_ms = (rendered - p->position_frames) * 1000u / p->engine.out_rate;
+    p->state.pos_ms = (rendered - p->position_frames) * 1000u / p->engine.out_rate;
     if (!pushed && tc_ring_avail_read(&p->engine.ring) == 0) {
         tc_playback_record_end(p, TC_END_FINISH);
         p->state.play_state = TC_PLAY_STOPPED;

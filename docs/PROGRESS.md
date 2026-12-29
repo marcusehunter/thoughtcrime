@@ -49,7 +49,7 @@
     measurements on target hardware. See [Testing](TESTING.md).
 - **Next:** Review the hardware checklist. Stage 11 is optional and has not
   been started. Changes are written directly to the working tree.
-- **Spec changes:** Use `mom` (Ministry of Music), `moth` (Ministry of
+- **Spec changes:** Use `mom` (Ministry of Metadata), `moth` (Ministry of
   Truth, Heightened), and `prefd`. The daemon reads legacy `moart.conf` if
   `moth.conf` is absent. Android builds require a user-installed SDK and
   NDK. Licenses, signing and publishing remain manual.

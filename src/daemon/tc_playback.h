@@ -8,6 +8,8 @@
 #include "daemon/tc_protocol.h"
 #include "daemon/tc_state.h"
 
+#define TC_HISTORY_MAX 64 /* tracks PREV can step back through */
+
 typedef struct tc_playback {
     tc_audio_engine engine;
     tc_audio_device *device;
@@ -26,7 +28,7 @@ typedef struct tc_playback {
     uint32_t opened_idx;
     uint64_t transitions;
     uint64_t position_frames;
-    uint64_t random_state;
+    uint64_t random_state; uint32_t history[TC_HISTORY_MAX]; uint32_t history_count; uint32_t chosen_idx; tc_ev_source chosen_source; int chosen; tc_why_info prepared_why, why; int has_why;
     char dir[1024];
     char state_path[1280];
 } tc_playback;

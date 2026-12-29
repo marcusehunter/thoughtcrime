@@ -6,6 +6,7 @@
 
 #include <windows.h>
 #include <sddl.h>
+#include <shellapi.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -626,3 +627,174 @@ int tc_ipc_wait_readable(const int *fds, int *ready, int count, int timeout_ms) 
 }
 
 void tc_ipc_unlink(const char *path) { (void)path; }
+
+void tc_sleep_ms(unsigned int ms) { Sleep(ms); }
+
+void tc_sibling_program(const char *name, char *out, size_t cap) {
+    wchar_t self[TC_WIN_PATH], *slash;
+    char dir[TC_WIN_PATH];
+    DWORD n = GetModuleFileNameW(NULL, self, TC_WIN_PATH);
+    (void)snprintf(out, cap, "%s.exe", name);
+    if (n == 0 || n >= TC_WIN_PATH) return;
+    slash = wcsrchr(self, L'\\');
+    if (slash == NULL) return;
+    *slash = L'\0';
+    if (utf8_path(self, dir, sizeof(dir)))
+        (void)snprintf(out, cap, "%s\\%s.exe", dir, name);
+}
+
+tc_status tc_spawn_detached(const char *const argv[], const char *log_path) {
+    /* Arguments never contain quotes here (program paths and our options). */
+    char line[TC_WIN_PATH];
+    wchar_t wline[TC_WIN_PATH];
+    STARTUPINFOW si;
+    PROCESS_INFORMATION pi;
+    size_t pos = 0;
+    int i;
+    (void)log_path;
+    if (argv == NULL || argv[0] == NULL) return TC_ERR_INVALID;
+    for (i = 0; argv[i] != NULL; i++) {
+        int n = snprintf(line + pos, sizeof(line) - pos, "%s\"%s\"",
+                         i ? " " : "", argv[i]);
+        if (n < 0 || (size_t)n >= sizeof(line) - pos) return TC_ERR_OVERFLOW;
+        pos += (size_t)n;
+    }
+    if (!wide_path(line, wline, TC_WIN_PATH)) return TC_ERR_INVALID;
+    memset(&si, 0, sizeof(si));
+    si.cb = sizeof(si);
+    if (!CreateProcessW(NULL, wline, NULL, NULL, FALSE,
+                        DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP,
+                        NULL, NULL, &si, &pi))
+        return win_status(GetLastError());
+    CloseHandle(pi.hThread);
+    CloseHandle(pi.hProcess);
+    return TC_OK;
+}
+
+int tc_quit_signal_fd(void) { return -1; }
+
+#define TC_TRAY_MSG (WM_APP + 1)
+struct tc_tray {
+    HANDLE thread, ready;
+    HWND window;
+    wchar_t pipe[128];
+    UINT taskbar_created;
+    int ok;
+};
+static const wchar_t *const tray_labels[] = {
+    L"Play / Pause", L"Next", L"Previous", L"Open Thoughtcrime", L"Quit daemon"
+};
+static const char *const tray_commands[] = {
+    "TOGGLE\n", "NEXT\n", "PREV\n", "@open", "QUIT\n"
+};
+
+static void tray_icon(struct tc_tray *t, DWORD op) {
+    NOTIFYICONDATAW d;
+    memset(&d, 0, sizeof(d));
+    d.cbSize = sizeof(d);
+    d.hWnd = t->window;
+    d.uID = 1;
+    d.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
+    d.uCallbackMessage = TC_TRAY_MSG;
+    d.hIcon = LoadIconW(NULL, (LPCWSTR)IDI_APPLICATION);
+    wcscpy(d.szTip, L"Thoughtcrime");
+    (void)Shell_NotifyIconW(op, &d);
+}
+
+static void tray_run(struct tc_tray *t, int item) {
+    if (item < 0 || item > 4) return;
+    if (tray_commands[item][0] == '@') {
+        char path[TC_WIN_PATH];
+        const char *argv[2];
+        tc_sibling_program("tpd", path, sizeof(path));
+        argv[0] = path;
+        argv[1] = NULL;
+        (void)tc_spawn_detached(argv, NULL);
+    } else {
+        /* A private client: the slot table belongs to the daemon thread. */
+        char reply[512];
+        DWORD got = 0;
+        (void)CallNamedPipeW(t->pipe, (void *)tray_commands[item],
+                             (DWORD)strlen(tray_commands[item]), reply,
+                             sizeof(reply), &got, 2000);
+    }
+}
+
+static LRESULT CALLBACK tray_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
+    struct tc_tray *t = (struct tc_tray *)GetWindowLongPtrW(w, GWLP_USERDATA);
+    if (msg == WM_CREATE) {
+        SetWindowLongPtrW(w, GWLP_USERDATA,
+                          (LONG_PTR)((CREATESTRUCTW *)lp)->lpCreateParams);
+        return 0;
+    }
+    if (t != NULL && msg == t->taskbar_created) tray_icon(t, NIM_ADD);
+    if (t != NULL && msg == TC_TRAY_MSG) {
+        if (LOWORD(lp) == WM_LBUTTONUP) tray_run(t, 3);
+        if (LOWORD(lp) == WM_RBUTTONUP) {
+            HMENU menu = CreatePopupMenu();
+            POINT p;
+            int i, choice;
+            for (i = 0; menu != NULL && i < 5; i++)
+                AppendMenuW(menu, MF_STRING, (UINT_PTR)i + 1, tray_labels[i]);
+            GetCursorPos(&p);
+            SetForegroundWindow(w);
+            choice = (int)TrackPopupMenu(menu, TPM_RETURNCMD | TPM_NONOTIFY,
+                                         p.x, p.y, 0, w, NULL);
+            DestroyMenu(menu);
+            tray_run(t, choice - 1);
+        }
+        return 0;
+    }
+    if (msg == WM_CLOSE) { DestroyWindow(w); return 0; }
+    if (msg == WM_DESTROY) { PostQuitMessage(0); return 0; }
+    return DefWindowProcW(w, msg, wp, lp);
+}
+
+static DWORD WINAPI tray_thread(LPVOID arg) {
+    struct tc_tray *t = (struct tc_tray *)arg;
+    WNDCLASSW wc;
+    MSG msg;
+    memset(&wc, 0, sizeof(wc));
+    wc.lpfnWndProc = tray_proc;
+    wc.hInstance = GetModuleHandleW(NULL);
+    wc.lpszClassName = L"ThoughtcrimeTray";
+    RegisterClassW(&wc);
+    t->taskbar_created = RegisterWindowMessageW(L"TaskbarCreated");
+    t->window = CreateWindowW(wc.lpszClassName, L"", 0, 0, 0, 0, 0, NULL, NULL,
+                              wc.hInstance, t);
+    t->ok = t->window != NULL;
+    if (t->ok) tray_icon(t, NIM_ADD);
+    SetEvent(t->ready);
+    if (!t->ok) return 1;
+    while (GetMessageW(&msg, NULL, 0, 0) > 0) {
+        TranslateMessage(&msg);
+        DispatchMessageW(&msg);
+    }
+    tray_icon(t, NIM_DELETE);
+    return 0;
+}
+
+tc_tray *tc_tray_open(const char *ipc_path) {
+    struct tc_tray *t = (struct tc_tray *)calloc(1, sizeof(*t));
+    if (t == NULL || !pipe_name(ipc_path, t->pipe, 128)) { free(t); return NULL; }
+    t->ready = CreateEventW(NULL, TRUE, FALSE, NULL);
+    if (t->ready != NULL) t->thread = CreateThread(NULL, 0, tray_thread, t, 0, NULL);
+    if (t->thread != NULL) WaitForSingleObject(t->ready, 5000);
+    if (!t->ok) { tc_tray_close(t); return NULL; }
+    return t;
+}
+
+int tc_tray_fd(const tc_tray *t) { (void)t; return -1; }
+const char *tc_tray_dispatch(tc_tray *t) { (void)t; return NULL; }
+
+void tc_tray_close(tc_tray *t) {
+    if (t == NULL) return;
+    if (t->window != NULL) PostMessageW(t->window, WM_CLOSE, 0, 0);
+    if (t->thread != NULL) {
+        /* The thread may be waiting on us for a reply: do not wait forever. */
+        if (WaitForSingleObject(t->thread, 3000) != WAIT_OBJECT_0) return;
+        CloseHandle(t->thread);
+    }
+    if (t->ready != NULL) CloseHandle(t->ready);
+    free(t);
+}

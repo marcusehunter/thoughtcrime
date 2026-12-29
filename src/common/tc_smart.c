@@ -713,9 +713,10 @@ void tc_smart_format_why(const tc_smart_ctx *ctx, char *out, size_t out_cap) {
              w->freshness, w->artist_penalty, w->catalogue_norm, w->weight);
 }
 
+/* Index with the best score in this block, or UINT32_MAX if none has any. */
 static uint32_t best_index_for_block(const tc_sn *arr, uint32_t count, int block) {
-    uint32_t i, best = 0;
-    double best_score = -1.0;
+    uint32_t i, best = UINT32_MAX;
+    double best_score = 0.0;
     for (i = 0; i < count; i++) {
         const tc_sn *cell = &arr[(size_t)i * TC_TIME_BLOCKS + (size_t)block];
         double score = (cell->n > 0.0) ? (cell->s / (cell->n + 2.0)) : 0.0;
@@ -731,9 +732,9 @@ void tc_smart_format_top(const tc_smart_ctx *ctx, int block,
                          char *out, size_t out_cap) {
     const tc_block_conf *bc;
     size_t pos;
-    uint32_t best_g = 0, best_ar = 0, best_al = 0;
-    uint32_t best_tr = 0;
-    double best_tr_score = -1.0;
+    uint32_t best_g, best_ar, best_al;
+    uint32_t best_tr = UINT32_MAX;
+    double best_tr_score = 0.0;
     uint32_t i;
 
     if (out == NULL || out_cap == 0) return;
@@ -761,6 +762,10 @@ void tc_smart_format_top(const tc_smart_ctx *ctx, int block,
             best_tr_score = score;
             best_tr = ctx->cells[i].track_idx;
         }
+    }
+    if (best_tr == UINT32_MAX) { /* nothing was enjoyed in this block yet */
+        snprintf(out + pos, out_cap - pos, "empty\tNo listening history yet\n.\n");
+        return;
     }
     snprintf(out + pos, out_cap - pos,
              "genre\t%u\nartist\t%u\nalbum\t%u\ntrack\t%u\n.\n",

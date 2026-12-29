@@ -42,6 +42,7 @@ void tc_config_defaults(tc_config *cfg) {
     cfg->clip_prevent = 1;
     cfg->default_shuffle = 3; /* smart */
     cfg->focus = 2.0f;
+    cfg->tray = 1;
 }
 
 static void warn_line(tc_config_warn_cb cb, void *ud, const char *file,
@@ -148,6 +149,16 @@ tc_status tc_config_read_moth(tc_config *cfg, FILE *fp, const char *path,
                 } else {
                     warn_line(warn_cb, userdata, path, line_no, "invalid clip_prevent", &warnings);
                 }
+            }
+        } else if (strcmp(section, "daemon") == 0) {
+            int iv = 0;
+            int *flag = strcmp(k, "tray") == 0 ? &cfg->tray :
+                        strcmp(k, "stop_with_player") == 0 ? &cfg->stop_with_player :
+                        NULL;
+            if (flag != NULL) {
+                if (parse_int_val(v, &iv) && (iv == 0 || iv == 1)) *flag = iv;
+                else warn_line(warn_cb, userdata, path, line_no,
+                               "expected 0 or 1", &warnings);
             }
         } else if (strcmp(section, "shuffle") == 0) {
             float fv = 0.0f;

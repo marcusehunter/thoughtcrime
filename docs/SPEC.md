@@ -4,7 +4,7 @@
 
 ## Naming update
 
-The current executable names are `mom` (Ministry of Music), `moth`
+The current executable names are `mom` (Ministry of Metadata), `moth`
 (Ministry of Truth, Heightened), `tpd`, and `prefd` (settings editor).
 Historical names in the original plan below refer to these programs.
 The daemon reads an existing `moart.conf` when `moth.conf` is absent.

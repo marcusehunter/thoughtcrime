@@ -244,6 +244,12 @@ void tc_proto_handle(tc_player_state *s, const char *line,
         uint64_t tid = 0;
         long stars = 0;
         uint32_t i;
+        if (nf == 2 && parse_u64_strict(f[1], &tid)) {
+            for (i = 0; i < s->rating_count; i++)
+                if (s->ratings[i].track_id == tid) stars = s->ratings[i].stars;
+            snprintf(out->reply, sizeof(out->reply), "OK\t%ld\n", stars);
+            return;
+        }
         if (nf < 3 || !parse_u64_strict(f[1], &tid) ||
             !parse_long_strict(f[2], &stars) || stars < 1 || stars > 5) {
             set_err(out, "BAD_ARG", "expected track_id and stars 1..5");
@@ -323,7 +329,14 @@ void tc_proto_handle(tc_player_state *s, const char *line,
         }
         snprintf(out->reply, sizeof(out->reply), "OK\n");
     } else if (strcmp(cmd, "MOOD") == 0) {
-        if (nf >= 2 && strcmp(f[1], "clear") == 0) {
+        if (nf == 1) {
+            int64_t now = 0;
+            if (tc_wall_time_sec(&now) == TC_OK && tc_state_prune_blocks(s, now))
+                out->state_dirty = 1;
+            snprintf(out->reply, sizeof(out->reply), "OK\t%d\t%.2f\t%.2f\n",
+                     s->mood_set, (double)s->mood_energy,
+                     (double)s->mood_brightness);
+        } else if (nf >= 2 && strcmp(f[1], "clear") == 0) {
             s->mood_set = 0;
             out->state_dirty = 1;
             snprintf(out->reply, sizeof(out->reply), "OK\n");
@@ -336,6 +349,7 @@ void tc_proto_handle(tc_player_state *s, const char *line,
                 return;
             }
             s->mood_set = 1;
+            (void)tc_wall_time_sec(&s->mood_at);
             s->mood_energy = e;
             s->mood_brightness = b;
             out->state_dirty = 1;

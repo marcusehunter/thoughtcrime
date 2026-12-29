@@ -115,10 +115,18 @@ static tc_fb_action input_action(const struct input_event *ev) {
         if (ev->value < 0) return TC_FB_UP;
         if (ev->value > 0) return TC_FB_DOWN;
     }
+    if (ev->type == EV_ABS && ev->code == ABS_HAT0X) {
+        if (ev->value < 0) return TC_FB_LEFT;
+        if (ev->value > 0) return TC_FB_RIGHT;
+    }
     if (ev->type != EV_KEY || ev->value != 1) return TC_FB_NONE;
     switch (ev->code) {
     case KEY_UP: case BTN_DPAD_UP: return TC_FB_UP;
     case KEY_DOWN: case BTN_DPAD_DOWN: return TC_FB_DOWN;
+    case KEY_LEFT: case BTN_DPAD_LEFT: return TC_FB_LEFT;
+    case KEY_RIGHT: case BTN_DPAD_RIGHT: return TC_FB_RIGHT;
+    case BTN_NORTH: return TC_FB_QUEUE; /* X */
+    case BTN_WEST: return TC_FB_RATE;   /* Y */
     case KEY_TAB: case BTN_TR: return TC_FB_TAB_NEXT;
     case BTN_TL: return TC_FB_TAB_PREV;
     case KEY_ENTER: case BTN_SOUTH: return TC_FB_SELECT;
@@ -127,7 +135,7 @@ static tc_fb_action input_action(const struct input_event *ev) {
     case KEY_PREVIOUSSONG: return TC_FB_PREV;
     case KEY_STOPCD: return TC_FB_STOP;
     case BTN_SELECT: return TC_FB_MOOD;
-    case KEY_ESC: case BTN_EAST: return TC_FB_EXIT;
+    case KEY_ESC: case BTN_EAST: return TC_FB_BACK;
     default: return TC_FB_NONE;
     }
 }

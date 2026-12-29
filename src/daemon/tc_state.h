@@ -45,6 +45,8 @@ typedef struct tc_block_entry {
     int64_t expires_at; /* Unix seconds, zero means never */
 } tc_block_entry;
 
+#define TC_MOOD_SECONDS (2 * 3600)
+
 typedef struct tc_player_state {
     tc_play_state play_state;
     uint32_t current_idx;
@@ -58,6 +60,7 @@ typedef struct tc_player_state {
     int mood_set;
     float mood_energy;
     float mood_brightness;
+    int64_t mood_at; /* when the mood was last set; it lasts two hours */
 
     uint32_t queue[TC_QUEUE_MAX];
     uint32_t queue_count;
