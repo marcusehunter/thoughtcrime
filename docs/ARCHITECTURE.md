@@ -1,268 +1,225 @@
 <!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
 # Architecture and current implementation
 
-This document describes the repository as it exists on `main` at the
-2026-12-29 documentation review. It is intended to describe implemented code,
-not every feature proposed in the original project plan. For build commands and
-per-target verification, see [BUILD.md](BUILD.md); for the dated test record,
-see [PROGRESS.md](PROGRESS.md).
+Snapshot: `main`, reviewed 2026-12-29. This describes implemented code, not
+all features in the original plan. See [BUILD.md](BUILD.md) for target status
+and [PROGRESS.md](PROGRESS.md) for dated verification results.
 
-## Overview
+## At a glance
 
-Thoughtcrime is a local C11 music player with four small executables. Scanning
-is an explicit preparation step; playback runs in a background daemon; the
-player window is a separate client. The source music remains read-only.
+- `mom` — scans music and publishes a versioned `.tclib` library.
+- `moth` — decodes and plays music; owns queue, state and smart-shuffle data.
+- `tpd` — browses the library and controls `moth` through local IPC.
+- `prefd` — optional CLI for editing INI configuration files.
+- Desktop playback survives closing `tpd`; Android uses a foreground service
+  and an in-process JNI bridge instead of the desktop process/socket layout.
 
-| Program | Responsibility | Main inputs | Persistent output |
-| --- | --- | --- | --- |
-| `mom` — Ministry of Metadata | Recursively scans music, extracts tags and audio properties, estimates loudness/mood features, reuses unchanged entries and writes the library. | Music directory | `library-N.tclib`, `current` |
-| `moth` — Ministry of Truth, Heightened | Decodes and plays tracks, manages queue/state/ratings/blocks, selects the next track and updates smart-shuffle history. | `.tclib`, `moth.conf`, `moods.conf` | `state`, `events.log` |
-| `tpd` — Thought Police Department | Browses/searches the library and presents playback, time, mood and queue views. It sends control commands to `moth`. | `.tclib`, daemon protocol | No library or playback database |
-| `prefd` | Reads and edits INI keys while retaining unrelated file text. | Existing INI file | Atomically replaced INI file |
+## Data flow
 
-`tpd` reads the library directly instead of asking the daemon to send track
-metadata over IPC. The player model is separate from LVGL drawing code. The
-protocol dispatcher and smart-shuffle module are portable C modules; operating
-system transports live behind the platform interface.
+1. `mom` scans audio files and writes `library-N.tclib`, then updates `current`.
+2. `moth` reads the active library, decodes audio and writes playback/learning
+   state under the platform state directory.
+3. `tpd` reads the library directly and sends control commands to `moth`.
+4. `prefd` edits existing config files; the daemon can reload them.
 
 ## Source tree
 
-| Path | Contents |
-| --- | --- |
-| `src/common/` | Version constants, text helpers, configuration parser, `.tclib` reader/writer and smart-shuffle algorithm. |
-| `src/scan/` | Metadata/tag readers, decoder-backed scanning, mood analysis and incremental library publication. |
-| `src/daemon/` | Audio decoders, ring buffer, miniaudio backend, playback engine, daemon state and command protocol. |
-| `src/ui/` | LVGL theme/views, list/search model, daemon client, application actions and SDL2 event/render loop. |
-| `src/settings/` | INI document editor and `prefd` CLI. |
-| `src/platform/` | POSIX, Windows, Linux tray, Android JNI and framebuffer platform code. |
-| `android/` | Android manifest, import/player activities, foreground playback service and JNI-facing Java wrapper. |
-| `tests/` | Unit tests for platform, library, audio, protocol, smart shuffle, UI model/views, settings and app behavior. |
-| `tools/` | `thoughtcrime-sim` and `thoughtcrime-bench`. |
-| `packaging/`, `nix/`, `os/` | Release/container tooling, pinned cross toolchains, package formats and Buildroot/QEMU support. |
-| `third_party/` | Vendored codecs, audio/UI libraries and embedded font data. |
+- `src/common/` — version/text helpers, config parser, library format and
+  smart-shuffle algorithm.
+- `src/scan/` — metadata readers, audio analysis, mood estimation and scanner.
+- `src/daemon/` — decoders, ring buffer, audio engine, playback, state and IPC.
+- `src/ui/` — LVGL theme/views, player model, daemon client and SDL2 UI loop.
+- `src/settings/` — INI editing library and `prefd` CLI.
+- `src/platform/` — POSIX/Windows APIs, IPC, tray and framebuffer integration.
+- `android/` — manifest, import/player activities and playback service.
+- `tests/`, `tools/` — unit tests, simulator and benchmark.
+- `third_party/` — pinned codec, audio/UI libraries and fonts.
+- `packaging/`, `nix/`, `os/` — packages, toolchains, Buildroot and QEMU.
 
-The vendored dependency versions and licenses are listed in
-[`third_party/PINS.md`](../third_party/PINS.md). Do not infer a dependency's
-version from an upstream package manager; the repository pins its own source.
+Third-party versions and licenses are listed in
+[`third_party/PINS.md`](../third_party/PINS.md).
 
-## Scan and library generation
+## Scanning and library
 
-`mom --scan <music-directory> [--out <state-directory>]` recursively walks
-regular files in sorted path order. The currently recognised extensions are
-`.flac`, `.mp3`, `.ogg`, `.oga`, `.opus` and `.wav` (case-insensitive). Unknown
-extensions and unreadable or invalid files are skipped and counted in the
-scan summary.
+`mom --scan <music-directory> [--out <state-directory>]` recognises these
+extensions (case-insensitive):
 
-The scanner extracts the supported metadata and audio properties before
-playback. It computes a 64-bit track identity from audio data while excluding
-container/tag metadata where the format permits, so ordinary tag edits do not
-change a track's identity. Incremental scans reuse prior metadata when a path,
-file size and modification time match the previous generation. This is a fast
-change detector, not a content-hash comparison of every unchanged file.
+- FLAC (`.flac`)
+- MP3 (`.mp3`)
+- Ogg Vorbis (`.ogg`, `.oga`)
+- Opus (`.opus`)
+- WAV (`.wav`)
 
-The scanner stores search strings in normalized lowercase/accent-folded form.
-Missing fields are represented by empty/unknown metadata rather than by
-rewriting the original file. For loudness it reads ReplayGain tags when
-available; otherwise it measures integrated loudness with libebur128 and
-stores gain/peak data relative to the project's -18 LUFS target. Opus
-R128-relative gains are adjusted for the -23 LUFS reference and the Opus
-header output gain.
+The scanner:
 
-Mood estimation is intentionally modest: the scanner derives energy from
-integrated loudness and onset density, and brightness from high-frequency
-energy and zero-crossing rate. It does not implement key recognition or a
-full musical understanding model. The resulting values are stored as energy
-and brightness coordinates in the range -1 to +1.
+- walks regular files in sorted path order;
+- extracts tags and audio properties without modifying source files;
+- reuses prior metadata when path, size and modification time match;
+- creates a 64-bit track ID from audio payload data, ignoring tags where the
+  container format allows it;
+- stores lowercase/accent-folded search text;
+- reads ReplayGain tags or measures loudness with libebur128 against `-18 LUFS`;
+- estimates mood coordinates from loudness/onset density (energy) and
+  high-frequency energy/zero-crossing rate (brightness).
 
-The library is a versioned binary `.tclib` file. Multi-byte fields are
-serialized explicitly as little-endian values; readers validate offsets,
-record counts, string references and total size before using them. See
-[`LIBRARY_FORMAT.md`](LIBRARY_FORMAT.md) for the v1 byte layout.
+Mood estimation is a lightweight heuristic, not key detection or a model of
+musical meaning. Incremental reuse is based on path/size/mtime, not a full
+re-hash of every unchanged file.
 
-Publication is generation-based and atomic:
+The `.tclib` v1 format uses explicit little-endian serialization. Readers
+validate offsets, counts, string references and total size. Publication is
+atomic and generation-based:
 
-1. Write `library-N.tclib.tmp` in the state directory.
-2. Atomically rename it to `library-N.tclib`.
-3. Write and atomically replace `current`, which contains the active filename.
+1. Write `library-N.tclib.tmp`.
+2. Rename it to `library-N.tclib`.
+3. Atomically replace `current` with the active filename.
 
-Older generations are not overwritten, which also avoids replacing a mapped
-file on Windows while a reader may still have it open.
+Old generations are retained so readers can continue using a previously
+opened or mapped library. See [LIBRARY_FORMAT.md](LIBRARY_FORMAT.md) for the
+binary layout.
 
 ## Playback and audio engine
 
-`moth` owns the playback engine and uses the common decoder interface for
-FLAC, MP3, WAV, Ogg Vorbis and Opus. The output path is miniaudio on desktop;
-Android instead uses the native core with an Android `AudioTrack` sink. The
-usual desktop defaults are 48,000 Hz, two output channels and a 1,000 ms ring
-buffer. Configuration accepts an output rate from 8,000 to 384,000 Hz and a
-ring duration from 50 to 10,000 ms.
+- Decoders support FLAC, MP3, WAV, Ogg Vorbis and Opus.
+- Desktop audio output uses miniaudio; Android sends native PCM to
+  `AudioTrack`.
+- Defaults: 48 kHz, stereo, 1,000 ms ring buffer. Configurable ranges are
+  8–384 kHz and 50–10,000 ms.
+- Producer-side code decodes, resamples, applies ReplayGain/preamp/clipping
+  prevention and fills the ring buffer.
+- The next track is opened five seconds before the current track ends.
+- The render callback only consumes buffered PCM, applies volume and handles
+  short fades. It must never allocate or lock.
+- Skip/seek uses a 10 ms fade-out before flushing buffered audio.
+- Desktop IPC uses an owner-only Unix socket or Windows named pipe. The daemon
+  has a single-instance lock and optional tray integration.
 
-The producer side decodes and resamples, applies the selected ReplayGain mode,
-preamp and clipping prevention, and fills the ring buffer. It requests/opens
-the next track five seconds before the current track ends. The render callback
-only consumes buffered PCM, applies post-buffer volume and performs the short
-fade required for skip/seek; it must not allocate or take locks. The engine
-uses a 10 ms fade-out before a seek/flush. Track and album gain modes are
-selectable, with track gain as the default.
-
-The daemon's event loop waits on IPC, signals and optional tray activity; it
-wakes periodically for audio production only while playback is active. A
-single-instance lock protects each daemon state directory/socket. Desktop
-clients use owner-only local IPC: a Unix-domain socket on POSIX systems and a
-named pipe on Windows. Android does not use that socket protocol; its service
-calls the native core in-process through JNI.
-
-See [`API.md`](API.md) for the protocol commands and responses.
+See [API.md](API.md) for protocol details.
 
 ## Player interface
 
-The desktop `tpd` interface uses LVGL 9.6.1 and SDL2. The SDL window defaults
-to 960×600 and the interface has layouts for desktop and smaller handheld
-screens, including 640×480 and 480×320. The renderer is software-based. The
-four tabs are:
+The desktop UI uses LVGL 9.6.1 with SDL2, a software renderer and a default
+960×600 window. The interface includes smaller 640×480 and 480×320 layouts.
 
-- **Library** — genre/artist/album navigation, track list, search and track
-  actions.
-- **Time** — twelve weekday/weekend four-hour blocks, learning/confidence
-  status and top genre/artist/album/track summaries.
-- **Mood** — energy/brightness pad, named points from `moods.conf`, Match/Lift,
-  focus, rating and private-mode controls.
-- **Queue** — current queued tracks and queue controls.
+- **Library:** genre/artist/album navigation, tracks, search and track actions.
+- **Time:** twelve weekday/weekend four-hour blocks, learning status and top
+  genre/artist/album/track summaries.
+- **Mood:** energy/brightness pad, named `moods.conf` points, Match/Lift,
+  focus, ratings and private mode.
+- **Queue:** queued tracks and queue controls.
 
-Keyboard, mouse and SDL game-controller input are implemented. A headless
-screenshot mode can render a BMP without opening a physical display. The
-current embedded font fallback covers the characters documented by the
-project, but CJK glyph coverage is not present.
+Keyboard, mouse and SDL game-controller input are implemented. `--screenshot`
+can render a BMP without a physical display. CJK glyph coverage is absent.
 
-## Smart shuffle and learning data
+## Smart shuffle
 
-Smart shuffle is implemented in `src/common/tc_smart.c` as a C11 module using caller-supplied time values and a seedable PRNG. It
-maintains aggregate taste evidence at
-genre, artist, album and sparse track levels, plus time and mood context.
-Track-level context cells are allocated only when a track has relevant
-history. A rolling vibe follows completed tracks and recedes when tracks are
-skipped.
+The algorithm lives in `src/common/tc_smart.c` as a portable C11 module with a
+seedable PRNG and injected timestamps.
 
-The time model contains six four-hour blocks on weekdays and six on weekends.
-The listening day begins at 04:00 local time. Events can be split between the
-two nearest block centres. Mood context uses four energy/brightness quadrants
-plus a fifth "not set" bucket.
+- **Taste hierarchy:** global prior → genre → artist → album → sparse track
+  evidence. Ratings influence the track-level prior.
+- **Time context:** six four-hour blocks for weekdays and six for weekends;
+  the listening day starts at 04:00 local time.
+- **Mood context:** four energy/brightness quadrants plus a "not set" bucket.
+- **Evidence decay:** historical evidence has a 180-day half-life.
+- **Recent history:** up to 50 recent tracks are excluded, bounded to at most
+  one quarter of the library; artists in the recent window receive a 0.2
+  weight multiplier.
+- **Exploration:** 10% of automatic selections are uniform control picks.
+- **Inspection:** `WHY` reports the current pick's factors; `TOP` reports one
+  best item per category for a time block (not a full ranked list).
 
-### Evidence model
+For `p = heard_ms / total_ms`, evidence is recorded as follows:
 
-Let `p = heard_ms / total_ms`. The current evidence weighting is:
-
-| Event | Evidence value | Taste weight | Context weight |
+| Event | Value | Taste weight | Context weight |
 | --- | ---: | ---: | ---: |
-| Manually selected track | 1 | 2 | 1.5 |
-| Track finished (at least 90% heard) | 1 | 1 | 1 |
-| Late skip (75–90% heard) | 1 | 0.5 | 0.5 |
+| Manually selected | 1 | 2 | 1.5 |
+| Finished (at least 90%) | 1 | 1 | 1 |
+| Late skip (75–90%) | 1 | 0.5 | 0.5 |
 | Mid-track skip | `p` | 0.25 | 0.5 |
 | Early skip (`p < 0.25`, or under 30 s and `p < 0.5`) | 0 | 0.25 | 1 |
-| Pause, quit, decode error or output unplug | no evidence | 0 | 0 |
+| Pause, quit, decode error or unplug | none | 0 | 0 |
 
-In-order album playback is down-weighted. Automatic repeat of the same track
-and private-mode listening do not add learning evidence. Historical evidence
-decays with a 180-day half-life. Ratings contribute a prior at the track taste
-level; the hierarchy shrinks track estimates toward album, artist, genre and a
-global prior of 0.6.
-
-For a rated node, the smoothed taste estimate is
+In-order album playback is down-weighted. Automatic repeats and private-mode
+listening do not update learning. The rated taste estimate is
 
 \[
 \theta = \frac{S + 10R + 5\theta_{parent}}{N + 15},
 \qquad R = \frac{stars - 1}{4}.
 \]
 
-Without a rating, the rating term is omitted:
+Without a rating, omit the `10R` and `10` terms. Time/mood fit is shrunk
+against the parent estimate (strength 8) and clamped to 0.25–4. Sound match
+compares a track's estimated mood with the current mood or learned vibe.
 
-\[
-\theta = \frac{S + 5\theta_{parent}}{N + 5}.
-\]
-
-Time/mood fit compares success in the current context with the node's usual
-success rate, shrinks the result toward the parent fit with strength 8, and
-clamps the fit to 0.25–4. Sound match compares the track's estimated mood
-coordinates with the current requested mood or learned vibe. Match/Lift
-changes the target behavior; it does not rewrite track metadata.
-
-The implemented candidate weight combines these terms:
+The candidate weight is
 
 \[
 W = (\theta \cdot T \cdot M \cdot S_m)^{focus}
     \cdot F \cdot \frac{1}{\sqrt{A}} \cdot P_a,
 \]
 
-where `T` is time fit, `M` is mood fit, `S_m` is sound match, `F` is
-freshness, `A` is the artist's catalogue track count and `P_a` is the recent
-artist penalty. Freshness rises with time since the previous play and has a
-small floor. An artist in the recent-artist window receives a 0.2 multiplier.
-Focus defaults to 2.0 and is configurable from 0.5 to 5.0.
+where `T` is time fit, `M` mood fit, `S_m` sound match, `F` freshness, `A`
+artist catalogue size and `P_a` the recent-artist penalty. Focus defaults to
+2.0 (range 0.5–5.0). Freshness increases with time since last play and has a
+small floor.
 
-The selector excludes blocked tracks and a bounded recent-track window, then
-uses weighted sampling. Ten percent of automatic selections are uniform
-control picks; their early-skip rate is compared with smart picks. A time
-block is labelled confident only after the required sample counts and a
-positive z-score above 1.64; otherwise it remains in learning mode. The
-`WHY` command reports the factors for the current smart pick, while `TOP`
-returns the current block's summary. At present, `TOP` exposes one best item
-per category rather than a ranked catalogue.
+A time block is marked confident only after at least 100 smart picks and 20
+control picks in the 90-day window, with a smart/control early-skip difference
+above 1.64 standard errors. Otherwise it remains in learning mode.
 
-`events.log` is append-only. Learning state is reconstructed from it when the
-daemon starts. The separate `state` file stores playback preferences and
-mutable user state such as queue, ratings, blocks and mood. State writes are
-atomic. Private mode suppresses learning records; it is not a filesystem
-privacy or encryption feature.
+`events.log` is append-only and rebuilds learning statistics at daemon startup.
+The separate `state` file stores playback preferences, queue, ratings, blocks
+and current mood. State writes are atomic. Private mode suppresses learning
+records; it is not filesystem encryption or a broader privacy boundary.
 
-## Configuration and persistence
+## Configuration and state
 
-Configuration files are optional UTF-8 INI files in the platform config
-directory:
+- `moth.conf` — daemon/tray behavior, audio output and shuffle defaults.
+- `moods.conf` — up to 32 named energy/brightness points.
+- Legacy fallback: `moart.conf` is read when `moth.conf` is absent.
+- Missing files use built-in defaults; invalid recognised values are reported
+  and skipped, while unknown keys are ignored.
+- `prefd` edits existing INI files and atomically saves them while retaining
+  unrelated lines and comments.
+- A player-set mood expires after two hours. `BLOCK ... today` expires at the
+  next local 04:00 boundary; `never` persists until removed.
+- The queue protocol supports add, clear and list; removing one arbitrary
+  queue entry is not implemented.
 
-- `moth.conf` controls daemon/tray behavior, audio output and shuffle defaults.
-- `moods.conf` defines up to 32 named energy/brightness points.
-- If `moth.conf` is absent, `moth` can read the legacy `moart.conf` filename.
+See [CONFIGURATION.md](CONFIGURATION.md) for paths and accepted values.
 
-Missing files use built-in defaults. Invalid recognised values are reported
-and skipped; unknown keys are ignored. `prefd` edits an existing INI file and
-atomically saves it while retaining unrelated lines and comments. See
-[`CONFIGURATION.md`](CONFIGURATION.md) for paths, accepted ranges and examples.
+## Platform status and limits
 
-A mood entered through the player expires after two hours. A `BLOCK ... today`
-entry expires at the next local 04:00 boundary; `never` blocks persist until
-removed. The current queue API supports adding, clearing and listing entries;
-there is no protocol operation for removing one arbitrary queue item.
+- **Linux desktop:** POSIX IPC, miniaudio, SDL2/LVGL and optional
+  StatusNotifierItem tray. A compatible tray host is required.
+- **Windows:** named-pipe IPC, path/process integration and tray implementation
+  exist; runtime testing is outstanding and global media keys are absent.
+- **PortMaster:** packaging and launcher paths exist; validate audio, display,
+  controls and screen-off playback on real hardware.
+- **Android:** API 33 minimum/API 35 target; foreground media service,
+  notification/media session, audio focus and unplug pause. Selected audio is
+  copied to app-private storage. JNI is in-process; no desktop socket is used.
+- **Buildroot/QEMU:** Buildroot 2025.02.1 x86_64 development image with
+  framebuffer/evdev; not a general-purpose distribution.
+- **Cardputer:** no board support or firmware target exists.
 
-## Platform integration and current limits
+Known gaps at this snapshot:
 
-- **Linux desktop:** POSIX IPC, miniaudio output, SDL2/LVGL window and optional
-  StatusNotifierItem tray integration. The tray requires a compatible host.
-- **Windows:** platform code provides named-pipe IPC, Windows path/process
-  integration and a tray implementation. Current evidence is cross-compilation,
-  not runtime validation; global media-key handling is not implemented.
-- **PortMaster:** packaging and launcher scripts bundle the port files and
-  select architecture-specific executables. Real handheld audio, video,
-  controls and screen-off operation still need testing.
-- **Android:** API 33 minimum, API 35 target, foreground media-playback
-  service, media session/notification, audio focus and noisy-output pause.
-  Selected audio is copied to app-private storage and indexed there. JNI is
-  in-process; this is not the desktop daemon/socket deployment model.
-- **Development OS:** `os/` contains a Buildroot 2025.02.1 external tree and an
-  x86_64 QEMU image path using framebuffer/evdev. This is a development image,
-  not a general-purpose distribution.
-- **Cardputer:** no board support or firmware target is implemented.
+- Windows, Android and PortMaster runtime behavior still needs real-device
+  verification.
+- The build-container change needs a full verification pass on real Debian 13
+  and the configured Nix toolchains.
+- Per-track mood overrides and mood journeys are not wired into the player.
+- Arbitrary single-entry queue removal is absent; `TOP` is not a ranked list.
+- FLAC CPU usage on Cortex-A35 is unmeasured.
 
-The following gaps are known at this snapshot: Windows/Android/PortMaster
-runtime behavior has not been verified on real target hardware; the build
-container change still needs a complete real-Debian/Nix-target verification
-pass; per-track mood overrides and mood journeys are not wired into the player
-workflow; arbitrary single-entry queue removal is absent; `TOP` is not a full
-ranking list; and FLAC CPU usage on Cortex-A35 is unmeasured. Do not remove
-these caveats without new evidence and an updated verification record.
+Update these caveats only when new checks provide evidence. See
+[TESTING.md](TESTING.md) for the device checklist and
+[PROGRESS.md](PROGRESS.md) for the latest recorded results.
 
 ## Licensing
 
-First-party project code uses PolyForm Noncommercial 1.0.0. Vendored libraries
-and embedded fonts retain their separate licenses as documented in
-[`third_party/PINS.md`](../third_party/PINS.md), `third_party/licenses/` and
-`third_party/licenses-exempt/`.
+First-party code uses PolyForm Noncommercial 1.0.0. Vendored libraries and
+fonts retain their own licenses; see [PINS.md](../third_party/PINS.md) and the
+license directories under `third_party/`.
