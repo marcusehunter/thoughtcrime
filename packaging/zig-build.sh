@@ -12,6 +12,7 @@ case "$arch" in
     x86_64) target=x86_64-linux-gnu.2.30; cpu=x86_64 ;;
     arm64) target=aarch64-linux-gnu.2.30; cpu=aarch64 ;;
     arm) target=arm-linux-gnueabihf.2.30; cpu=arm ;;
+    x86) target=x86-linux-gnu.2.30; cpu=i686 ;;
     *) echo "unsupported architecture: $arch" >&2; exit 1 ;;
 esac
 zig=${TC_ZIG:-zig}

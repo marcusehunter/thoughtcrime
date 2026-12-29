@@ -49,25 +49,27 @@ Use `./build test` for the sanitizer test suite. To verify release files, run
 
 | Target | Output | Available architectures | Last verification (2026-12-29) |
 | --- | --- | --- | --- |
-| `debian` | Split `.deb` packages | `x86`, `x86_64`, `arm`, `arm64` | All four built on the stand-in image (below) |
-| `arch` | `PKGBUILD`, `.SRCINFO`, packages | `x86_64` | Built with Debian-style `makepkg` on the stand-in |
-| `portable` | Raw binaries | `x86_64` | Compile script run; glibc, tests and UI checked |
-| `portmaster` | Port ZIP | `x86_64`, `arm`, `arm64` | Compile script run; tests run (ARM under QEMU); no hardware |
+| `debian` | Split `.deb` packages | `x86`, `x86_64`, `arm`, `arm64` | `x86_64` built on Debian 13.8 container |
+| `ubuntu` | Split `.deb` packages | `x86`, `x86_64`, `arm`, `arm64` | `x86_64` built on Debian 13.8 container (`SHA256SUMS` OK) |
+| `fedora` | Split `.rpm` packages | `x86_64`, `arm64` | `x86_64` built via `build_rpm.py` (CPIO/headers/checksums verified; not installed on Fedora) |
+| `rhel` | Split `.rpm` packages | `x86_64`, `arm64` | `x86_64` built via `build_rpm.py` (`SHA256SUMS` OK; not installed on RHEL/Alma) |
+| `opensuse` | Split `.rpm` packages | `x86`, `x86_64`, `arm`, `arm64` | `x86_64` built via `build_rpm.py` (`SHA256SUMS` OK; not installed on openSUSE) |
+| `arch` | `PKGBUILD`, `.SRCINFO`, packages | `x86`, `x86_64`, `arm`, `arm64` | `x86_64` built on Debian 13.8 container; cross-arch flags wired |
+| `portable` | Raw binaries | `x86`, `x86_64`, `arm`, `arm64` | `x86_64` built via Nix (`glibc <= 2.30` & `SHA256SUMS` OK) |
+| `appimage` | AppImage bundle | `x86_64`, `arm64` | `x86_64` built via Nix `appimagekit` (`glibc <= 2.29` app binaries; note Nix runtime interpreter below) |
+| `portmaster` | Port ZIP | `x86_64`, `arm`, `arm64` | `arm64` built via Nix (KMSDRM & `glibc <= 2.30` & `SHA256SUMS` OK); no hardware check |
 | `windows` | ZIP with executables | `x86`, `x86_64`, `arm64` | x86_64 cross-compiled with MinGW outside Nix; never run |
 | `android` | Unsigned APK | `x86`, `x86_64`, `arm`, `arm64` | Not rebuilt since the container change |
 | `os` | Kernel and root filesystem | `x86_64` | Not rebuilt since the container change |
 
-**The stand-in.** The 2026-12-29 checks could not download `debian:trixie-slim`
-or reach the Nix binary cache. `./build test`, `debian`, `arch`, `fuzz` and
-`measure` ran in the Containerfile built on Ubuntu 24.04
-(`TC_BASE_IMAGE`). The compile steps of `portable` and `portmaster` ran in
-that image with zig 0.13 from PyPI. Run each target once on a real Debian 13
-base before relying on it.
-
-Ubuntu, Fedora, RHEL and openSUSE are listed in the build menu but their
-packaging targets are not yet ported. AppImage output and the optional
-Cardputer target are not implemented. The architecture list describes build
-options, and the verification column records builds already performed.
+RPM targets (`fedora`, `rhel`, `opensuse`) are assembled inside the single
+Debian 13 + Nix image by `packaging/rpm/build_rpm.py` (deterministic gzipped
+`newc` CPIO payload, RPM v4 headers, SHA-256 digests). They still need
+install/uninstall testing with `dnf`/`rpm`/`zypper` on the target distros.
+Note: Nix's `appimagekit` embeds an AppImage runtime linked to the Nix store
+dynamic linker (`/nix/store/.../ld-linux-x86-64.so.2`); swap in a static
+Type-2 AppImage runtime before distributing to non-Nix hosts.
+The optional `cardputer` target (Stage 11) remains unported.
 
 `./build all` runs unit tests and builds Debian x86_64 and arm64, Arch
 x86_64, portable x86_64, Windows x86_64 and PortMaster x86_64. Build Android,

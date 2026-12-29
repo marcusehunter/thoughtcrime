@@ -30,13 +30,14 @@ require_podman() {
 print_list() {
     cat <<'EOF'
 Target      Output                                  Build environment    Archs
-debian      .deb (thoughtcrime + settings)          Debian 13            x86, x86_64, arm, arm64 [stage0: x86_64, arm64]
-ubuntu      .deb (thoughtcrime + settings)          Ubuntu               x86_64, arm, arm64 [unported]
-fedora      .rpm (thoughtcrime + settings)          Fedora               x86_64, arm64 [unported]
-rhel        .rpm (thoughtcrime + settings)          AlmaLinux            x86_64, arm64 [unported]
-opensuse    .rpm (thoughtcrime + settings)          openSUSE             x86*, x86_64, arm*, arm64 [unported]
-arch        PKGBUILD, .SRCINFO, .pkg.tar.zst        Debian 13 makepkg    x86*, x86_64, arm*, arm64 [stage0: x86_64]
-portable    Raw binaries (glibc <= 2.30)            Nix (zig cc)         x86_64
+debian      .deb (thoughtcrime + prefd)             Debian 13            x86, x86_64, arm, arm64
+ubuntu      .deb (thoughtcrime + prefd)             Debian 13 (compat)   x86, x86_64, arm, arm64
+fedora      .rpm (thoughtcrime + prefd)             Debian 13 (build_rpm) x86_64, arm64
+rhel        .rpm (thoughtcrime + prefd)             Debian 13 (build_rpm) x86_64, arm64
+opensuse    .rpm (thoughtcrime + prefd)             Debian 13 (build_rpm) x86*, x86_64, arm*, arm64
+arch        PKGBUILD, .SRCINFO, .pkg.tar.zst        Debian 13 makepkg    x86*, x86_64, arm*, arm64
+portable    Raw binaries (glibc <= 2.30)            Nix (zig cc)         x86*, x86_64, arm, arm64
+appimage    AppImage bundle                         Debian 13 + Nix      x86_64, arm64
 portmaster  Port .zip                               Nix (zig cc)         x86_64*, arm, arm64
 windows     .zip with .exe                          Nix (MinGW)          x86, x86_64, arm64 [x86_64 built]
 android     unsigned .apk                           Nix + user SDK/NDK   x86, x86_64, arm, arm64 [arm64 built]
@@ -242,22 +243,25 @@ debian_arch_map() {
     esac
 }
 
-build_debian() {
-    local arch="$1"
+build_deb_distro() {
+    local distro="$1"
+    local arch="$2"
+    local deb_rel="$3"
     local map deb_arch prefix triplet cpu
     map="$(debian_arch_map "$arch")"
     read -r deb_arch prefix triplet cpu <<<"$map"
     ensure_image
 
-    local out_dir="${DIST_DIR}/debian/${arch}"
+    local out_dir="${DIST_DIR}/${distro}/${arch}"
     rm -rf "$out_dir"
     mkdir -p "$out_dir"
     local log_file="${out_dir}/build.log"
 
-    printf '[debian/%s] building (--network none)\n' "$arch"
+    printf '[%s/%s] building (--network none)\n' "$distro" "$arch"
     podman run --rm --network none \
         -e SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" \
         -e DEB_ARCH="$deb_arch" \
+        -e DEB_REL="$deb_rel" \
         -e TC_PREFIX="$prefix" -e TC_TRIPLET="$triplet" -e TC_CPU="$cpu" \
         -e TC_VERSION="$TC_VERSION" \
         -v "$ROOT_DIR:/work:ro" \
@@ -302,7 +306,7 @@ build_debian() {
             mkdir -p "$p1/DEBIAN"
             cat > "$p1/DEBIAN/control" <<EOF
 Package: thoughtcrime
-Version: ${TC_VERSION}-1
+Version: ${TC_VERSION}-${DEB_REL}
 Section: sound
 Priority: optional
 Architecture: ${DEB_ARCH}
@@ -312,7 +316,7 @@ Maintainer: Thoughtcrime Contributors
 Description: Lightweight C11 music player (mom, moth, tpd)
 EOF
             find "$p1" -exec touch -h -d "@${SOURCE_DATE_EPOCH}" {} +
-            dpkg-deb --build --root-owner-group "$p1" "/out/thoughtcrime_${TC_VERSION}-1_${DEB_ARCH}.deb"
+            dpkg-deb --build --root-owner-group "$p1" "/out/thoughtcrime_${TC_VERSION}-${DEB_REL}_${DEB_ARCH}.deb"
 
             # Package 2: prefd
             p2=/tmp/pkg-settings
@@ -324,7 +328,7 @@ EOF
             mkdir -p "$p2/DEBIAN"
             cat > "$p2/DEBIAN/control" <<EOF
 Package: prefd
-Version: ${TC_VERSION}-1
+Version: ${TC_VERSION}-${DEB_REL}
 Section: sound
 Priority: optional
 Architecture: ${DEB_ARCH}
@@ -333,16 +337,192 @@ Maintainer: Thoughtcrime Contributors
 Description: Optional settings editor for Thoughtcrime
 EOF
             find "$p2" -exec touch -h -d "@${SOURCE_DATE_EPOCH}" {} +
-            dpkg-deb --build --root-owner-group "$p2" "/out/prefd_${TC_VERSION}-1_${DEB_ARCH}.deb"
-        ' >"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "debian/$arch failed"; }
+            dpkg-deb --build --root-owner-group "$p2" "/out/prefd_${TC_VERSION}-${DEB_REL}_${DEB_ARCH}.deb"
+        ' >"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "$distro/$arch failed"; }
 
     write_checksums "$out_dir"
-    printf '[debian/%s] done -> %s\n' "$arch" "$out_dir"
+    printf '[%s/%s] done -> %s\n' "$distro" "$arch" "$out_dir"
+}
+
+build_debian() {
+    build_deb_distro debian "$1" 1
+}
+
+build_ubuntu() {
+    build_deb_distro ubuntu "$1" 1ubuntu1
+}
+
+rpm_arch_map() {
+    case "$1" in
+        x86_64) echo "x86_64 x86_64-linux-gnu x86_64-linux-gnu x86_64" ;;
+        arm64)  echo "aarch64 aarch64-linux-gnu aarch64-linux-gnu aarch64" ;;
+        x86)    echo "i686 i686-linux-gnu i686-linux-gnu i686" ;;
+        arm)    echo "armv7hl arm-linux-gnueabihf arm-linux-gnueabihf arm" ;;
+        *) die "unsupported rpm arch: $1" ;;
+    esac
+}
+
+build_rpm() {
+    local distro="$1"
+    local arch="$2"
+    local rel deps map rpm_arch prefix triplet cpu
+    case "$distro" in
+        fedora)
+            case "$arch" in x86_64|arm64) ;; *) die "unsupported fedora arch: $arch" ;; esac
+            rel="1.fc41"
+            deps="glibc alsa-lib libX11 libXext libXrandr libXcursor libXfixes libXi libXScrnSaver"
+            ;;
+        rhel)
+            case "$arch" in x86_64|arm64) ;; *) die "unsupported rhel arch: $arch" ;; esac
+            rel="1.el9"
+            deps="glibc alsa-lib libX11 libXext libXrandr libXcursor libXfixes libXi libXScrnSaver"
+            ;;
+        opensuse)
+            case "$arch" in x86|x86_64|arm|arm64) ;; *) die "unsupported opensuse arch: $arch" ;; esac
+            rel="1.lp156"
+            deps="glibc libasound2 libX11-6 libXext6 libXrandr2 libXcursor1 libXfixes3 libXi6 libXss1"
+            ;;
+        *) die "unsupported rpm distro: $distro" ;;
+    esac
+    map="$(rpm_arch_map "$arch")"
+    read -r rpm_arch prefix triplet cpu <<<"$map"
+    ensure_image
+
+    local out_dir="${DIST_DIR}/${distro}/${arch}"
+    rm -rf "$out_dir"
+    mkdir -p "$out_dir"
+    local log_file="${out_dir}/build.log"
+
+    printf '[%s/%s] building (--network none)\n' "$distro" "$arch"
+    podman run --rm --network none \
+        -e SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" \
+        -e RPM_ARCH="$rpm_arch" \
+        -e RPM_REL="$rel" \
+        -e RPM_DEPS="$deps" \
+        -e TC_PREFIX="$prefix" -e TC_TRIPLET="$triplet" -e TC_CPU="$cpu" \
+        -e TC_VERSION="$TC_VERSION" \
+        -v "$ROOT_DIR:/work:ro" \
+        -v "$out_dir:/out:rw" \
+        "$IMG" bash -euo pipefail -c '
+            export TZ=UTC LC_ALL=C
+            cross=()
+            if [ "$RPM_ARCH" != x86_64 ]; then
+                cross=(-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR="$TC_CPU"
+                    -DCMAKE_LIBRARY_ARCHITECTURE="$TC_TRIPLET")
+                [ "$RPM_ARCH" != armv7hl ] || cross+=(-DOPUS_DISABLE_INTRINSICS=ON)
+                export PKG_CONFIG_LIBDIR="/usr/lib/$TC_TRIPLET/pkgconfig:/usr/share/pkgconfig"
+            fi
+            cmake -S /work -B /tmp/build \
+                -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+                -DCMAKE_C_COMPILER="$TC_PREFIX-gcc" \
+                -DCMAKE_CXX_COMPILER="$TC_PREFIX-g++" "${cross[@]}"
+            cmake --build /tmp/build -j"$(nproc)"
+            for want in ALSA PULSEAUDIO X11 WAYLAND KMSDRM; do
+                grep -rqs --include=SDL_config.h "^#define SDL_.*DRIVER_$want 1" /tmp/build ||
+                    { echo "SDL was configured without $want" >&2; exit 1; }
+            done
+
+            # Package 1: thoughtcrime
+            p1=/tmp/rpm-thoughtcrime
+            rm -rf "$p1"
+            install -Dm755 /tmp/build/mom "$p1/usr/bin/mom"
+            install -Dm755 /tmp/build/moth "$p1/usr/bin/moth"
+            install -Dm755 /tmp/build/tpd "$p1/usr/bin/tpd"
+            install -Dm644 /work/packaging/common/thoughtcrime.desktop "$p1/usr/share/applications/thoughtcrime.desktop"
+            install -Dm644 /work/packaging/common/thoughtcrime.svg "$p1/usr/share/icons/hicolor/scalable/apps/thoughtcrime.svg"
+            install -Dm644 /work/packaging/common/moth.service "$p1/usr/lib/systemd/user/moth.service"
+            install -Dm644 /work/LICENSE.md "$p1/usr/share/licenses/thoughtcrime/LICENSE.md"
+            install -Dm644 /work/NOTICE "$p1/usr/share/licenses/thoughtcrime/NOTICE"
+            cp -a /work/third_party/licenses/. /work/third_party/licenses-exempt/. \
+                "$p1/usr/share/licenses/thoughtcrime/"
+            req_args=()
+            for d in $RPM_DEPS; do req_args+=(--require "$d"); done
+            python3 /work/packaging/rpm/build_rpm.py \
+                --root "$p1" \
+                --output "/out/thoughtcrime-${TC_VERSION}-${RPM_REL}.${RPM_ARCH}.rpm" \
+                --name thoughtcrime \
+                --version "$TC_VERSION" \
+                --release "$RPM_REL" \
+                --arch "$RPM_ARCH" \
+                --summary "Lightweight C11 music player (mom, moth, tpd)" \
+                --description "Lightweight C11 music player with smart shuffle." \
+                "${req_args[@]}"
+
+            # Package 2: prefd
+            p2=/tmp/rpm-prefd
+            rm -rf "$p2"
+            install -Dm755 /tmp/build/prefd "$p2/usr/bin/prefd"
+            install -Dm644 /work/packaging/common/prefd.desktop "$p2/usr/share/applications/prefd.desktop"
+            install -Dm644 /work/LICENSE.md "$p2/usr/share/licenses/prefd/LICENSE.md"
+            install -Dm644 /work/NOTICE "$p2/usr/share/licenses/prefd/NOTICE"
+            python3 /work/packaging/rpm/build_rpm.py \
+                --root "$p2" \
+                --output "/out/prefd-${TC_VERSION}-${RPM_REL}.${RPM_ARCH}.rpm" \
+                --name prefd \
+                --version "$TC_VERSION" \
+                --release "$RPM_REL" \
+                --arch "$RPM_ARCH" \
+                --summary "Optional settings editor for Thoughtcrime" \
+                --description "Optional CLI settings editor for Thoughtcrime INI files." \
+                --require glibc
+        ' >"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "$distro/$arch failed"; }
+
+    write_checksums "$out_dir"
+    printf '[%s/%s] done -> %s\n' "$distro" "$arch" "$out_dir"
+}
+
+build_appimage() {
+    local arch="$1"
+    case "$arch" in x86_64|arm64) ;; *) die "unsupported appimage arch: $arch" ;; esac
+    ensure_image
+
+    local out_dir="${DIST_DIR}/appimage/${arch}"
+    rm -rf "$out_dir"
+    mkdir -p "$out_dir"
+    local log_file="${out_dir}/build.log"
+
+    printf '[appimage/%s] fetching pinned toolchains\n' "$arch"
+    nix_fetch portable >"$log_file" 2>&1 ||
+        { tail -n 30 "$log_file" >&2; die "appimage portable toolchain fetch failed"; }
+    nix_fetch appimage >>"$log_file" 2>&1 ||
+        { tail -n 30 "$log_file" >&2; die "appimage toolchain fetch failed"; }
+    printf '[appimage/%s] building (--network none)\n' "$arch"
+    nix_run portable -v "$out_dir:/out:rw" -- bash -euo pipefail -c '
+            export TZ=UTC LC_ALL=C
+            /work/packaging/zig-build.sh "$1" /work /tmp/build
+            for bin in mom moth tpd prefd; do
+                /work/packaging/check-elf.sh "/tmp/build/$bin"
+                install -Dm755 "/tmp/build/$bin" "/out/AppDir/usr/bin/$bin"
+            done
+        ' _ "$arch" >>"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "appimage/$arch compile failed"; }
+    nix_run appimage -e TC_VERSION="$TC_VERSION" -v "$out_dir:/out:rw" -- bash -euo pipefail -c '
+            export TZ=UTC LC_ALL=C
+            ai_arch=$( [ "$1" = arm64 ] && echo aarch64 || echo x86_64 )
+            dir=/out/AppDir
+            install -Dm644 /work/packaging/common/thoughtcrime.desktop "$dir/thoughtcrime.desktop"
+            install -Dm644 /work/packaging/common/thoughtcrime.svg "$dir/thoughtcrime.svg"
+            install -Dm644 /work/packaging/common/thoughtcrime.svg "$dir/usr/share/icons/hicolor/scalable/apps/thoughtcrime.svg"
+            install -Dm644 /work/LICENSE.md "$dir/usr/share/doc/thoughtcrime/LICENSE.md"
+            install -Dm644 /work/NOTICE "$dir/usr/share/doc/thoughtcrime/NOTICE"
+            cp -a /work/third_party/licenses/. /work/third_party/licenses-exempt/. \
+                "$dir/usr/share/doc/thoughtcrime/"
+            cat > "$dir/AppRun" <<APPRUN
+#!/bin/sh
+HERE="\$(dirname "\$(readlink -f "\$0")")"
+exec "\$HERE/usr/bin/tpd" "\$@"
+APPRUN
+            chmod 0755 "$dir/AppRun"
+            ARCH="$ai_arch" APPIMAGE_EXTRACT_AND_RUN=1 appimagetool --no-appstream \
+                "$dir" "/out/Thoughtcrime-${TC_VERSION}-${ai_arch}.AppImage"
+            rm -rf "$dir"
+        ' _ "$arch" >>"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "appimage/$arch pack failed"; }
+    write_checksums "$out_dir"
+    printf '[appimage/%s] done -> %s\n' "$arch" "$out_dir"
 }
 
 build_portable() {
     local arch="$1"
-    [ "$arch" = "x86_64" ] || die "portable/$arch not yet ported (only x86_64)"
+    case "$arch" in x86|x86_64|arm|arm64) ;; *) die "unsupported portable arch: $arch" ;; esac
     ensure_image
 
     local out_dir="${DIST_DIR}/portable/${arch}"
@@ -371,9 +551,21 @@ build_portable() {
     printf '[portable/%s] done -> %s\n' "$arch" "$out_dir"
 }
 
+arch_arch_map() {
+    case "$1" in
+        x86_64) echo "x86_64 x86_64-linux-gnu x86_64-linux-gnu x86_64" ;;
+        arm64)  echo "aarch64 aarch64-linux-gnu aarch64-linux-gnu aarch64" ;;
+        x86)    echo "i686 i686-linux-gnu i686-linux-gnu i686" ;;
+        arm)    echo "armv7h arm-linux-gnueabihf arm-linux-gnueabihf arm" ;;
+        *) die "unsupported arch target: $1" ;;
+    esac
+}
+
 build_arch() {
     local arch="$1"
-    [ "$arch" = "x86_64" ] || die "arch/$arch not yet ported in Stage 0 (only x86_64)"
+    local map pkg_arch prefix triplet cpu
+    map="$(arch_arch_map "$arch")"
+    read -r pkg_arch prefix triplet cpu <<<"$map"
     ensure_image
 
     local out_dir="${DIST_DIR}/arch/${arch}"
@@ -387,6 +579,8 @@ build_arch() {
     printf '[arch/%s] building (--network none)\n' "$arch"
     podman run --rm --network none \
         -e SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" \
+        -e TC_ARCH="$pkg_arch" \
+        -e TC_PREFIX="$prefix" -e TC_TRIPLET="$triplet" -e TC_CPU="$cpu" \
         -v "$ROOT_DIR:/work:ro" \
         -v "$out_dir:/out:rw" \
         "$IMG" bash -euo pipefail -c '
@@ -394,7 +588,7 @@ build_arch() {
             mkdir -p /tmp/pkgbuild
             cp /work/packaging/arch/PKGBUILD /tmp/pkgbuild/PKGBUILD
             chown -R builder:builder /tmp/pkgbuild
-            su -s /bin/bash builder -c "cd /tmp/pkgbuild && SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH TC_SRC_DIR=/work PKGEXT=.pkg.tar.zst makepkg --nodeps --skipchecksums --noconfirm"
+            su -s /bin/bash builder -c "cd /tmp/pkgbuild && CARCH=$TC_ARCH TC_ARCH=$TC_ARCH TC_PREFIX=$TC_PREFIX TC_TRIPLET=$TC_TRIPLET TC_CPU=$TC_CPU SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH TC_SRC_DIR=/work PKGEXT=.pkg.tar.zst makepkg --nodeps --skipchecksums --noconfirm"
             cp /tmp/pkgbuild/*.pkg.tar.zst /out/
         ' >"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "arch/$arch failed"; }
 
@@ -517,11 +711,33 @@ dispatch_target() {
                 build_debian "$arch"
             fi
             ;;
+        ubuntu)
+            if [ "$arch" = "all" ]; then
+                for a in x86 x86_64 arm arm64; do build_ubuntu "$a"; done
+            else
+                build_ubuntu "$arch"
+            fi
+            ;;
         arch)
-            if [ "$arch" = "all" ]; then build_arch x86_64; else build_arch "$arch"; fi
+            if [ "$arch" = "all" ]; then
+                for a in x86 x86_64 arm arm64; do build_arch "$a"; done
+            else
+                build_arch "$arch"
+            fi
             ;;
         portable)
-            if [ "$arch" = "all" ]; then build_portable x86_64; else build_portable "$arch"; fi
+            if [ "$arch" = "all" ]; then
+                for a in x86 x86_64 arm arm64; do build_portable "$a"; done
+            else
+                build_portable "$arch"
+            fi
+            ;;
+        appimage)
+            if [ "$arch" = "all" ]; then
+                for a in x86_64 arm64; do build_appimage "$a"; done
+            else
+                build_appimage "$arch"
+            fi
             ;;
         test)
             run_tests
@@ -535,8 +751,19 @@ dispatch_target() {
         os)
             build_os "$arch"
             ;;
-        ubuntu|fedora|rhel|opensuse)
-            die "target '$target' is listed in the spec but not yet ported in Stage 0"
+        fedora|rhel)
+            if [ "$arch" = "all" ]; then
+                for a in x86_64 arm64; do build_rpm "$target" "$a"; done
+            else
+                build_rpm "$target" "$arch"
+            fi
+            ;;
+        opensuse)
+            if [ "$arch" = "all" ]; then
+                for a in x86 x86_64 arm arm64; do build_rpm opensuse "$a"; done
+            else
+                build_rpm opensuse "$arch"
+            fi
             ;;
         windows)
             if [ "$arch" = "all" ]; then

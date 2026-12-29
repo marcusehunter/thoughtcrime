@@ -574,6 +574,8 @@ static void draw(ui *u) {
         draw_mood(u, top, height);
     } else {
         draw_list(u, TC_PANE_QUEUE, 4, top, u->w - 8, height - 28);
+        button(u, u->w - 220, top + height - 24, 90, 22, "Remove", 0,
+               TC_ACT_QUEUE_REMOVE, 0);
         button(u, u->w - 124, top + height - 24, 120, 22, "Clear queue", 0,
                TC_ACT_QUEUE_CLEAR, 0);
     }

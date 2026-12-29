@@ -15,9 +15,19 @@ sha256sums=()
 
 build() {
     local srcdir_root="${TC_SRC_DIR:-$startdir/../..}"
+    local cross=()
+    if [ -n "${TC_PREFIX:-}" ]; then
+        cross+=(-DCMAKE_C_COMPILER="$TC_PREFIX-gcc" -DCMAKE_CXX_COMPILER="$TC_PREFIX-g++")
+    fi
+    if [ -n "${TC_TRIPLET:-}" ] && [ "${TC_ARCH:-}" != "x86_64" ]; then
+        cross+=(-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR="${TC_CPU:-x86_64}"
+            -DCMAKE_LIBRARY_ARCHITECTURE="$TC_TRIPLET")
+        [ "${TC_ARCH:-}" != "armv7h" ] || cross+=(-DOPUS_DISABLE_INTRINSICS=ON)
+        export PKG_CONFIG_LIBDIR="/usr/lib/$TC_TRIPLET/pkgconfig:/usr/share/pkgconfig"
+    fi
     cmake -S "$srcdir_root" -B "$srcdir/build" \
         -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_INSTALL_PREFIX=/usr
+        -DCMAKE_INSTALL_PREFIX=/usr "${cross[@]}"
     cmake --build "$srcdir/build" -j"$(nproc)"
 }
 

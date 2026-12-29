@@ -212,7 +212,7 @@ void tc_proto_handle(tc_player_state *s, const char *line,
         snprintf(out->event, sizeof(out->event), "EV\tREPEAT\t%s\n", f[1]);
         snprintf(out->reply, sizeof(out->reply), "OK\t%s\n", f[1]);
     } else if (strcmp(cmd, "QUEUE") == 0) {
-        if (nf < 2) { set_err(out, "BAD_ARG", "expected add|clear|list"); return; }
+        if (nf < 2) { set_err(out, "BAD_ARG", "expected add|remove|clear|list"); return; }
         if (strcmp(f[1], "add") == 0 && nf >= 3) {
             uint64_t idx = 0;
             if (!parse_u64_strict(f[2], &idx) || idx > UINT32_MAX) {
@@ -223,6 +223,20 @@ void tc_proto_handle(tc_player_state *s, const char *line,
                 s->queue[s->queue_count++] = (uint32_t)idx;
                 out->state_dirty = 1;
             }
+            snprintf(out->reply, sizeof(out->reply), "OK\t%u\n",
+                     (unsigned int)s->queue_count);
+        } else if (strcmp(f[1], "remove") == 0 && nf >= 3) {
+            uint64_t pos = 0;
+            if (!parse_u64_strict(f[2], &pos) || pos >= s->queue_count) {
+                set_err(out, "BAD_ARG", "queue position out of range");
+                return;
+            }
+            if (pos + 1u < s->queue_count) {
+                memmove(s->queue + pos, s->queue + pos + 1u,
+                        (size_t)(s->queue_count - pos - 1u) * sizeof(s->queue[0]));
+            }
+            s->queue_count--;
+            out->state_dirty = 1;
             snprintf(out->reply, sizeof(out->reply), "OK\t%u\n",
                      (unsigned int)s->queue_count);
         } else if (strcmp(f[1], "clear") == 0) {
@@ -238,7 +252,7 @@ void tc_proto_handle(tc_player_state *s, const char *line,
             }
             snprintf(out->reply + pos, sizeof(out->reply) - pos, ".\n");
         } else {
-            set_err(out, "BAD_ARG", "expected add <idx>|clear|list");
+            set_err(out, "BAD_ARG", "expected add <idx>|remove <pos>|clear|list");
         }
     } else if (strcmp(cmd, "RATE") == 0) {
         uint64_t tid = 0;

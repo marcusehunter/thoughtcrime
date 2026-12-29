@@ -39,6 +39,9 @@
         android = pkgs.mkShell {
           packages = with pkgs; [ cmake ninja python3 jdk17 ];
         };
+        appimage = pkgs.mkShellNoCC {
+          packages = with pkgs; [ appimagekit squashfsTools python3 ];
+        };
       };
     };
 }

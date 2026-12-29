@@ -33,6 +33,7 @@ esac
 daemon_pid=
 cleanup() {
     if [ -n "$daemon_pid" ]; then
+        "${GAMEDIR}/moth.$arch" --stop >/dev/null 2>&1 || true
         kill "$daemon_pid" 2>/dev/null || true
         wait "$daemon_pid" 2>/dev/null || true
     fi

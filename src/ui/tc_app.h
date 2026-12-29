@@ -39,6 +39,7 @@ typedef enum tc_action {
     TC_ACT_POINT,        /* named mood point */
     TC_ACT_MOOD_CLEAR,
     TC_ACT_FOCUS,        /* +1 or -1 step of 0.5 */
+    TC_ACT_QUEUE_REMOVE, /* remove selected entry from queue */
     TC_ACT_QUEUE_CLEAR,
     TC_ACT_PANE          /* library column on small screens */
 } tc_action;

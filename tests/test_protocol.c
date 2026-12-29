@@ -59,10 +59,25 @@ int test_protocol_all(void) {
     CHECK(s.repeat == TC_REPEAT_ALL, "REPEAT all");
     tc_proto_handle(&s, "QUEUE\tadd\t7", stub_reload, NULL, &res);
     CHECK(s.queue_count == 1u, "QUEUE add");
+    tc_proto_handle(&s, "QUEUE\tadd\t11", stub_reload, NULL, &res);
+    tc_proto_handle(&s, "QUEUE\tadd\t19", stub_reload, NULL, &res);
+    CHECK(s.queue_count == 3u, "QUEUE add 3");
+    tc_proto_handle(&s, "QUEUE\tremove\t1", stub_reload, NULL, &res);
+    CHECK(strncmp(res.reply, "OK\t2", 4) == 0 && s.queue_count == 2u &&
+          s.queue[0] == 7u && s.queue[1] == 19u && res.state_dirty == 1,
+          "QUEUE remove middle");
+    tc_proto_handle(&s, "QUEUE\tremove\t5", stub_reload, NULL, &res);
+    CHECK(strncmp(res.reply, "ERR\tBAD_ARG", 11) == 0 && s.queue_count == 2u,
+          "QUEUE remove out of range");
+    tc_proto_handle(&s, "QUEUE\tremove\t1", stub_reload, NULL, &res);
+    CHECK(strncmp(res.reply, "OK\t1", 4) == 0 && s.queue_count == 1u &&
+          s.queue[0] == 7u, "QUEUE remove last");
     tc_proto_handle(&s, "QUEUE\tlist", stub_reload, NULL, &res);
     CHECK(strstr(res.reply, "7\n.\n") != NULL, "QUEUE list terminator");
     tc_proto_handle(&s, "NEXT", stub_reload, NULL, &res);
     CHECK(s.current_idx == 7u && s.queue_count == 0u, "NEXT pops queue");
+    tc_proto_handle(&s, "QUEUE\tremove\t0", stub_reload, NULL, &res);
+    CHECK(strncmp(res.reply, "ERR\tBAD_ARG", 11) == 0, "QUEUE remove empty");
     tc_proto_handle(&s, "PREV", stub_reload, NULL, &res);
     CHECK(s.current_idx == 6u, "PREV");
     tc_proto_handle(&s, "QUEUE\tclear", stub_reload, NULL, &res);
@@ -105,6 +120,8 @@ int test_protocol_all(void) {
     CHECK(strncmp(res.reply, "ERR\tBAD_CMD", 11) == 0, "unknown cmd error");
 
     /* State atomic persistence round-trip. */
+    tc_proto_handle(&s, "QUEUE\tadd\t5", stub_reload, NULL, &res);
+    tc_proto_handle(&s, "QUEUE\tadd\t12", stub_reload, NULL, &res);
     tc_proto_handle(&s, "BLOCK\tartist\t42\ttoday", stub_reload, NULL, &res);
     tc_proto_handle(&s, "BLOCK\tgenre\t77\tnever", stub_reload, NULL, &res);
     CHECK(s.block_count == 2 && s.blocks[0].expires_at > 0 &&
@@ -116,9 +133,16 @@ int test_protocol_all(void) {
     CHECK(s2.volume == 42 && s2.shuffle == TC_SHUFFLE_ALBUM &&
           s2.repeat == TC_REPEAT_ALL && s2.private_mode == 1 &&
           s2.lift_mode == 1, "state restored accurately");
+    CHECK(s2.queue_count == 2 && s2.queue[0] == 5u && s2.queue[1] == 12u,
+          "queue restored");
+    CHECK(s2.mood_set == 1 && s2.mood_energy > 0.49f && s2.mood_energy < 0.51f &&
+          s2.mood_brightness < -0.49f && s2.mood_brightness > -0.51f &&
+          s2.mood_at == s.mood_at, "mood restored");
     CHECK(s2.rating_count == 1 && s2.ratings[0].track_id == 100 &&
           s2.ratings[0].stars == 5 && s2.block_count == 2,
           "ratings and blocks restored");
+    CHECK(tc_state_prune_blocks(&s2, s.mood_at + TC_MOOD_SECONDS) == 1 &&
+          s2.mood_set == 0, "mood expires after two hours");
     CHECK(tc_state_prune_blocks(&s2, s.blocks[0].expires_at) == 1 &&
           s2.block_count == 1 && s2.blocks[0].id == 77,
           "temporary blocks expire and permanent blocks remain");

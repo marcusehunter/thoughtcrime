@@ -619,6 +619,12 @@ void tc_app_do(tc_app *a, tc_action act, long arg) {
         if (arg >= TC_PANE_GENRE && arg <= TC_PANE_TRACK)
             a->model.active_pane = (tc_lib_pane)arg;
         break;
+    case TC_ACT_QUEUE_REMOVE:
+        if (a->queue_list.sel < a->queue_count) {
+            commandf(a, "QUEUE\tremove", (unsigned long long)a->queue_list.sel);
+            read_queue(a);
+        }
+        break;
     case TC_ACT_QUEUE_CLEAR: command(a, "QUEUE\tclear"); read_queue(a); break;
     case TC_ACT_QUIT_ALL:
         if (tc_app_connect(a, 0)) {

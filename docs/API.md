@@ -38,7 +38,7 @@ Error codes: `BAD_CMD`, `BAD_ARG`, `BAD_VERSION`, `NOT_FOUND`, `TOO_LONG`,
 | `VOLUME` | `<0..100>` | `OK\t<vol>` |
 | `SHUFFLE` | `off\|album\|plain\|smart` | `OK\t<mode>` |
 | `REPEAT` | `off\|one\|all` | `OK\t<mode>` |
-| `QUEUE` | `add\t<idx>` \| `clear` \| `list` | `OK` (or list terminated by `.`) |
+| `QUEUE` | `add\t<idx>` \| `remove\t<pos>` \| `clear` \| `list` | `OK` (with count for `add`/`remove`, or list terminated by `.`) |
 | `RATE` | `<track_id>` `[1..5]` | `OK`; without stars, `OK\t<stars>` (0 if unrated) |
 | `BLOCK` | `<track\|artist\|genre>\t<id>\t<today\|never>` | `OK` |
 | `UNBLOCK` | `<track\|artist\|genre>\t<id>` | `OK` |

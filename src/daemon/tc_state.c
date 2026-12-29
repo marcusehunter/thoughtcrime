@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <errno.h>
+#include <math.h>
 
 static int parse_decimal(const char *text, uint64_t *out) {
     char *end;
@@ -116,6 +117,32 @@ tc_status tc_state_load(tc_player_state *s, const char *path) {
         } else if (strcmp(k, "pos_ms") == 0) {
             uint64_t pos;
             if (parse_decimal(v, &pos)) s->pos_ms = pos;
+        } else if (strcmp(k, "mood") == 0) {
+            char *first = strchr(v, ','), *second;
+            char *end1 = NULL, *end2 = NULL;
+            double e, b;
+            uint64_t at;
+            if (!first) continue;
+            *first++ = '\0';
+            second = strchr(first, ',');
+            if (!second) continue;
+            *second++ = '\0';
+            e = strtod(v, &end1);
+            b = strtod(first, &end2);
+            if (end1 != v && *end1 == '\0' && end2 != first && *end2 == '\0' &&
+                isfinite(e) && isfinite(b) &&
+                e >= -1.0 && e <= 1.0 && b >= -1.0 && b <= 1.0 &&
+                parse_decimal(second, &at) && at <= INT64_MAX) {
+                s->mood_set = 1;
+                s->mood_energy = (float)e;
+                s->mood_brightness = (float)b;
+                s->mood_at = (int64_t)at;
+            }
+        } else if (strcmp(k, "queue") == 0 && s->queue_count < TC_QUEUE_MAX) {
+            uint64_t idx;
+            if (parse_decimal(v, &idx) && idx <= UINT32_MAX) {
+                s->queue[s->queue_count++] = (uint32_t)idx;
+            }
         } else if (strcmp(k, "rating") == 0 && s->rating_count < TC_RATINGS_MAX) {
             char *comma = strchr(v, ',');
             uint64_t id, stars;
@@ -180,6 +207,14 @@ tc_status tc_state_save_atomic(const tc_player_state *s, const char *path) {
                 s->private_mode ? 1 : 0,
                 (unsigned int)s->current_idx,
                 (unsigned long long)s->pos_ms);
+    if (written >= 0 && s->mood_set) {
+        written = fprintf(fp, "mood=%.4f,%.4f,%lld\n",
+                          (double)s->mood_energy,
+                          (double)s->mood_brightness,
+                          (long long)s->mood_at);
+    }
+    for (i = 0; written >= 0 && i < s->queue_count && i < TC_QUEUE_MAX; i++)
+        written = fprintf(fp, "queue=%u\n", (unsigned int)s->queue[i]);
     for (i = 0; written >= 0 && i < s->rating_count && i < TC_RATINGS_MAX; i++)
         written = fprintf(fp, "rating=%llu,%u\n",
                           (unsigned long long)s->ratings[i].track_id,

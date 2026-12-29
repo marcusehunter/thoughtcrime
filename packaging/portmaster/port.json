@@ -6,8 +6,8 @@
   "items_opt": null,
   "attr": {
     "title": "Thoughtcrime",
-    "desc": "A lightweight music player",
-    "inst": "Place music in the port's music directory, then launch.",
+    "desc": "A lightweight C11 music player with smart shuffle.",
+    "inst": "Place music in ports/thoughtcrime/music/, then launch.",
     "genres": ["other"],
     "porter": [],
     "image": {},

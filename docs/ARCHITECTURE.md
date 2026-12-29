@@ -184,8 +184,7 @@ records; it is not filesystem encryption or a broader privacy boundary.
   unrelated lines and comments.
 - A player-set mood expires after two hours. `BLOCK ... today` expires at the
   next local 04:00 boundary; `never` persists until removed.
-- The queue protocol supports add, clear and list; removing one arbitrary
-  queue entry is not implemented.
+- The queue protocol supports add, remove (by 0-based position), clear and list.
 
 See [CONFIGURATION.md](CONFIGURATION.md) for paths and accepted values.
 
@@ -211,7 +210,7 @@ Known gaps at this snapshot:
 - The build-container change needs a full verification pass on real Debian 13
   and the configured Nix toolchains.
 - Per-track mood overrides and mood journeys are not wired into the player.
-- Arbitrary single-entry queue removal is absent; `TOP` is not a ranked list.
+- `TOP` returns one best item per category per time block rather than a ranked list.
 - FLAC CPU usage on Cortex-A35 is unmeasured.
 
 Update these caveats only when new checks provide evidence. See

@@ -30,10 +30,14 @@
     `windows` and `android` through their Nix shells, and `os`.
   - No check on Windows, Android or handheld hardware, or a real Debian 13.
   - No CJK glyphs in the player font.
-  - Per-item mood override and mood journeys are not implemented. The queue
-    cannot remove a single entry. TOP gives one item per category per time
-    block.
+  - Per-item mood override and mood journeys are not implemented. TOP gives
+    one item per category per time block.
   - Android still uses the in-process JNI bridge, not the specified socket.
+  - Unported build targets in `./build`: only optional `cardputer` (Stage 11).
+  - Newly added targets built on `x86_64` (or `arm64` for PortMaster) but not
+    yet tested on their target distros/hardware: `rhel`, `opensuse`, `fedora`
+    RPM installs, `appimage` (Nix runtime linker caveat — see `docs/BUILD.md`),
+    cross-arch `arch`/`portable`.
   - FLAC CPU on Cortex-A35 is unmeasured.
 - **Next:** run every `./build` target on a real host, then the hardware
   checklist in [Testing](TESTING.md). Choose quality-of-life items. Stage 11
@@ -92,3 +96,62 @@
   consult `docs/SPEC.md`, this log and `docs/TESTING.md` before continuing.
   Keep changes in the local working tree, update this log after meaningful
   changes, and leave commits and pushes to the user.
+
+- **2026-12-29 (final cleanup pass):**
+  - Implemented single-entry queue removal (`QUEUE\tremove\t<pos>`) in
+    `src/daemon/tc_protocol.c`, `TC_ACT_QUEUE_REMOVE` and the **Remove**
+    button in `tpd` (`src/ui/tc_app.{h,c}`, `src/ui/tc_ui.c`).
+  - Added `queue` and current `mood` (with 2-hour expiry via
+    `tc_state_prune_blocks`) persistence to `src/daemon/tc_state.c`,
+    aligning the implementation with `docs/ARCHITECTURE.md`.
+  - Added unit tests for `QUEUE\tremove\t<pos>`, `queue`/`mood` state
+    round-trip, and mood expiry in `tests/test_protocol.c`.
+  - Updated `docs/API.md` and `docs/ARCHITECTURE.md`.
+  - Verified with the cached container image
+    `localhost/thoughtcrime:13-7257ad16e5ef` (rootless Podman 6.2.1,
+    `--network none`):
+    - `./build test` (ASan/UBSan): passed (3.61 s).
+    - `TC_FUZZ_SECONDS=15 ./build fuzz`: passed (3,156 runs, 16 s, 0 crashes).
+    - `./build measure`: 10,000-track search median 0.46 ms, p95 1.12 ms.
+    - `./build debian --arch x86_64`: built to `dist/debian/x86_64`.
+    - `./build arch --arch x86_64`: built to `dist/arch/x86_64`.
+  - Remaining unported build targets recorded: `ubuntu`, `fedora`, `rhel`,
+    `opensuse`, non-`x86_64` `arch`/`portable`, AppImage, and optional
+    `cardputer`. Remaining unimplemented features: per-item mood overrides,
+    named mood-point editor, ranked `TOP`, global media keys, Android socket
+    IPC, CJK glyphs, and optional mood journeys.
+
+- **2026-12-29 (build targets & PortMaster audit):**
+  - Implemented all remaining non-optional build targets inside the single
+    Debian 13 + Nix image:
+    - `ubuntu` (split `.deb` packages, `x86`, `x86_64`, `arm`, `arm64`).
+    - `fedora`, `rhel`, `opensuse` (split `.rpm` packages via new deterministic
+      `packaging/rpm/build_rpm.py`).
+    - `arch` cross-arch support (`x86`, `x86_64`, `arm`, `arm64`) in
+      `packaging/arch/PKGBUILD` and `./build`.
+    - `portable` `x86` support in `packaging/zig-build.sh` and `./build`.
+    - `appimage` (`x86_64`, `arm64`) via new `appimage` devShell in
+      `nix/flake.nix`.
+  - Audited `packaging/portmaster/` against official PortMaster packaging docs:
+    added `<publisher>` to `gameinfo.xml`, added graceful `moth.$arch --stop`
+    in `Thoughtcrime.sh` cleanup, refined `port.json` descriptions, and
+    documented the 640×480 `screenshot.jpg` requirement in `README.md`.
+  - Verified syntax (`bash -n`, `py_compile`) and built offline on real
+    Debian 13.8 container (`localhost/thoughtcrime:13-7257ad16e5ef`) and Nix:
+    - `./build ubuntu --arch x86_64`: passed (`SHA256SUMS` OK).
+    - `./build fedora --arch x86_64`: passed (`file` reports RPM v3.0 bin
+      i386/x86_64; lead/header/CPIO payload integrity checked in Python).
+    - `./build rhel --arch x86_64`: passed (`SHA256SUMS` OK).
+    - `./build opensuse --arch x86_64`: passed (`SHA256SUMS` OK).
+    - `./build portable --arch x86_64`: passed via Nix (`glibc <= 2.30`,
+      `SHA256SUMS` OK).
+    - `./build portmaster --arch arm64`: passed via Nix (KMSDRM & `glibc <= 2.30`,
+      `SHA256SUMS` OK).
+    - `./build appimage --arch x86_64`: fixed `appimagekit` attribute in
+      `nix/flake.nix` and `TC_VERSION` forwarding in `./build`; built binaries
+      (`glibc <= 2.29`) and packed `Thoughtcrime-0.1.0-x86_64.AppImage` (2.1 MB).
+      Caveat: Nix's `appimagekit` embeds a Nix-store dynamic linker runtime.
+  - Remaining: install-test RPMs on Fedora/RHEL/openSUSE, swap in a static
+    Type-2 AppImage runtime for non-Nix hosts, and verify cross-arch
+    `arch`/`portable`, Windows, Android, and handheld hardware. Optional
+    `cardputer` (Stage 11) remains unported.
