@@ -155,3 +155,38 @@
     Type-2 AppImage runtime for non-Nix hosts, and verify cross-arch
     `arch`/`portable`, Windows, Android, and handheld hardware. Optional
     `cardputer` (Stage 11) remains unported.
+
+- **2026-12-29 (RPM tests, cross-arch builds, arch pruning, signing & cleanup):**
+  - Fixed `packaging/rpm/build_rpm.py` to emit RPM v4 immutable region tags
+    (`RPMTAG_HEADERIMMUTABLE` / `RPMTAG_HEADERSIGNATURES`), eliminating the
+    `RPM v3 packages are deprecated` warning and rpmdb header digest failures.
+  - Switched `rhel` in `./build` to compile via `packaging/zig-build.sh`
+    (`glibc <= 2.30`) after `almalinux:9` (`glibc 2.34`) rejected the Debian 13
+    `tpd` binary (`GLIBC_2.38 not found`).
+  - Verified full container RPM lifecycle (`rpm -K --nosignature`,
+    `rpm -ivh --nodeps`, `rpm -V --nodeps`, `mom/moth/tpd/prefd --version`,
+    `rpm -e`) on `docker.io/library/fedora:41`, `docker.io/library/almalinux:9`,
+    and `registry.opensuse.org/opensuse/leap:15.6` — all passed.
+  - Pruned `portmaster` to ARM-only (`arm`, `arm64`) in `./build`,
+    `packaging/portmaster/Thoughtcrime.sh`, and `docs/BUILD.md`; removed stale
+    `dist/portmaster/x86_64/`. `android` retains `x86`, `x86_64`, `arm`, `arm64`.
+  - Fixed `packaging/zig-build.sh` to use the target's multiarch directory
+    (`aarch64-linux-gnu`, `arm-linux-gnueabihf`, `i386-linux-gnu`,
+    `x86_64-linux-gnu`) instead of hardcoding `x86_64-linux-gnu`, fixing the
+    SDL2 `XGenericEventCookie` cross-compile failure.
+  - Built and verified `SHA256SUMS` for `portable` (`arm64`, `arm`, `x86`; all
+    `glibc <= 2.30`) and `arch` (`arm64`, `arm`, `x86`).
+  - Added optional Android APK signing via `TC_ANDROID_KEYSTORE`,
+    `TC_ANDROID_KEY_ALIAS`, `TC_ANDROID_KS_PASS`, `TC_ANDROID_KEY_PASS` in
+    `./build` and `packaging/android/build-apk.sh` (using SDK `apksigner`).
+    No Android SDK or keystore is installed on this host, so the existing
+    `dist/android/arm64/thoughtcrime-unsigned.apk` remains unsigned.
+  - Strictness cleanups in `src/daemon/tc_state.c` (`parse_float_strict` for
+    `focus` and `mood`, `%lld` for `expires_at`), `src/daemon/tc_protocol.c`
+    (prune expired blocks on `never` block too, accurate `TOP` comment), and
+    `src/ui/tc_app.c` (validated `volume`, `focus`, `private_mode` IPC reply
+    parsing). Verified `./build test` (ASan/UBSan): 100% passed (6.38 s).
+  - Remaining: real-hardware runtime checks on Windows, Android (plus APK
+    signing with user keystore), and PortMaster handheld hardware (plus
+    capturing a real 640×480 `screenshot.jpg`). Static Type-2 AppImage runtime
+    and optional `cardputer` (Stage 11) remain open.

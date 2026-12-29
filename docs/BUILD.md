@@ -51,28 +51,32 @@ Use `./build test` for the sanitizer test suite. To verify release files, run
 | --- | --- | --- | --- |
 | `debian` | Split `.deb` packages | `x86`, `x86_64`, `arm`, `arm64` | `x86_64` built on Debian 13.8 container |
 | `ubuntu` | Split `.deb` packages | `x86`, `x86_64`, `arm`, `arm64` | `x86_64` built on Debian 13.8 container (`SHA256SUMS` OK) |
-| `fedora` | Split `.rpm` packages | `x86_64`, `arm64` | `x86_64` built via `build_rpm.py` (CPIO/headers/checksums verified; not installed on Fedora) |
-| `rhel` | Split `.rpm` packages | `x86_64`, `arm64` | `x86_64` built via `build_rpm.py` (`SHA256SUMS` OK; not installed on RHEL/Alma) |
-| `opensuse` | Split `.rpm` packages | `x86`, `x86_64`, `arm`, `arm64` | `x86_64` built via `build_rpm.py` (`SHA256SUMS` OK; not installed on openSUSE) |
-| `arch` | `PKGBUILD`, `.SRCINFO`, packages | `x86`, `x86_64`, `arm`, `arm64` | `x86_64` built on Debian 13.8 container; cross-arch flags wired |
-| `portable` | Raw binaries | `x86`, `x86_64`, `arm`, `arm64` | `x86_64` built via Nix (`glibc <= 2.30` & `SHA256SUMS` OK) |
+| `fedora` | Split `.rpm` packages | `x86_64`, `arm64` | `x86_64` built & install/verify/run/remove tested in `fedora:41` (`SHA256SUMS` OK) |
+| `rhel` | Split `.rpm` packages | `x86_64`, `arm64` | `x86_64` built via `zig-build.sh` (`glibc <= 2.30`) & install/verify/run/remove tested in `almalinux:9` (`SHA256SUMS` OK) |
+| `opensuse` | Split `.rpm` packages | `x86`, `x86_64`, `arm`, `arm64` | `x86_64` built & install/verify/run/remove tested in `opensuse/leap:15.6` (`SHA256SUMS` OK) |
+| `arch` | `PKGBUILD`, `.SRCINFO`, packages | `x86`, `x86_64`, `arm`, `arm64` | `x86_64`, `arm64`, `arm`, `x86` built on Debian 13.8 container (`SHA256SUMS` OK) |
+| `portable` | Raw binaries | `x86`, `x86_64`, `arm`, `arm64` | `x86_64`, `arm64`, `arm`, `x86` built via Nix (`glibc <= 2.30` & `SHA256SUMS` OK) |
 | `appimage` | AppImage bundle | `x86_64`, `arm64` | `x86_64` built via Nix `appimagekit` (`glibc <= 2.29` app binaries; note Nix runtime interpreter below) |
-| `portmaster` | Port ZIP | `x86_64`, `arm`, `arm64` | `arm64` built via Nix (KMSDRM & `glibc <= 2.30` & `SHA256SUMS` OK); no hardware check |
+| `portmaster` | Port ZIP | `arm`, `arm64` | `arm64` built via Nix (KMSDRM & `glibc <= 2.30` & `SHA256SUMS` OK); no hardware check |
 | `windows` | ZIP with executables | `x86`, `x86_64`, `arm64` | x86_64 cross-compiled with MinGW outside Nix; never run |
-| `android` | Unsigned APK | `x86`, `x86_64`, `arm`, `arm64` | Not rebuilt since the container change |
+| `android` | APK (unsigned by default; signed if keystore env vars set) | `x86`, `x86_64`, `arm`, `arm64` | Not rebuilt since the container change |
 | `os` | Kernel and root filesystem | `x86_64` | Not rebuilt since the container change |
 
 RPM targets (`fedora`, `rhel`, `opensuse`) are assembled inside the single
 Debian 13 + Nix image by `packaging/rpm/build_rpm.py` (deterministic gzipped
-`newc` CPIO payload, RPM v4 headers, SHA-256 digests). They still need
-install/uninstall testing with `dnf`/`rpm`/`zypper` on the target distros.
+`newc` CPIO payload, RPM v4 headers with immutable region tags, SHA-256
+digests). `rhel` compiles via `zig-build.sh` (`glibc <= 2.30`) so binaries run
+on RHEL/AlmaLinux 9 (`glibc 2.34`). All three RPM targets have been
+install/verify/version/remove tested in `fedora:41`, `almalinux:9`, and
+`opensuse/leap:15.6` containers (`rpm -ivh --nodeps`, `rpm -V --nodeps`,
+`--version`, `rpm -e`).
 Note: Nix's `appimagekit` embeds an AppImage runtime linked to the Nix store
 dynamic linker (`/nix/store/.../ld-linux-x86-64.so.2`); swap in a static
 Type-2 AppImage runtime before distributing to non-Nix hosts.
 The optional `cardputer` target (Stage 11) remains unported.
 
 `./build all` runs unit tests and builds Debian x86_64 and arm64, Arch
-x86_64, portable x86_64, Windows x86_64 and PortMaster x86_64. Build Android,
+x86_64, portable x86_64, Windows x86_64 and PortMaster arm64. Build Android,
 the system image, fuzzing and measurements separately. Use `--arch all` on
 an individual target only when you want every architecture it dispatches.
 
@@ -161,7 +165,19 @@ mounted read-only in the build container. No license is accepted by the build.
 TC_ANDROID_SDK=/path/to/Android/Sdk ./build android --arch arm64
 ```
 
-The output is an unsigned APK in `dist/android/<arch>/`. Signing and device
+You can also sign automatically during the build by passing your own keystore
+(kept outside the repository):
+
+```sh
+TC_ANDROID_SDK=/path/to/Android/Sdk \
+TC_ANDROID_KEYSTORE="$HOME/private/thoughtcrime.jks" \
+TC_ANDROID_KEY_ALIAS=thoughtcrime \
+TC_ANDROID_KS_PASS='...' \
+./build android --arch arm64
+```
+
+The output is `thoughtcrime-unsigned.apk` (plus `thoughtcrime-signed.apk` when
+signing variables are provided) in `dist/android/<arch>/`. Signing and device
 installation remain manual. The app requires Android 13 or newer.
 
 The file picker grants access to selected audio only. Import copies selected

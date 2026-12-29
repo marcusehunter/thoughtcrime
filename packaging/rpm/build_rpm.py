@@ -86,12 +86,25 @@ RPM_ALIGN = {
 }
 
 
-def _pack_header_section(entries, align_end=False):
-    """Serialize sorted (tag, type, count, raw_bytes) entries into an RPM header."""
+def _pack_header_section(entries, region_tag=None, align_end=False):
+    """Serialize sorted (tag, type, count, raw_bytes) entries into an RPM header.
+
+    When region_tag is set (62 for signature header, 63 for main header), emits
+    an RPM v4 immutable region trailer so rpm verifies header digests accurately
+    after adding install-time tags into the rpmdb.
+    """
     entries = sorted(entries, key=lambda e: e[0])
     index = bytearray()
     store = bytearray()
+    if region_tag is not None:
+        il = len(entries) + 1
+        # Place region tag first; its 16-byte BIN value is appended last.
+        entries = [(region_tag, TYPE_BIN, 16, None)] + entries
     for tag, typ, count, raw in entries:
+        if raw is None:
+            # Placeholder offset for region tag; filled once store is complete.
+            index.extend(struct.pack(">IIII", tag, typ, 0, count))
+            continue
         align = RPM_ALIGN.get(typ, 1)
         pad = (-len(store)) % align
         if pad:
@@ -99,6 +112,14 @@ def _pack_header_section(entries, align_end=False):
         offset = len(store)
         store.extend(raw)
         index.extend(struct.pack(">IIII", tag, typ, offset, count))
+    if region_tag is not None:
+        # RPM stores the region trailer as a 16-byte entry at the end of store.
+        # Its offset field is negative, pointing backwards over the immutable
+        # index entries: -(il * 16).
+        trailer_offset = len(store)
+        trailer = struct.pack(">IIiI", region_tag, TYPE_BIN, -(il * 16), 16)
+        store.extend(trailer)
+        struct.pack_into(">IIII", index, 0, region_tag, TYPE_BIN, trailer_offset, 16)
     hdr = HDR_MAGIC + struct.pack(">II", len(entries), len(store)) + index + store
     if align_end:
         pad = (-len(hdr)) % 8
@@ -304,7 +325,7 @@ def build_rpm(args):
             _str_array_entry(RPMTAG_REQUIREVERSION, req_vers),
         ])
 
-    main_hdr = _pack_header_section(entries, align_end=False)
+    main_hdr = _pack_header_section(entries, region_tag=RPMTAG_HEADERIMMUTABLE, align_end=False)
 
     sig_size = len(main_hdr) + len(payload_gz)
     md5_digest = hashlib.md5(main_hdr + payload_gz).digest()
@@ -318,7 +339,7 @@ def build_rpm(args):
         _bin_entry(RPMSIGTAG_MD5, md5_digest),
         _int32_entry(RPMSIGTAG_PAYLOADSIZE, len(raw_cpio)),
     ]
-    sig_hdr = _pack_header_section(sig_entries, align_end=True)
+    sig_hdr = _pack_header_section(sig_entries, region_tag=RPMTAG_HEADERSIGNATURES, align_end=True)
 
     nevra = f"{args.name}-{args.version}-{args.release}.{args.arch}"
     lead = _build_lead(nevra, args.arch)

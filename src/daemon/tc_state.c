@@ -19,6 +19,18 @@ static int parse_decimal(const char *text, uint64_t *out) {
     return 1;
 }
 
+static int parse_float_strict(const char *text, float *out) {
+    char *end = NULL;
+    double value;
+    if (!text || *text == '\0') return 0;
+    errno = 0;
+    value = strtod(text, &end);
+    if (errno == ERANGE || end == text || *end != '\0' || !isfinite(value))
+        return 0;
+    *out = (float)value;
+    return 1;
+}
+
 int tc_state_prune_blocks(tc_player_state *s, int64_t now) {
     uint32_t i = 0;
     int changed = 0;
@@ -106,8 +118,8 @@ tc_status tc_state_load(tc_player_state *s, const char *path) {
         } else if (strcmp(k, "lift") == 0) {
             s->lift_mode = (strcmp(v, "lift") == 0) ? 1 : 0;
         } else if (strcmp(k, "focus") == 0) {
-            float f = (float)strtod(v, NULL);
-            if (f >= 0.5f && f <= 5.0f) s->focus = f;
+            float f = 0.0f;
+            if (parse_float_strict(v, &f) && f >= 0.5f && f <= 5.0f) s->focus = f;
         } else if (strcmp(k, "private") == 0) {
             s->private_mode = (strcmp(v, "1") == 0) ? 1 : 0;
         } else if (strcmp(k, "current_idx") == 0) {
@@ -119,23 +131,19 @@ tc_status tc_state_load(tc_player_state *s, const char *path) {
             if (parse_decimal(v, &pos)) s->pos_ms = pos;
         } else if (strcmp(k, "mood") == 0) {
             char *first = strchr(v, ','), *second;
-            char *end1 = NULL, *end2 = NULL;
-            double e, b;
+            float e = 0.0f, b = 0.0f;
             uint64_t at;
             if (!first) continue;
             *first++ = '\0';
             second = strchr(first, ',');
             if (!second) continue;
             *second++ = '\0';
-            e = strtod(v, &end1);
-            b = strtod(first, &end2);
-            if (end1 != v && *end1 == '\0' && end2 != first && *end2 == '\0' &&
-                isfinite(e) && isfinite(b) &&
-                e >= -1.0 && e <= 1.0 && b >= -1.0 && b <= 1.0 &&
+            if (parse_float_strict(v, &e) && parse_float_strict(first, &b) &&
+                e >= -1.0f && e <= 1.0f && b >= -1.0f && b <= 1.0f &&
                 parse_decimal(second, &at) && at <= INT64_MAX) {
                 s->mood_set = 1;
-                s->mood_energy = (float)e;
-                s->mood_brightness = (float)b;
+                s->mood_energy = e;
+                s->mood_brightness = b;
                 s->mood_at = (int64_t)at;
             }
         } else if (strcmp(k, "queue") == 0 && s->queue_count < TC_QUEUE_MAX) {
@@ -220,10 +228,10 @@ tc_status tc_state_save_atomic(const tc_player_state *s, const char *path) {
                           (unsigned long long)s->ratings[i].track_id,
                           (unsigned int)s->ratings[i].stars);
     for (i = 0; written >= 0 && i < s->block_count && i < TC_BLOCKS_MAX; i++)
-        written = fprintf(fp, "block=%u,%llu,%llu\n",
+        written = fprintf(fp, "block=%u,%llu,%lld\n",
                           (unsigned int)s->blocks[i].scope,
                           (unsigned long long)s->blocks[i].id,
-                          (unsigned long long)s->blocks[i].expires_at);
+                          (long long)s->blocks[i].expires_at);
     flushed = fflush(fp);
     closed = fclose(fp);
     if (written < 0 || flushed != 0 || closed != 0) {

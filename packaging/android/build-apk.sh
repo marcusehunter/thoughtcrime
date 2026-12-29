@@ -34,3 +34,21 @@ python3 /work/packaging/android/assemble.py /tmp/base.apk /tmp/unaligned.apk \
     "$abi" "$sdl" /tmp/android-build/libthoughtcrime_core.so \
     /tmp/android-build/libthoughtcrime_ui.so
 "$tools/zipalign" -f 4 /tmp/unaligned.apk /out/thoughtcrime-unsigned.apk
+
+if [ -n "${TC_ANDROID_KEYSTORE:-}" ]; then
+    test -x "$tools/apksigner"
+    sign_opts=(--ks "$TC_ANDROID_KEYSTORE")
+    if [ -n "${TC_ANDROID_KEY_ALIAS:-}" ]; then
+        sign_opts+=(--ks-key-alias "$TC_ANDROID_KEY_ALIAS")
+    fi
+    if [ -n "${TC_ANDROID_KS_PASS:-}" ]; then
+        sign_opts+=(--ks-pass "env:TC_ANDROID_KS_PASS")
+    fi
+    if [ -n "${TC_ANDROID_KEY_PASS:-}" ]; then
+        sign_opts+=(--key-pass "env:TC_ANDROID_KEY_PASS")
+    fi
+    "$tools/apksigner" sign "${sign_opts[@]}" \
+        --out /out/thoughtcrime-signed.apk \
+        /out/thoughtcrime-unsigned.apk
+    "$tools/apksigner" verify /out/thoughtcrime-signed.apk
+fi

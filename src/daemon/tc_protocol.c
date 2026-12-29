@@ -301,8 +301,12 @@ void tc_proto_handle(tc_player_state *s, const char *line,
         {
             int64_t expiry = 0, now = 0;
             uint32_t i;
-            if (until && (tc_wall_time_sec(&now) != TC_OK ||
-                          tc_next_day_sec(now, &expiry) != TC_OK)) {
+            if (tc_wall_time_sec(&now) == TC_OK) {
+                if (until && tc_next_day_sec(now, &expiry) != TC_OK) {
+                    set_err(out, "IO", "cannot determine next day");
+                    return;
+                }
+            } else if (until) {
                 set_err(out, "IO", "cannot determine next day");
                 return;
             }
@@ -398,7 +402,7 @@ void tc_proto_handle(tc_player_state *s, const char *line,
         snprintf(out->reply, sizeof(out->reply), "OK\t%d\n",
                  s->private_mode ? 1 : 0);
     } else if (strcmp(cmd, "TOP") == 0) {
-        /* Full listening stats arrive in Stage 4. */
+        /* Daemon handles TOP when a library is loaded; fallback is empty. */
         snprintf(out->reply, sizeof(out->reply), "OK\n.\n");
     } else if (strcmp(cmd, "WHY") == 0) {
         snprintf(out->reply, sizeof(out->reply),

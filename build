@@ -38,9 +38,9 @@ opensuse    .rpm (thoughtcrime + prefd)             Debian 13 (build_rpm) x86*, 
 arch        PKGBUILD, .SRCINFO, .pkg.tar.zst        Debian 13 makepkg    x86*, x86_64, arm*, arm64
 portable    Raw binaries (glibc <= 2.30)            Nix (zig cc)         x86*, x86_64, arm, arm64
 appimage    AppImage bundle                         Debian 13 + Nix      x86_64, arm64
-portmaster  Port .zip                               Nix (zig cc)         x86_64*, arm, arm64
+portmaster  Port .zip                               Nix (zig cc)         arm, arm64
 windows     .zip with .exe                          Nix (MinGW)          x86, x86_64, arm64 [x86_64 built]
-android     unsigned .apk                           Nix + user SDK/NDK   x86, x86_64, arm, arm64 [arm64 built]
+android     APK (signed if keystore given)          Nix + user SDK/NDK   x86, x86_64, arm, arm64 [arm64 built]
 cardputer   Firmware .bin                           Nix (esp-dev)        esp32s3 [unported: stage 11 optional]
 test        ASan/UBSan unit tests                   Debian 13            host
 fuzz        Parser fuzzing                          Clang / libFuzzer    host
@@ -393,34 +393,34 @@ build_rpm() {
     mkdir -p "$out_dir"
     local log_file="${out_dir}/build.log"
 
-    printf '[%s/%s] building (--network none)\n' "$distro" "$arch"
-    podman run --rm --network none \
-        -e SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" \
-        -e RPM_ARCH="$rpm_arch" \
-        -e RPM_REL="$rel" \
-        -e RPM_DEPS="$deps" \
-        -e TC_PREFIX="$prefix" -e TC_TRIPLET="$triplet" -e TC_CPU="$cpu" \
-        -e TC_VERSION="$TC_VERSION" \
-        -v "$ROOT_DIR:/work:ro" \
-        -v "$out_dir:/out:rw" \
-        "$IMG" bash -euo pipefail -c '
+    local use_zig=0
+    [ "$distro" = "rhel" ] && use_zig=1
+
+    local pack_script='
             export TZ=UTC LC_ALL=C
-            cross=()
-            if [ "$RPM_ARCH" != x86_64 ]; then
-                cross=(-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR="$TC_CPU"
-                    -DCMAKE_LIBRARY_ARCHITECTURE="$TC_TRIPLET")
-                [ "$RPM_ARCH" != armv7hl ] || cross+=(-DOPUS_DISABLE_INTRINSICS=ON)
-                export PKG_CONFIG_LIBDIR="/usr/lib/$TC_TRIPLET/pkgconfig:/usr/share/pkgconfig"
+            if [ "$USE_ZIG" = 1 ]; then
+                /work/packaging/zig-build.sh "$TC_ARCH_NAME" /work /tmp/build
+                for bin in mom moth tpd prefd; do
+                    /work/packaging/check-elf.sh "/tmp/build/$bin"
+                done
+            else
+                cross=()
+                if [ "$RPM_ARCH" != x86_64 ]; then
+                    cross=(-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR="$TC_CPU"
+                        -DCMAKE_LIBRARY_ARCHITECTURE="$TC_TRIPLET")
+                    [ "$RPM_ARCH" != armv7hl ] || cross+=(-DOPUS_DISABLE_INTRINSICS=ON)
+                    export PKG_CONFIG_LIBDIR="/usr/lib/$TC_TRIPLET/pkgconfig:/usr/share/pkgconfig"
+                fi
+                cmake -S /work -B /tmp/build \
+                    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+                    -DCMAKE_C_COMPILER="$TC_PREFIX-gcc" \
+                    -DCMAKE_CXX_COMPILER="$TC_PREFIX-g++" "${cross[@]}"
+                cmake --build /tmp/build -j"$(nproc)"
+                for want in ALSA PULSEAUDIO X11 WAYLAND KMSDRM; do
+                    grep -rqs --include=SDL_config.h "^#define SDL_.*DRIVER_$want 1" /tmp/build ||
+                        { echo "SDL was configured without $want" >&2; exit 1; }
+                done
             fi
-            cmake -S /work -B /tmp/build \
-                -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
-                -DCMAKE_C_COMPILER="$TC_PREFIX-gcc" \
-                -DCMAKE_CXX_COMPILER="$TC_PREFIX-g++" "${cross[@]}"
-            cmake --build /tmp/build -j"$(nproc)"
-            for want in ALSA PULSEAUDIO X11 WAYLAND KMSDRM; do
-                grep -rqs --include=SDL_config.h "^#define SDL_.*DRIVER_$want 1" /tmp/build ||
-                    { echo "SDL was configured without $want" >&2; exit 1; }
-            done
 
             # Package 1: thoughtcrime
             p1=/tmp/rpm-thoughtcrime
@@ -465,7 +465,34 @@ build_rpm() {
                 --summary "Optional settings editor for Thoughtcrime" \
                 --description "Optional CLI settings editor for Thoughtcrime INI files." \
                 --require glibc
-        ' >"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "$distro/$arch failed"; }
+    '
+
+    if [ "$use_zig" -eq 1 ]; then
+        printf '[%s/%s] fetching pinned portable toolchain\n' "$distro" "$arch"
+        nix_fetch portable >"$log_file" 2>&1 ||
+            { tail -n 30 "$log_file" >&2; die "$distro toolchain fetch failed"; }
+        printf '[%s/%s] building (--network none, glibc <= 2.30)\n' "$distro" "$arch"
+        nix_run portable \
+            -e USE_ZIG=1 -e TC_ARCH_NAME="$arch" \
+            -e RPM_ARCH="$rpm_arch" -e RPM_REL="$rel" -e RPM_DEPS="$deps" \
+            -e TC_PREFIX="$prefix" -e TC_TRIPLET="$triplet" -e TC_CPU="$cpu" \
+            -e TC_VERSION="$TC_VERSION" \
+            -v "$out_dir:/out:rw" -- \
+            bash -euo pipefail -c "$pack_script" \
+            >>"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "$distro/$arch failed"; }
+    else
+        printf '[%s/%s] building (--network none)\n' "$distro" "$arch"
+        podman run --rm --network none \
+            -e SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" \
+            -e USE_ZIG=0 -e TC_ARCH_NAME="$arch" \
+            -e RPM_ARCH="$rpm_arch" -e RPM_REL="$rel" -e RPM_DEPS="$deps" \
+            -e TC_PREFIX="$prefix" -e TC_TRIPLET="$triplet" -e TC_CPU="$cpu" \
+            -e TC_VERSION="$TC_VERSION" \
+            -v "$ROOT_DIR:/work:ro" \
+            -v "$out_dir:/out:rw" \
+            "$IMG" bash -euo pipefail -c "$pack_script" \
+            >"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "$distro/$arch failed"; }
+    fi
 
     write_checksums "$out_dir"
     printf '[%s/%s] done -> %s\n' "$distro" "$arch" "$out_dir"
@@ -628,7 +655,7 @@ build_windows() {
 
 build_portmaster() {
     local arch="$1" out_dir log_file
-    case "$arch" in arm|arm64|x86_64) ;; *) die "unsupported PortMaster arch: $arch" ;; esac
+    case "$arch" in arm|arm64) ;; *) die "unsupported PortMaster arch: $arch (ARM only: arm, arm64)" ;; esac
     ensure_image
     out_dir="${DIST_DIR}/portmaster/${arch}"
     rm -rf "$out_dir"
@@ -645,7 +672,7 @@ build_portmaster() {
             # SDL drops a driver silently when its headers are missing.
             grep -rq "define SDL_VIDEO_DRIVER_KMSDRM 1" /tmp/build ||
                 { echo "SDL was built without KMSDRM" >&2; exit 1; }
-            case "$1" in arm) suffix=armhf ;; arm64) suffix=aarch64 ;; x86_64) suffix=x64 ;; esac
+            case "$1" in arm) suffix=armhf ;; arm64) suffix=aarch64 ;; esac
             mkdir -p /tmp/stage/thoughtcrime/licenses
             cp /work/packaging/portmaster/{port.json,gameinfo.xml,README.md,Thoughtcrime.sh} /tmp/stage/
             for bin in mom moth tpd prefd; do
@@ -691,8 +718,20 @@ build_android() {
     printf '[android/%s] fetching pinned build tools\n' "$arch"
     nix_fetch android >"$log_file" 2>&1 ||
         { tail -n 30 "$log_file" >&2; die "Android toolchain fetch failed"; }
-    printf '[android/%s] building unsigned APK offline\n' "$arch"
-    nix_run android -v "$sdk:/sdk:ro" -v "$out_dir:/out:rw" -- \
+    local sign_args=()
+    if [ -n "${TC_ANDROID_KEYSTORE:-}" ]; then
+        local ks
+        ks="$(cd "$(dirname "$TC_ANDROID_KEYSTORE")" && pwd)/$(basename "$TC_ANDROID_KEYSTORE")"
+        [ -f "$ks" ] || die "Android keystore not found: $TC_ANDROID_KEYSTORE"
+        sign_args+=(-v "$ks:/keystore/release.ks:ro" -e "TC_ANDROID_KEYSTORE=/keystore/release.ks")
+        [ -n "${TC_ANDROID_KEY_ALIAS:-}" ] && sign_args+=(-e "TC_ANDROID_KEY_ALIAS=$TC_ANDROID_KEY_ALIAS")
+        [ -n "${TC_ANDROID_KS_PASS:-}" ] && sign_args+=(-e "TC_ANDROID_KS_PASS=$TC_ANDROID_KS_PASS")
+        [ -n "${TC_ANDROID_KEY_PASS:-}" ] && sign_args+=(-e "TC_ANDROID_KEY_PASS=$TC_ANDROID_KEY_PASS")
+        printf '[android/%s] building and signing APK offline\n' "$arch"
+    else
+        printf '[android/%s] building unsigned APK offline\n' "$arch"
+    fi
+    nix_run android -v "$sdk:/sdk:ro" -v "$out_dir:/out:rw" "${sign_args[@]}" -- \
         bash /work/packaging/android/build-apk.sh "$abi" \
         >>"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "android/$arch failed"; }
     write_checksums "$out_dir"
@@ -772,7 +811,7 @@ dispatch_target() {
             ;;
         portmaster)
             if [ "$arch" = "all" ]; then
-                for a in arm arm64 x86_64; do build_portmaster "$a"; done
+                for a in arm arm64; do build_portmaster "$a"; done
             else build_portmaster "$arch"; fi
             ;;
         android)
@@ -791,7 +830,7 @@ dispatch_target() {
 
 interactive_menu() {
     printf 'Thoughtcrime build menu:\n'
-    select opt in "test" "debian (x86_64)" "debian (arm64)" "arch (x86_64)" "portable (x86_64)" "windows (x86_64)" "portmaster (x86_64)" "doctor" "list" "quit"; do
+    select opt in "test" "debian (x86_64)" "debian (arm64)" "arch (x86_64)" "portable (x86_64)" "windows (x86_64)" "portmaster (arm64)" "doctor" "list" "quit"; do
         case "$opt" in
             "test") dispatch_target test host ;;
             "debian (x86_64)") dispatch_target debian x86_64 ;;
@@ -799,7 +838,7 @@ interactive_menu() {
             "arch (x86_64)") dispatch_target arch x86_64 ;;
             "portable (x86_64)") dispatch_target portable x86_64 ;;
             "windows (x86_64)") dispatch_target windows x86_64 ;;
-            "portmaster (x86_64)") dispatch_target portmaster x86_64 ;;
+            "portmaster (arm64)") dispatch_target portmaster arm64 ;;
             "doctor") doctor ;;
             "list") print_list ;;
             "quit") exit 0 ;;
@@ -836,7 +875,7 @@ main() {
             dispatch_target arch x86_64
             dispatch_target portable x86_64
             dispatch_target windows x86_64
-            dispatch_target portmaster x86_64
+            dispatch_target portmaster arm64
             exit 0
             ;;
         -h|--help)

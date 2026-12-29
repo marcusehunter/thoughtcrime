@@ -27,7 +27,7 @@ export SDL_GAMECONTROLLERCONFIG="${sdl_controllerconfig:-}"
 exec >>"$GAMEDIR/launch.log" 2>&1
 arch=${DEVICE_ARCH:-aarch64}
 case "$arch" in
-    aarch64|armhf|x64) ;;
+    aarch64|armhf) ;;
     *) echo "Unsupported architecture: $arch"; exit 1 ;;
 esac
 daemon_pid=

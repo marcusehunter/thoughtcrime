@@ -8,6 +8,7 @@
 #include "platform/tc_android_bridge.h"
 #endif
 
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -124,12 +125,19 @@ static void parse_status(tc_status_view *st, const char *reply) {
     snprintf(st->state, sizeof(st->state), "%.7s", f[1]);
     st->idx = (uint32_t)strtoul(f[2], NULL, 10);
     st->pos_ms = strtoull(f[3], NULL, 10);
-    st->volume = atoi(f[4]);
+    {
+        long vol = strtol(f[4], NULL, 10);
+        char *end = NULL;
+        double focus = strtod(f[8], &end);
+        long priv = strtol(f[9], NULL, 10);
+        st->volume = (vol < 0) ? 0 : (vol > 100) ? 100 : (int)vol;
+        st->focus = (end != f[8] && *end == '\0' && isfinite(focus) &&
+                     focus >= 0.5 && focus <= 5.0) ? focus : 2.0;
+        st->private_mode = (priv != 0);
+    }
     snprintf(st->shuffle, sizeof(st->shuffle), "%.7s", f[5]);
     snprintf(st->repeat, sizeof(st->repeat), "%.7s", f[6]);
     st->lift = strcmp(f[7], "lift") == 0;
-    st->focus = strtod(f[8], NULL);
-    st->private_mode = atoi(f[9]);
 }
 
 static void read_queue(tc_app *a) {

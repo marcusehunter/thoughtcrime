@@ -59,20 +59,26 @@ outputs and target-specific commands.
 
 ## Platform status
 
-- **Linux:** Debian and Arch packages, plus portable x86_64 binaries. Runtime
-  verification details are in [BUILD.md](docs/BUILD.md).
-- **Windows:** x86, x86_64 and ARM64 cross-build paths; runtime testing remains.
-- **PortMaster:** ARM, ARM64 and x86_64 packages; device checks remain.
-- **Android:** APK build paths for four ABIs; signing and device testing are
-  manual. Minimum Android version: API 33.
-- **Buildroot/QEMU:** x86_64 development image; not a general-purpose OS.
+- **Linux:** Debian, Ubuntu, Fedora, RHEL/AlmaLinux, openSUSE, Arch, AppImage
+  and portable binaries (`glibc <= 2.30`). Fedora 41, AlmaLinux 9 and openSUSE
+  Leap 15.6 RPMs are install/verify/run/remove tested in containers; `portable`
+  and `arch` are built across `x86`, `x86_64`, `arm` and `arm64`.
+- **Windows:** `x86`, `x86_64` and `arm64` cross-build paths; runtime testing
+  remains.
+- **PortMaster:** ARM only (`arm`, `arm64`); device checks and a real 640×480
+  `screenshot.jpg` remain.
+- **Android:** `x86`, `x86_64`, `arm` and `arm64` APK build paths, with optional
+  automatic signing when keystore environment variables are set; device testing
+  remains. Minimum Android version: API 33.
+- **Buildroot/QEMU:** `x86_64` development image; not a general-purpose OS.
 - **Cardputer:** planned only; no firmware target is implemented.
 
-Build-menu entries for Ubuntu, Fedora, RHEL and openSUSE are not yet ported.
 `./build all` does not build Android, the OS image, fuzzing or benchmarks.
 
 ## Documentation
 
+- [Maintaining & building](docs/MAINTAINING.md) — environment variables,
+  target builds, RPM/cross-arch verification, Android signing and maintenance.
 - [Architecture](docs/ARCHITECTURE.md) — components, data flow and known limits.
 - [Build](docs/BUILD.md) — toolchains, packages, reproducibility and platforms.
 - [Configuration](docs/CONFIGURATION.md) — paths, controls and INI settings.

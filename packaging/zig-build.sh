@@ -9,10 +9,10 @@ src=$2
 out=$3
 shift 3
 case "$arch" in
-    x86_64) target=x86_64-linux-gnu.2.30; cpu=x86_64 ;;
-    arm64) target=aarch64-linux-gnu.2.30; cpu=aarch64 ;;
-    arm) target=arm-linux-gnueabihf.2.30; cpu=arm ;;
-    x86) target=x86-linux-gnu.2.30; cpu=i686 ;;
+    x86_64) target=x86_64-linux-gnu.2.30; cpu=x86_64; triplet=x86_64-linux-gnu ;;
+    arm64) target=aarch64-linux-gnu.2.30; cpu=aarch64; triplet=aarch64-linux-gnu ;;
+    arm) target=arm-linux-gnueabihf.2.30; cpu=arm; triplet=arm-linux-gnueabihf ;;
+    x86) target=x86-linux-gnu.2.30; cpu=i686; triplet=i386-linux-gnu ;;
     *) echo "unsupported architecture: $arch" >&2; exit 1 ;;
 esac
 zig=${TC_ZIG:-zig}
@@ -42,10 +42,10 @@ done
 printf '%s\n' '#!/bin/sh' 'unset PKG_CONFIG_ALLOW_SYSTEM_CFLAGS' \
     'exec /usr/bin/pkg-config "$@"' >"$tools/pkg-config"
 chmod +x "$tools/pkg-config"
-export PKG_CONFIG_LIBDIR=/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/share/pkgconfig
+export PKG_CONFIG_LIBDIR="/usr/lib/${triplet}/pkgconfig:/usr/share/pkgconfig"
 
-# Sonames are the same on every architecture, so the host's libraries tell
-# SDL what to dlopen.
+# Sonames are the same on every architecture, so the target's multiarch
+# directory tells SDL what to dlopen and keeps try_compile checks valid.
 cmake -S "$src" -B "$out" -G Ninja -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR="$cpu" \
     -DCMAKE_C_COMPILER="$tools/cc" -DCMAKE_CXX_COMPILER="$tools/c++" \
@@ -53,6 +53,6 @@ cmake -S "$src" -B "$out" -G Ninja -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_RANLIB="$tools/ranlib" -DCMAKE_EXE_LINKER_FLAGS=-s \
     -DCMAKE_C_FLAGS="-idirafter $inc -idirafter $inc/libdrm" \
     -DPKG_CONFIG_EXECUTABLE="$tools/pkg-config" \
-    -DCMAKE_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu \
+    -DCMAKE_LIBRARY_PATH="/usr/lib/${triplet}" \
     -DCMAKE_INCLUDE_PATH="$inc;$inc/libdrm" -DX_INCLUDEDIR="$inc" "$@"
 cmake --build "$out" --parallel
