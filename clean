@@ -1,0 +1,137 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Clean Thoughtcrime build directories and optional Podman images/volumes.
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+do_containers=0
+do_volumes=0
+dry_run=0
+
+usage() {
+    cat <<'EOF'
+Usage: ./clean [--containers] [--volumes] [--all] [--dry-run] [-h|--help]
+
+By default, removes generated build directories in the repository:
+  dist/  build-dir/  _tc_test_tmp/  .tc-cache/  .podman/  packaging/**/__pycache__/
+
+Options:
+  --containers   Also remove Thoughtcrime Podman containers and images (localhost/thoughtcrime*).
+  --volumes      Also remove Thoughtcrime Podman cache volumes (Nix and Buildroot).
+  --all          Remove build directories, containers/images, and cache volumes.
+  --dry-run      Show what would be removed without deleting anything.
+  -h, --help     Show this help text.
+EOF
+}
+
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --containers) do_containers=1; shift ;;
+        --volumes) do_volumes=1; shift ;;
+        --all) do_containers=1; do_volumes=1; shift ;;
+        --dry-run) dry_run=1; shift ;;
+        -h|--help) usage; exit 0 ;;
+        *) printf 'error: unknown option: %s\n' "$1" >&2; exit 1 ;;
+    esac
+done
+
+draw_bar() {
+    local cur="$1" total="$2" label="${3:-}"
+    local width=24 pct=0 filled=0 empty=0 bar="" pad=""
+    if [ "$total" -gt 0 ]; then
+        pct=$(( cur * 100 / total ))
+        filled=$(( cur * width / total ))
+        [ "$filled" -gt "$width" ] && filled="$width"
+    fi
+    empty=$(( width - filled ))
+    [ "$filled" -gt 0 ] && printf -v bar '%*s' "$filled" '' && bar="${bar// /#}"
+    [ "$empty" -gt 0 ] && printf -v pad '%*s' "$empty" '' && pad="${pad// /-}"
+    printf '[%s%s] %3d%% (%d/%d) %s\n' "$bar" "$pad" "$pct" "$cur" "$total" "$label"
+}
+
+# Collect all cleanup actions first so we can show an accurate progress bar.
+actions=()
+labels=()
+
+# 1. Local build directories
+for d in dist build-dir _tc_test_tmp .tc-cache .podman; do
+    if [ -e "$ROOT_DIR/$d" ]; then
+        actions+=("rm:$ROOT_DIR/$d")
+        labels+=("dir $d/")
+    fi
+done
+
+while IFS= read -r -d '' pycache; do
+    actions+=("rm:$pycache")
+    labels+=("pycache ${pycache#"$ROOT_DIR"/}")
+done < <(find "$ROOT_DIR/packaging" -type d -name '__pycache__' -print0 2>/dev/null || true)
+
+# 2. Podman containers and images (optional)
+if [ "$do_containers" -eq 1 ]; then
+    if ! command -v podman >/dev/null 2>&1; then
+        printf '[clean] podman not found; skipping container cleanup\n' >&2
+    else
+        mapfile -t cids < <(podman ps -a --format '{{.ID}} {{.Image}}' | awk '$2 ~ /^localhost\/thoughtcrime(:|-)/ {print $1}')
+        for cid in "${cids[@]}"; do
+            [ -z "$cid" ] && continue
+            actions+=("crm:$cid")
+            labels+=("container $cid")
+        done
+
+        mapfile -t imgs < <(podman images --format '{{.Repository}}:{{.Tag}}' | awk '/^localhost\/thoughtcrime(:|-)/ {print $1}')
+        for img in "${imgs[@]}"; do
+            [ -z "$img" ] && continue
+            actions+=("rmi:$img")
+            labels+=("image $img")
+        done
+    fi
+fi
+
+# 3. Podman cache volumes (optional)
+if [ "$do_volumes" -eq 1 ]; then
+    if ! command -v podman >/dev/null 2>&1; then
+        printf '[clean] podman not found; skipping volume cleanup\n' >&2
+    else
+        for vol in thoughtcrime-nix13 thoughtcrime-flake-cache \
+                   thoughtcrime-buildroot-dl thoughtcrime-buildroot-bootlin-out; do
+            if podman volume exists "$vol" 2>/dev/null; then
+                actions+=("vrm:$vol")
+                labels+=("volume $vol")
+            fi
+        done
+    fi
+fi
+
+total="${#actions[@]}"
+if [ "$total" -eq 0 ]; then
+    printf '[clean] nothing to remove\n'
+    exit 0
+fi
+
+if [ "$dry_run" -eq 1 ]; then
+    printf '[clean] dry-run mode: %d item(s) would be removed\n' "$total"
+else
+    printf '[clean] removing %d item(s)\n' "$total"
+fi
+
+for i in "${!actions[@]}"; do
+    idx=$(( i + 1 ))
+    entry="${actions[$i]}"
+    kind="${entry%%:*}"
+    target="${entry#*:}"
+    label="${labels[$i]}"
+    if [ "$dry_run" -eq 1 ]; then
+        draw_bar "$idx" "$total" "[dry-run] $label"
+        continue
+    fi
+    draw_bar "$idx" "$total" "removing $label"
+    case "$kind" in
+        rm) rm -rf "$target" ;;
+        crm) podman rm -f "$target" >/dev/null ;;
+        rmi) podman rmi -f "$target" >/dev/null ;;
+        vrm) podman volume rm -f "$target" >/dev/null ;;
+    esac
+done
+
+printf '[clean] done (%d item(s))\n' "$total"

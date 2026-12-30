@@ -17,6 +17,60 @@ CONTAINERFILE="$ROOT_DIR/packaging/containers/Containerfile"
 BASE_IMAGE="${TC_BASE_IMAGE:-docker.io/library/debian:trixie-slim}"
 IMG="localhost/thoughtcrime:13-$( { echo "$BASE_IMAGE"; cat "$CONTAINERFILE"; } | sha256sum | cut -c1-12)"
 NIX_VOLUMES=(-v thoughtcrime-nix13:/nix -v thoughtcrime-flake-cache:/tc-cache)
+TC_CLEAN_CONTAINER="${TC_CLEAN_CONTAINER:-0}"
+TC_VERBOSE="${TC_VERBOSE:-1}"
+IMG_BUILT=0
+
+draw_bar() {
+    local cur="$1" total="$2" label="${3:-}"
+    local width=24 pct=0 filled=0 empty=0 bar=""
+    if [ "$total" -gt 0 ]; then
+        pct=$(( cur * 100 / total ))
+        filled=$(( cur * width / total ))
+        [ "$filled" -gt "$width" ] && filled="$width"
+    fi
+    empty=$(( width - filled ))
+    [ "$filled" -gt 0 ] && printf -v bar '%*s' "$filled" '' && bar="${bar// /#}"
+    local pad=""
+    [ "$empty" -gt 0 ] && printf -v pad '%*s' "$empty" '' && pad="${pad// /-}"
+    printf '\n[%s%s] %3d%% (%d/%d) %s\n' "$bar" "$pad" "$pct" "$cur" "$total" "$label"
+}
+
+# run_logged <log_file> <append:0|1> <fail_msg> -- <cmd...>
+run_logged() {
+    local log_file="$1" append="$2" fail_msg="$3"
+    shift 3
+    [ "${1:-}" = "--" ] && shift
+    local rc=0
+    if [ "$TC_VERBOSE" = "1" ]; then
+        if [ "$append" = "1" ]; then
+            "$@" 2>&1 | tee -a "$log_file" || rc=$?
+        else
+            "$@" 2>&1 | tee "$log_file" || rc=$?
+        fi
+        [ "$rc" -eq 0 ] || die "$fail_msg (log: $log_file)"
+    else
+        if [ "$append" = "1" ]; then
+            "$@" >>"$log_file" 2>&1 || rc=$?
+        else
+            "$@" >"$log_file" 2>&1 || rc=$?
+        fi
+        if [ "$rc" -ne 0 ]; then
+            tail -n 30 "$log_file" >&2
+            die "$fail_msg (log: $log_file)"
+        fi
+    fi
+}
+
+cleanup_on_exit() {
+    if [ "$TC_CLEAN_CONTAINER" = "1" ] && [ "$IMG_BUILT" = "1" ] && command -v podman >/dev/null 2>&1; then
+        if podman image exists "$IMG" 2>/dev/null; then
+            printf '[clean] removing container image %s (TC_CLEAN_CONTAINER=1)\n' "$IMG"
+            podman rmi -f "$IMG" >/dev/null 2>&1 || true
+        fi
+    fi
+}
+trap cleanup_on_exit EXIT
 
 die() {
     printf 'error: %s\n' "$*" >&2
@@ -57,6 +111,8 @@ doctor() {
     printf 'Rootless: %s\n' "$(podman info --format '{{.Host.Security.Rootless}}' 2>/dev/null || echo unknown)"
     printf 'Host arch: %s\n' "$(podman info --format '{{.Host.Arch}}' 2>/dev/null || uname -m)"
     printf 'SOURCE_DATE_EPOCH: %s\n' "$SOURCE_DATE_EPOCH"
+    printf 'TC_CLEAN_CONTAINER: %s\n' "$TC_CLEAN_CONTAINER"
+    printf 'TC_VERBOSE: %s\n' "$TC_VERBOSE"
     if podman image exists "$IMG"; then
         printf 'image %s: cached\n' "$IMG"
     else
@@ -72,10 +128,12 @@ ensure_image() {
     printf '[fetch] building container image %s\n' "$IMG"
     podman build -t "$IMG" --build-arg "BASE=$BASE_IMAGE" -f "$CONTAINERFILE" \
         "$ROOT_DIR/packaging/containers"
+    IMG_BUILT=1
 }
 
 # Fetches a devShell of nix/flake.nix into the persistent store (networked).
 nix_fetch() {
+    printf '[nix] fetching devShell #%s (network enabled)\n' "$1"
     podman run --rm -e NIX_CONFIG="$NIX_CONFIG" "${NIX_VOLUMES[@]}" \
         -v "$ROOT_DIR:/work:ro" "$IMG" bash -euo pipefail -c '
             mkdir -p /tc-cache/flake
@@ -92,6 +150,7 @@ nix_run() {
     local args=()
     while [ "$1" != "--" ]; do args+=("$1"); shift; done
     shift
+    printf '[nix] running offline in devShell #%s (--network none)\n' "$shell"
     podman run --rm --network none -e NIX_CONFIG="$NIX_CONFIG" \
         -e SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" "${NIX_VOLUMES[@]}" \
         -v "$ROOT_DIR:/work:ro" "${args[@]}" "$IMG" \
@@ -197,7 +256,8 @@ build_os() {
     local out_dir="${DIST_DIR}/os/x86_64"
     mkdir -p "$out_dir"
     printf '[os] fetching Buildroot and source archives\n'
-    podman run --rm -v thoughtcrime-buildroot-dl:/dl \
+    run_logged "$out_dir/fetch.log" 0 "OS fetch failed" -- \
+        podman run --rm -v thoughtcrime-buildroot-dl:/dl \
         -v "$ROOT_DIR:/work:ro" "$IMG" bash -euo pipefail -c '
             archive=/dl/buildroot-2025.02.1.tar.xz
             if [ ! -f "$archive" ]; then
@@ -209,9 +269,10 @@ build_os() {
             cd /tmp/buildroot-2025.02.1
             make O=/tmp/br-out BR2_EXTERNAL=/work/os BR2_DL_DIR=/dl thoughtcrime_qemu_x86_64_defconfig
             make O=/tmp/br-out BR2_EXTERNAL=/work/os BR2_DL_DIR=/dl source
-        ' >"$out_dir/fetch.log" 2>&1 || { tail -n 35 "$out_dir/fetch.log" >&2; die "OS fetch failed"; }
+        '
     printf '[os] compiling offline (this can take a long time)\n'
-    podman run --rm --network none -e SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" \
+    run_logged "$out_dir/build.log" 0 "OS build failed" -- \
+        podman run --rm --network none -e SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" \
         -e FORCE_UNSAFE_CONFIGURE=1 -v thoughtcrime-buildroot-bootlin-out:/br-out \
         -v thoughtcrime-buildroot-dl:/dl -v "$ROOT_DIR:/work:ro" \
         -v "$out_dir:/out:rw" "$IMG" bash -euo pipefail -c '
@@ -227,7 +288,7 @@ build_os() {
             make O=/br-out BR2_EXTERNAL=/work/os BR2_DL_DIR=/dl thoughtcrime-dirclean
             make O=/br-out BR2_EXTERNAL=/work/os BR2_DL_DIR=/dl
             cp /br-out/images/bzImage /br-out/images/rootfs.ext2 /out/
-        ' >"$out_dir/build.log" 2>&1 || { tail -n 35 "$out_dir/build.log" >&2; die "OS build failed"; }
+        '
     write_checksums "$out_dir"
     printf '[os] done -> %s\n' "$out_dir"
 }
@@ -258,7 +319,8 @@ build_deb_distro() {
     local log_file="${out_dir}/build.log"
 
     printf '[%s/%s] building (--network none)\n' "$distro" "$arch"
-    podman run --rm --network none \
+    run_logged "$log_file" 0 "$distro/$arch failed" -- \
+        podman run --rm --network none \
         -e SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" \
         -e DEB_ARCH="$deb_arch" \
         -e DEB_REL="$deb_rel" \
@@ -338,7 +400,7 @@ Description: Optional settings editor for Thoughtcrime
 EOF
             find "$p2" -exec touch -h -d "@${SOURCE_DATE_EPOCH}" {} +
             dpkg-deb --build --root-owner-group "$p2" "/out/prefd_${TC_VERSION}-${DEB_REL}_${DEB_ARCH}.deb"
-        ' >"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "$distro/$arch failed"; }
+        '
 
     write_checksums "$out_dir"
     printf '[%s/%s] done -> %s\n' "$distro" "$arch" "$out_dir"
@@ -468,21 +530,19 @@ build_rpm() {
     '
 
     if [ "$use_zig" -eq 1 ]; then
-        printf '[%s/%s] fetching pinned portable toolchain\n' "$distro" "$arch"
-        nix_fetch portable >"$log_file" 2>&1 ||
-            { tail -n 30 "$log_file" >&2; die "$distro toolchain fetch failed"; }
-        printf '[%s/%s] building (--network none, glibc <= 2.30)\n' "$distro" "$arch"
-        nix_run portable \
+        draw_bar 1 2 "[$distro/$arch] fetching pinned portable toolchain"
+        run_logged "$log_file" 0 "$distro toolchain fetch failed" -- nix_fetch portable
+        draw_bar 2 2 "[$distro/$arch] building (--network none, glibc <= 2.30)"
+        run_logged "$log_file" 1 "$distro/$arch failed" -- nix_run portable \
             -e USE_ZIG=1 -e TC_ARCH_NAME="$arch" \
             -e RPM_ARCH="$rpm_arch" -e RPM_REL="$rel" -e RPM_DEPS="$deps" \
             -e TC_PREFIX="$prefix" -e TC_TRIPLET="$triplet" -e TC_CPU="$cpu" \
             -e TC_VERSION="$TC_VERSION" \
             -v "$out_dir:/out:rw" -- \
-            bash -euo pipefail -c "$pack_script" \
-            >>"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "$distro/$arch failed"; }
+            bash -euo pipefail -c "$pack_script"
     else
-        printf '[%s/%s] building (--network none)\n' "$distro" "$arch"
-        podman run --rm --network none \
+        draw_bar 1 1 "[$distro/$arch] building (--network none)"
+        run_logged "$log_file" 0 "$distro/$arch failed" -- podman run --rm --network none \
             -e SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" \
             -e USE_ZIG=0 -e TC_ARCH_NAME="$arch" \
             -e RPM_ARCH="$rpm_arch" -e RPM_REL="$rel" -e RPM_DEPS="$deps" \
@@ -490,8 +550,7 @@ build_rpm() {
             -e TC_VERSION="$TC_VERSION" \
             -v "$ROOT_DIR:/work:ro" \
             -v "$out_dir:/out:rw" \
-            "$IMG" bash -euo pipefail -c "$pack_script" \
-            >"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "$distro/$arch failed"; }
+            "$IMG" bash -euo pipefail -c "$pack_script"
     fi
 
     write_checksums "$out_dir"
@@ -508,21 +567,23 @@ build_appimage() {
     mkdir -p "$out_dir"
     local log_file="${out_dir}/build.log"
 
-    printf '[appimage/%s] fetching pinned toolchains\n' "$arch"
-    nix_fetch portable >"$log_file" 2>&1 ||
-        { tail -n 30 "$log_file" >&2; die "appimage portable toolchain fetch failed"; }
-    nix_fetch appimage >>"$log_file" 2>&1 ||
-        { tail -n 30 "$log_file" >&2; die "appimage toolchain fetch failed"; }
-    printf '[appimage/%s] building (--network none)\n' "$arch"
-    nix_run portable -v "$out_dir:/out:rw" -- bash -euo pipefail -c '
+    draw_bar 1 4 "[appimage/$arch] fetching portable toolchain"
+    run_logged "$log_file" 0 "appimage portable toolchain fetch failed" -- nix_fetch portable
+    draw_bar 2 4 "[appimage/$arch] fetching appimage toolchain"
+    run_logged "$log_file" 1 "appimage toolchain fetch failed" -- nix_fetch appimage
+    draw_bar 3 4 "[appimage/$arch] compiling (--network none)"
+    run_logged "$log_file" 1 "appimage/$arch compile failed" -- \
+        nix_run portable -v "$out_dir:/out:rw" -- bash -euo pipefail -c '
             export TZ=UTC LC_ALL=C
             /work/packaging/zig-build.sh "$1" /work /tmp/build
             for bin in mom moth tpd prefd; do
                 /work/packaging/check-elf.sh "/tmp/build/$bin"
                 install -Dm755 "/tmp/build/$bin" "/out/AppDir/usr/bin/$bin"
             done
-        ' _ "$arch" >>"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "appimage/$arch compile failed"; }
-    nix_run appimage -e TC_VERSION="$TC_VERSION" -v "$out_dir:/out:rw" -- bash -euo pipefail -c '
+        ' _ "$arch"
+    draw_bar 4 4 "[appimage/$arch] packing AppImage"
+    run_logged "$log_file" 1 "appimage/$arch pack failed" -- \
+        nix_run appimage -e TC_VERSION="$TC_VERSION" -v "$out_dir:/out:rw" -- bash -euo pipefail -c '
             export TZ=UTC LC_ALL=C
             ai_arch=$( [ "$1" = arm64 ] && echo aarch64 || echo x86_64 )
             dir=/out/AppDir
@@ -542,7 +603,7 @@ APPRUN
             ARCH="$ai_arch" APPIMAGE_EXTRACT_AND_RUN=1 appimagetool --no-appstream \
                 "$dir" "/out/Thoughtcrime-${TC_VERSION}-${ai_arch}.AppImage"
             rm -rf "$dir"
-        ' _ "$arch" >>"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "appimage/$arch pack failed"; }
+        ' _ "$arch"
     write_checksums "$out_dir"
     printf '[appimage/%s] done -> %s\n' "$arch" "$out_dir"
 }
@@ -557,11 +618,11 @@ build_portable() {
     mkdir -p "$out_dir"
     local log_file="${out_dir}/build.log"
 
-    printf '[portable/%s] fetching pinned toolchain\n' "$arch"
-    nix_fetch portable >"$log_file" 2>&1 ||
-        { tail -n 30 "$log_file" >&2; die "portable toolchain fetch failed"; }
-    printf '[portable/%s] building (--network none, glibc <= 2.30 check)\n' "$arch"
-    nix_run portable -v "$out_dir:/out:rw" -- bash -euo pipefail -c '
+    draw_bar 1 2 "[portable/$arch] fetching pinned toolchain"
+    run_logged "$log_file" 0 "portable toolchain fetch failed" -- nix_fetch portable
+    draw_bar 2 2 "[portable/$arch] building (--network none, glibc <= 2.30 check)"
+    run_logged "$log_file" 1 "portable/$arch failed" -- \
+        nix_run portable -v "$out_dir:/out:rw" -- bash -euo pipefail -c '
             export TZ=UTC LC_ALL=C
             /work/packaging/zig-build.sh "$1" /work /tmp/build
             for bin in mom moth tpd prefd; do
@@ -572,7 +633,7 @@ build_portable() {
                 printf "\\n===== %s =====\\n" "${file##*/}" >> /out/LICENSES.txt
                 cat "$file" >> /out/LICENSES.txt
             done
-        ' _ "$arch" >>"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "portable/$arch failed"; }
+        ' _ "$arch"
 
     write_checksums "$out_dir"
     printf '[portable/%s] done -> %s\n' "$arch" "$out_dir"
@@ -603,8 +664,8 @@ build_arch() {
     cp "$ROOT_DIR/packaging/arch/PKGBUILD" "$out_dir/PKGBUILD"
     cp "$ROOT_DIR/packaging/arch/.SRCINFO" "$out_dir/.SRCINFO"
 
-    printf '[arch/%s] building (--network none)\n' "$arch"
-    podman run --rm --network none \
+    draw_bar 1 1 "[arch/$arch] building (--network none)"
+    run_logged "$log_file" 0 "arch/$arch failed" -- podman run --rm --network none \
         -e SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" \
         -e TC_ARCH="$pkg_arch" \
         -e TC_PREFIX="$prefix" -e TC_TRIPLET="$triplet" -e TC_CPU="$cpu" \
@@ -617,7 +678,7 @@ build_arch() {
             chown -R builder:builder /tmp/pkgbuild
             su -s /bin/bash builder -c "cd /tmp/pkgbuild && CARCH=$TC_ARCH TC_ARCH=$TC_ARCH TC_PREFIX=$TC_PREFIX TC_TRIPLET=$TC_TRIPLET TC_CPU=$TC_CPU SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH TC_SRC_DIR=/work PKGEXT=.pkg.tar.zst makepkg --nodeps --skipchecksums --noconfirm"
             cp /tmp/pkgbuild/*.pkg.tar.zst /out/
-        ' >"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "arch/$arch failed"; }
+        '
 
     write_checksums "$out_dir"
     printf '[arch/%s] done -> %s\n' "$arch" "$out_dir"
@@ -631,11 +692,11 @@ build_windows() {
     rm -rf "$out_dir"
     mkdir -p "$out_dir"
     log_file="$out_dir/build.log"
-    printf '[windows/%s] fetching pinned Nix toolchain\n' "$arch"
-    nix_fetch "windows-$arch" >"$log_file" 2>&1 ||
-        { tail -n 30 "$log_file" >&2; die "Windows toolchain fetch failed"; }
-    printf '[windows/%s] compiling offline\n' "$arch"
-    nix_run "windows-$arch" -v "$out_dir:/out:rw" -- bash -euo pipefail -c '
+    draw_bar 1 2 "[windows/$arch] fetching pinned Nix toolchain"
+    run_logged "$log_file" 0 "Windows toolchain fetch failed" -- nix_fetch "windows-$arch"
+    draw_bar 2 2 "[windows/$arch] compiling offline"
+    run_logged "$log_file" 1 "windows/$arch failed" -- \
+        nix_run "windows-$arch" -v "$out_dir:/out:rw" -- bash -euo pipefail -c '
             export TZ=UTC LC_ALL=C
             cmake -S /work -B /tmp/build -DCMAKE_BUILD_TYPE=Release \
                 -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_C_COMPILER="$TC_CC" \
@@ -648,7 +709,7 @@ build_windows() {
             cp /work/LICENSE.md /work/NOTICE /tmp/stage/thoughtcrime/licenses/
             cp /work/third_party/licenses{,-exempt}/* /tmp/stage/thoughtcrime/licenses/
             python3 /work/packaging/win_zip.py /tmp/stage /out/thoughtcrime.zip
-        ' >>"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "windows/$arch failed"; }
+        '
     write_checksums "$out_dir"
     printf '[windows/%s] done -> %s\n' "$arch" "$out_dir"
 }
@@ -661,11 +722,11 @@ build_portmaster() {
     rm -rf "$out_dir"
     mkdir -p "$out_dir"
     log_file="$out_dir/build.log"
-    printf '[portmaster/%s] fetching pinned toolchain\n' "$arch"
-    nix_fetch portable >"$log_file" 2>&1 ||
-        { tail -n 30 "$log_file" >&2; die "portmaster toolchain fetch failed"; }
-    printf '[portmaster/%s] cross-compiling offline\n' "$arch"
-    nix_run portable -v "$out_dir:/out:rw" -- bash -euo pipefail -c '
+    draw_bar 1 2 "[portmaster/$arch] fetching pinned toolchain"
+    run_logged "$log_file" 0 "portmaster toolchain fetch failed" -- nix_fetch portable
+    draw_bar 2 2 "[portmaster/$arch] cross-compiling offline"
+    run_logged "$log_file" 1 "portmaster/$arch failed" -- \
+        nix_run portable -v "$out_dir:/out:rw" -- bash -euo pipefail -c '
             export TZ=UTC LC_ALL=C
             /work/packaging/zig-build.sh "$1" /work /tmp/build \
                 -DSDL_X11=OFF -DSDL_WAYLAND=OFF -DSDL_PULSEAUDIO=OFF -DSDL_KMSDRM=ON
@@ -690,7 +751,7 @@ d["attr"]["arch"] = ["$suffix"]
 p.write_text(json.dumps(d, indent=2) + "\\n")
 PYMETA
             python3 /work/packaging/archive.py /tmp/stage /out/thoughtcrime.zip
-        ' _ "$arch" >>"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "portmaster/$arch failed"; }
+        ' _ "$arch"
     write_checksums "$out_dir"
     printf '[portmaster/%s] done -> %s\n' "$arch" "$out_dir"
 }
@@ -715,9 +776,8 @@ build_android() {
     rm -rf "$out_dir"
     mkdir -p "$out_dir"
     log_file="$out_dir/build.log"
-    printf '[android/%s] fetching pinned build tools\n' "$arch"
-    nix_fetch android >"$log_file" 2>&1 ||
-        { tail -n 30 "$log_file" >&2; die "Android toolchain fetch failed"; }
+    draw_bar 1 2 "[android/$arch] fetching pinned build tools"
+    run_logged "$log_file" 0 "Android toolchain fetch failed" -- nix_fetch android
     local sign_args=()
     if [ -n "${TC_ANDROID_KEYSTORE:-}" ]; then
         local ks
@@ -727,13 +787,13 @@ build_android() {
         [ -n "${TC_ANDROID_KEY_ALIAS:-}" ] && sign_args+=(-e "TC_ANDROID_KEY_ALIAS=$TC_ANDROID_KEY_ALIAS")
         [ -n "${TC_ANDROID_KS_PASS:-}" ] && sign_args+=(-e "TC_ANDROID_KS_PASS=$TC_ANDROID_KS_PASS")
         [ -n "${TC_ANDROID_KEY_PASS:-}" ] && sign_args+=(-e "TC_ANDROID_KEY_PASS=$TC_ANDROID_KEY_PASS")
-        printf '[android/%s] building and signing APK offline\n' "$arch"
+        draw_bar 2 2 "[android/$arch] building and signing APK offline"
     else
-        printf '[android/%s] building unsigned APK offline\n' "$arch"
+        draw_bar 2 2 "[android/$arch] building unsigned APK offline"
     fi
-    nix_run android -v "$sdk:/sdk:ro" -v "$out_dir:/out:rw" "${sign_args[@]}" -- \
-        bash /work/packaging/android/build-apk.sh "$abi" \
-        >>"$log_file" 2>&1 || { tail -n 30 "$log_file" >&2; die "android/$arch failed"; }
+    run_logged "$log_file" 1 "android/$arch failed" -- \
+        nix_run android -v "$sdk:/sdk:ro" -v "$out_dir:/out:rw" "${sign_args[@]}" -- \
+        bash /work/packaging/android/build-apk.sh "$abi"
     write_checksums "$out_dir"
     printf '[android/%s] done -> %s\n' "$arch" "$out_dir"
 }
@@ -856,6 +916,10 @@ main() {
     case "$1" in
         --list) print_list; exit 0 ;;
         doctor) doctor; exit 0 ;;
+        clean)
+            shift
+            exec "$ROOT_DIR/clean" "$@"
+            ;;
         deps)
             install_host_deps
             exit 0
@@ -869,17 +933,24 @@ main() {
             exit 0
             ;;
         all)
+            draw_bar 1 7 "all: unit tests"
             dispatch_target test host
+            draw_bar 2 7 "all: debian/x86_64"
             dispatch_target debian x86_64
+            draw_bar 3 7 "all: debian/arm64"
             dispatch_target debian arm64
+            draw_bar 4 7 "all: arch/x86_64"
             dispatch_target arch x86_64
+            draw_bar 5 7 "all: portable/x86_64"
             dispatch_target portable x86_64
+            draw_bar 6 7 "all: windows/x86_64"
             dispatch_target windows x86_64
+            draw_bar 7 7 "all: portmaster/arm64"
             dispatch_target portmaster arm64
             exit 0
             ;;
         -h|--help)
-            echo "Usage: ./build [target [--arch x86|x86_64|arm|arm64|all] | raw | nix | deps | all | test | --list | doctor]"
+            echo "Usage: ./build [target [--arch x86|x86_64|arm|arm64|all] | raw | nix | deps | all | test | clean [flags] | --list | doctor]"
             exit 0
             ;;
     esac

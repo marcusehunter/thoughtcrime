@@ -1,3 +1,6 @@
 dist/
 build-dir/
 _tc_test_tmp/
+.tc-cache/
+.podman/
+__pycache__/

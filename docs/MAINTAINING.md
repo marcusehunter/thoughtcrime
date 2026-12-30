@@ -33,6 +33,8 @@ Run `./build doctor` to confirm Podman, rootless mode, host architecture,
 | --- | --- | --- | --- |
 | `SOURCE_DATE_EPOCH` | Latest Git commit timestamp (fallback `1700000000`) | All targets | Deterministic timestamps for archives, packages and builds. Set explicitly to compare two builds for reproducibility. |
 | `TC_BASE_IMAGE` | `docker.io/library/debian:trixie-slim` | Container image build | Base image reference. Pin by digest (`docker.io/library/debian@sha256:...`) for fully repeatable image rebuilds. |
+| `TC_CLEAN_CONTAINER` | `0` | `./build` | When set to `1`, an `EXIT` trap removes the newly built container image (`localhost/thoughtcrime:13-<hash>`) when `./build` finishes. Every `podman run` already passes `--rm`, so build containers are always ephemeral. |
+| `TC_VERBOSE` | `1` | `./build` | When `1` (default), streams container output live via `tee` alongside progress bars while still writing `build.log`. Set to `0` for quiet log-only output (last 30 lines printed on failure). |
 | `TC_FUZZ_SECONDS` | `60` | `./build fuzz` | Fuzz duration in seconds (`1`..`99999`). |
 | `TC_ANDROID_SDK` | *(required)* | `./build android` | Absolute path to your installed Android SDK directory (mounted read-only at `/sdk`). |
 | `TC_ANDROID_KEYSTORE` | *(optional)* | `./build android` | Path to your signing keystore (mounted read-only at `/keystore/release.ks`). When set, `./build android` also produces and verifies `thoughtcrime-signed.apk`. |
@@ -190,6 +192,32 @@ for the full checklist:
   `screenshot.jpg` for PortMaster submission.
 
 ## Maintaining the project
+
+### Cleanup (build directories, containers and caches)
+
+Every `podman run` in `./build` already passes `--rm`, so ephemeral build
+containers are destroyed automatically as soon as each step finishes.
+
+To also delete a newly built container image automatically when `./build`
+exits (useful on low-disk machines or CI):
+
+```sh
+TC_CLEAN_CONTAINER=1 ./build debian --arch x86_64
+```
+
+To clean local build outputs and optional Podman caches, run `./clean` (or
+`./build clean`, which delegates to it):
+
+```sh
+./clean --dry-run      # preview what would be removed
+./clean                # remove dist/, build-dir/, _tc_test_tmp/, .tc-cache/, .podman/, __pycache__
+./clean --containers   # also remove localhost/thoughtcrime* containers and images
+./clean --volumes      # also remove Nix and Buildroot Podman cache volumes
+./clean --all          # remove build directories, containers/images and cache volumes
+```
+
+Local build and cache paths (`dist/`, `build-dir/`, `_tc_test_tmp/`,
+`.tc-cache/`, `.podman/`, `__pycache__/`) are excluded in `.gitignore`.
 
 ### Container image and caches
 
