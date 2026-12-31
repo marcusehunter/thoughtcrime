@@ -733,6 +733,9 @@ build_portmaster() {
             # SDL drops a driver silently when its headers are missing.
             grep -rq "define SDL_VIDEO_DRIVER_KMSDRM 1" /tmp/build ||
                 { echo "SDL was built without KMSDRM" >&2; exit 1; }
+            # Build a /dev/fb0 fallback for CFWs without /dev/dri (e.g. KNULLI).
+            /work/packaging/zig-build.sh "$1" /work /tmp/build-fb \
+                -DTC_FRAMEBUFFER_OUTPUT=ON
             case "$1" in arm) suffix=armhf ;; arm64) suffix=aarch64 ;; esac
             mkdir -p /tmp/stage/thoughtcrime/licenses
             cp /work/packaging/portmaster/{port.json,gameinfo.xml,README.md,Thoughtcrime.sh} /tmp/stage/
@@ -740,6 +743,8 @@ build_portmaster() {
                 /work/packaging/check-elf.sh "/tmp/build/$bin"
                 install -m755 "/tmp/build/$bin" "/tmp/stage/thoughtcrime/$bin.$suffix"
             done
+            /work/packaging/check-elf.sh "/tmp/build-fb/tpd"
+            install -m755 "/tmp/build-fb/tpd" "/tmp/stage/thoughtcrime/tpd-fb.$suffix"
             cp /work/LICENSE.md /work/NOTICE /tmp/stage/thoughtcrime/licenses/
             cp /work/third_party/licenses{,-exempt}/* /tmp/stage/thoughtcrime/licenses/
             python3 - "$suffix" <<PYMETA

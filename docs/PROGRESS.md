@@ -190,3 +190,75 @@
     signing with user keystore), and PortMaster handheld hardware (plus
     capturing a real 640×480 `screenshot.jpg`). Static Type-2 AppImage runtime
     and optional `cardputer` (Stage 11) remain open.
+
+- **2026-12-30 (PortMaster KMSDRM/launcher fixes & QEMU arm64 verification):**
+  - Fixed `src/ui/tc_ui.c` so `run_window()` does not force
+    `SDL_HINT_FRAMEBUFFER_ACCELERATION="0"` or `SDL_RENDERER_SOFTWARE` when
+    the active SDL video driver is `kmsdrm` (SDL2's KMSDRM backend has no
+    window framebuffer implementation, causing an immediate exit with
+    `Window framebuffer support not available`). Now prefers
+    `SDL_RENDERER_ACCELERATED` on `kmsdrm` with fallback to
+    `SDL_RENDERER_SOFTWARE`, keeping software-first with accelerated fallback
+    on other drivers.
+  - Updated `packaging/portmaster/Thoughtcrime.sh`: removed `set -u` so CFW
+    `control.txt`/`mod_*.txt` scripts with unset variables do not abort
+    before launch; opened `launch.log` immediately after `mkdir -p`; waited
+    up to 5 s for `$XDG_RUNTIME_DIR/thoughtcrime/moth.sock` before launching
+    `tpd.$arch` to avoid `tpd` trying to spawn `moth` without the `.$arch`
+    suffix.
+  - Ran `bash -n packaging/portmaster/Thoughtcrime.sh` (OK), `./build test`
+    (ASan/UBSan: 1/1 passed, 3.59 s), and `./build portmaster --arch arm64`
+    (`SHA256SUMS` OK; `mom`/`moth`/`tpd` glibc 2.29, `prefd` glibc 2.28).
+  - Verified the rebuilt `dist/portmaster/arm64/thoughtcrime.zip` under
+    `qemu-aarch64` with the build container's `aarch64-linux-gnu` sysroot:
+    `mom/moth/tpd --version`, `mom --scan` on an empty directory, `tpd --size
+    640x480 --screenshot` (921,654-byte BMP), and `moth --headless --no-tray`
+    + `tpd` (`SDL_VIDEODRIVER=dummy`) + `moth --stop` (socket ready in ~100 ms,
+    clean stop exit 0).
+  - Checked QEMU 11.2.0 and CFW docs: no Allwinner H700 machine model or
+    official muOS/KNULLI/PaperPlane desktop VM/simulator exists.
+  - Real RG35XX H test feedback: PaperPlane displays and runs Thoughtcrime;
+    KNULLI launched cleanly (`launch.log.knulli` showed only `mom`'s scan
+    output with no `tpd`/`moth` errors) but displayed a black screen;
+    Function + Start did not exit.
+  - Inspected KNULLI SD card `gamecontrollerdb.txt` (`guide:b10`, `start:b9`,
+    `back:b8`), `mod_knulli.txt`, `libgl_knulli.txt`, and
+    `libgl_PaperPlane.txt`. Updated `src/ui/tc_ui.c` to:
+    - quit on `GUIDE + START` or `BACK + START` (either press order);
+    - use `SDL_WINDOW_FULLSCREEN_DESKTOP` on `kmsdrm`;
+    - set `SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_NONE)`, call
+      `SDL_RenderClear`, and present twice on the initial `kmsdrm` frame;
+    - log chosen SDL video driver, renderer name/flags, size, and texture or
+      render-copy errors to `stderr`.
+  - Re-ran `./build test` (ASan/UBSan: 1/1 passed, 3.24 s), `./build
+    portmaster --arch arm64` (`SHA256SUMS` OK; glibc <= 2.29), and
+    `qemu-aarch64` smoke check (`tpd: video=dummy renderer=software
+    flags=0xd size=640x480`).
+  - Remaining: re-test on RG35XX H (KNULLI black screen check, Function +
+    Start exit, audio output, and capturing a 640×480 `screenshot.jpg`).
+  - Second RG35XX H KNULLI diagnostic log identified the root cause:
+    KNULLI on H700 exposes no `/dev/dri` directory (`ls: cannot access
+    '/dev/dri': No such file or directory`), so statically linked SDL2 fell
+    back to `video=offscreen` (black screen) or exited with `kmsdrm not
+    available` when forced. Function + Start exited `tpd.aarch64` cleanly
+    (`exited with 0`).
+  - Added `/dev/fb0` fallback binary `tpd-fb.<arch>` (`-DTC_FRAMEBUFFER_OUTPUT=ON`)
+    to `build_portmaster()` in `./build`; updated
+    `packaging/portmaster/Thoughtcrime.sh` to select `tpd.$arch` when
+    `/dev/dri/card*` exists and `tpd-fb.$arch` otherwise; added
+    `BTN_MODE`+`BTN_START` / `BTN_SELECT`+`BTN_START` exit handling and a
+    500 ms `poll()` timeout to `src/platform/tc_framebuffer.c`; avoided
+    redundant redraws in `src/ui/tc_ui.c`'s fbdev loop.
+  - Verified `bash -n packaging/portmaster/Thoughtcrime.sh`, `bash -n build`,
+    `./build test` (ASan/UBSan: 1/1 passed, 3.32 s), `./build portmaster
+    --arch arm64` (`SHA256SUMS` OK; `tpd-fb.aarch64` glibc 2.29, needs only
+    `libm.so.6 libpthread.so.0 libc.so.6`), and `qemu-aarch64` checks on
+    `tpd-fb.aarch64` (`--version`, `--size 640x480 --screenshot` -> 901 KB BMP).
+  - Researched PortMaster & CFW SDL2 conventions: official PortMaster guidance
+    prefers dynamically linking host `libSDL2-2.0.so.0` (so KNULLI's custom
+    `mali` fbdev SDL2 driver works directly alongside KMSDRM/Wayland CFWs).
+    Kept static SDL2 + `tpd-fb` fallback for now to preserve zero-dep
+    packaging (`packaging/check-elf.sh`).
+  - Remaining: re-test rebuilt zip on KNULLI (`tpd-fb.aarch64`) and PaperPlane
+    (`tpd.aarch64`), verify audio output, and capture a 640×480
+    `screenshot.jpg`.

@@ -23,6 +23,9 @@ struct tc_framebuffer {
     unsigned char *memory;
     struct pollfd inputs[TC_FB_INPUTS];
     int input_count;
+    int mode_down;
+    int select_down;
+    int start_down;
 };
 
 tc_framebuffer *tc_framebuffer_open(void) {
@@ -141,15 +144,27 @@ static tc_fb_action input_action(const struct input_event *ev) {
 }
 
 int tc_framebuffer_wait(tc_framebuffer *fb, tc_fb_action *action) {
-    int i;
+    int i, pr;
     if (!fb || !action) return 0;
     for (;;) {
-        if (poll(fb->inputs, (nfds_t)fb->input_count, -1) <= 0) return 0;
+        pr = poll(fb->inputs, (nfds_t)fb->input_count, 500);
+        if (pr < 0) return 0;
+        if (pr == 0) {
+            *action = TC_FB_NONE;
+            return 1;
+        }
         for (i = 0; i < fb->input_count; i++) {
             struct input_event ev;
             if (fb->inputs[i].revents & (POLLERR | POLLHUP | POLLNVAL)) return 0;
             if (!(fb->inputs[i].revents & POLLIN)) continue;
             if (read(fb->inputs[i].fd, &ev, sizeof(ev)) != (ssize_t)sizeof(ev)) continue;
+            if (ev.type == EV_KEY && (ev.value == 0 || ev.value == 1)) {
+                int down = ev.value == 1;
+                if (ev.code == BTN_MODE) fb->mode_down = down;
+                else if (ev.code == BTN_SELECT) fb->select_down = down;
+                else if (ev.code == BTN_START) fb->start_down = down;
+                if (fb->start_down && (fb->mode_down || fb->select_down)) return 0;
+            }
             *action = input_action(&ev);
             if (*action != TC_FB_NONE) return 1;
         }

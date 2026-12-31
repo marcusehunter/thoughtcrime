@@ -729,35 +729,66 @@ static tc_action pad_action(Uint8 b) {
 
 static int run_window(ui *u) {
     SDL_Window *window;
-    SDL_Renderer *renderer;
+    SDL_Renderer *renderer = NULL;
     SDL_Texture *texture = NULL;
     tc_app *a = &u->app;
     int redraw = 1, resized = 1, i;
     int down = 0, dragged = 0, press_x = 0, press_y = 0, drag_y = 0;
+    int guide_down = 0, back_down = 0, start_down = 0;
+    int kmsdrm = 0, first_kms_present = 1, logged_draw_err = 0;
     Uint32 pressed_at = 0;
     region *drag = NULL;
 
     SDL_SetMainReady();
-    /* The frame is drawn in software; do not load GL just to copy it. */
-    SDL_SetHint(SDL_HINT_FRAMEBUFFER_ACCELERATION, "0");
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) != 0) {
         fprintf(stderr, "%s: SDL: %s\n", TC_TPD_NAME, SDL_GetError());
         return 1;
     }
-    SDL_StopTextInput(); /* on only while the search box has the focus */
-    for (i = 0; i < SDL_NumJoysticks(); i++)
-        if (SDL_IsGameController(i)) (void)SDL_GameControllerOpen(i);
-    window = SDL_CreateWindow(TC_APP_NAME, SDL_WINDOWPOS_CENTERED,
-                              SDL_WINDOWPOS_CENTERED, u->w, u->h,
-                              SDL_WINDOW_RESIZABLE);
-    renderer = window ? SDL_CreateRenderer(window, -1, SDL_RENDERER_SOFTWARE) : NULL;
+    {
+        const char *drv = SDL_GetCurrentVideoDriver();
+        Uint32 win_flags;
+        kmsdrm = drv != NULL && strcmp(drv, "kmsdrm") == 0;
+        /* The frame is drawn in software, so avoid loading GL on desktop.
+         * KMSDRM has no window framebuffer, so it needs an accelerated renderer. */
+        if (!kmsdrm) SDL_SetHint(SDL_HINT_FRAMEBUFFER_ACCELERATION, "0");
+        SDL_StopTextInput(); /* on only while the search box has the focus */
+        for (i = 0; i < SDL_NumJoysticks(); i++)
+            if (SDL_IsGameController(i)) (void)SDL_GameControllerOpen(i);
+        win_flags = kmsdrm ? SDL_WINDOW_FULLSCREEN_DESKTOP : SDL_WINDOW_RESIZABLE;
+        window = SDL_CreateWindow(TC_APP_NAME, SDL_WINDOWPOS_CENTERED,
+                                  SDL_WINDOWPOS_CENTERED, u->w, u->h, win_flags);
+        if (window) {
+            if (kmsdrm) {
+                renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+                if (!renderer)
+                    renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_SOFTWARE);
+            } else {
+                renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_SOFTWARE);
+                if (!renderer)
+                    renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+            }
+        }
+        if (renderer) {
+            SDL_RendererInfo rinfo;
+            memset(&rinfo, 0, sizeof(rinfo));
+            (void)SDL_GetRendererInfo(renderer, &rinfo);
+            fprintf(stderr, "%s: video=%s renderer=%s flags=0x%x size=%dx%d\n",
+                    TC_TPD_NAME, drv ? drv : "none",
+                    rinfo.name ? rinfo.name : "unknown",
+                    (unsigned)rinfo.flags, u->w, u->h);
+            fflush(stderr);
+        }
+    }
     if (!renderer) {
         fprintf(stderr, "%s: window: %s\n", TC_TPD_NAME, SDL_GetError());
+        fflush(stderr);
         SDL_Quit();
         return 1;
     }
-    SDL_SetWindowMinimumSize(window, u->w < 480 ? u->w : 480,
-                             u->h < 320 ? u->h : 320);
+    if (!kmsdrm) {
+        SDL_SetWindowMinimumSize(window, u->w < 480 ? u->w : 480,
+                                 u->h < 320 ? u->h : 320);
+    }
 
     while (!a->quit) {
         SDL_Event ev;
@@ -765,15 +796,36 @@ static int run_window(ui *u) {
             if (texture) SDL_DestroyTexture(texture);
             texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888,
                                         SDL_TEXTUREACCESS_STREAMING, u->w, u->h);
-            if (!texture) break;
+            if (!texture) {
+                fprintf(stderr, "%s: texture: %s\n", TC_TPD_NAME, SDL_GetError());
+                fflush(stderr);
+                break;
+            }
+            (void)SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_NONE);
             resized = 0;
             redraw = 1;
         }
         if (redraw) {
             draw(u);
-            SDL_UpdateTexture(texture, NULL, u->fb, u->w * 4);
-            SDL_RenderCopy(renderer, texture, NULL, NULL);
+            if (SDL_UpdateTexture(texture, NULL, u->fb, u->w * 4) != 0 && !logged_draw_err) {
+                fprintf(stderr, "%s: update texture: %s\n", TC_TPD_NAME, SDL_GetError());
+                fflush(stderr);
+                logged_draw_err = 1;
+            }
+            (void)SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+            (void)SDL_RenderClear(renderer);
+            if (SDL_RenderCopy(renderer, texture, NULL, NULL) != 0 && !logged_draw_err) {
+                fprintf(stderr, "%s: render copy: %s\n", TC_TPD_NAME, SDL_GetError());
+                fflush(stderr);
+                logged_draw_err = 1;
+            }
             SDL_RenderPresent(renderer);
+            if (kmsdrm && first_kms_present) {
+                /* Present twice on initial KMSDRM frame for double-buffered EGL swap. */
+                (void)SDL_RenderCopy(renderer, texture, NULL, NULL);
+                SDL_RenderPresent(renderer);
+                first_kms_present = 0;
+            }
             redraw = 0;
         }
         /* The daemon is asked twice a second while playing, else once. */
@@ -795,7 +847,19 @@ static int run_window(ui *u) {
                 if (c) SDL_GameControllerClose(c);
                 break;
             }
+            case SDL_CONTROLLERBUTTONUP:
+                if (ev.cbutton.button == SDL_CONTROLLER_BUTTON_GUIDE) guide_down = 0;
+                else if (ev.cbutton.button == SDL_CONTROLLER_BUTTON_BACK) back_down = 0;
+                else if (ev.cbutton.button == SDL_CONTROLLER_BUTTON_START) start_down = 0;
+                break;
             case SDL_CONTROLLERBUTTONDOWN:
+                if (ev.cbutton.button == SDL_CONTROLLER_BUTTON_GUIDE) guide_down = 1;
+                else if (ev.cbutton.button == SDL_CONTROLLER_BUTTON_BACK) back_down = 1;
+                else if (ev.cbutton.button == SDL_CONTROLLER_BUTTON_START) start_down = 1;
+                if (start_down && (guide_down || back_down)) {
+                    a->quit = 1;
+                    break;
+                }
                 act = pad_action(ev.cbutton.button);
                 u->menu_x = u->w / 3;
                 u->menu_y = u->h / 4;
@@ -883,17 +947,25 @@ static int run_window(ui *u) {
     };
     tc_framebuffer *out = tc_framebuffer_open();
     tc_fb_action key;
+    int redraw = 1;
     if (!out) {
         fprintf(stderr, "%s: cannot open framebuffer or input devices\n", TC_TPD_NAME);
         return 1;
     }
     (void)hit_at;
     while (!u->app.quit) {
-        draw(u);
-        tc_framebuffer_present(out, u->fb, u->w, u->h);
+        if (redraw) {
+            draw(u);
+            tc_framebuffer_present(out, u->fb, u->w, u->h);
+            redraw = 0;
+        }
         if (!tc_framebuffer_wait(out, &key)) break;
-        (void)tc_app_poll(&u->app);
-        tc_app_do(&u->app, map[key], 0);
+        if (key != TC_FB_NONE) {
+            tc_app_do(&u->app, map[key], 0);
+            redraw = 1;
+        } else {
+            redraw = tc_app_poll(&u->app);
+        }
     }
     tc_framebuffer_close(out);
     return 0;
